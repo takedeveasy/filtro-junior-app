@@ -1,0 +1,19 @@
+{
+  "descripcion": "Revisión de HTML y JavaScript de páginas sencillas (alt, etiquetas semánticas, sumar .value). Solo se avisa, no puntúa (modo sombra).",
+  "max_archivos": 30,
+  "min_divs_sin_semantica": 3,
+  "patrones": {
+    "img": "<img\\b[^>]*>",
+    "alt": "\\balt\\s*=",
+    "semantica": "<(?:header|nav|main|footer|section|article|aside)\\b",
+    "div": "<div\\b",
+    "suma_de_value": "\\.value\\s*\\+\\s*[\\w$.()\\[\\]'\"]*\\.value\\b|\\+=\\s*[\\w$.()\\[\\]'\"]*\\.value\\b|\\b(\\w+)\\s*=\\s*\\1\\s*\\+\\s*[\\w$.()\\[\\]'\"]*\\.value\\b",
+    "variable_de_value": "(?:const|let|var)\\s+(\\w+)\\s*=\\s*[^;\\n]*\\.value\\b[^;\\n]*",
+    "convertido": "parseInt|parseFloat|Number\\(|\\+\\s*\\+\\s*\\w+\\.value|\\.value\\s*\\*"
+  },
+  "avisos": {
+    "alt": "Imágenes sin texto alternativo (alt) en {archivos}: {n}. Sin alt, quien usa lector de pantalla no sabe qué hay y el buscador tampoco.",
+    "semantica": "{archivos} usa solo div para estructurar la página. Etiquetas como header, nav, main y footer dicen qué es cada parte y mejoran la accesibilidad.",
+    "suma_de_value": "En {archivos} se suma el .value de dos campos: el valor de un input es texto, así que 2 + 3 da «23». Conviértelos antes con Number() o parseFloat()."
+  }
+}

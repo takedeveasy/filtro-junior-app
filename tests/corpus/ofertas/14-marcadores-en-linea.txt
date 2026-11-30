@@ -1,0 +1,9 @@
+Técnico/a de desarrollo web · Taller Pleamar (Málaga)
+
+Mantenemos la tienda online de una cadena de ferreterías.
+
+Imprescindible: PHP y MySQL. Valorable: Laravel y Vue.js.
+- Angular (no es imprescindible)
+- JavaScript (imprescindible)
+- Docker (deseable)
+- Inglés (valorable)

@@ -1,0 +1,20 @@
+{
+  "nota": "startup, remoto, marcador entre paréntesis en un encabezado",
+  "imprescindibles": [
+    "React",
+    "TypeScript",
+    "Node.js"
+  ],
+  "deseables": [
+    "Docker",
+    "AWS",
+    "Testing",
+    "Jest",
+    "Vitest"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "teletrabajo",
+    "salario-sin-banda"
+  ]
+}

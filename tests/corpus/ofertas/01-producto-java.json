@@ -1,0 +1,22 @@
+{
+  "nota": "producto, banda publicada, híbrido",
+  "imprescindibles": [
+    "Java",
+    "Spring Boot",
+    "SQL",
+    "PostgreSQL",
+    "Git"
+  ],
+  "deseables": [
+    "Docker",
+    "Angular",
+    "Inglés"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "banda-salarial",
+    "teletrabajo",
+    "formacion",
+    "jornada-intensiva"
+  ]
+}

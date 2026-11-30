@@ -1,0 +1,103 @@
+{
+  "descripcion": "Repos públicos de referencia, de tutorial a proyecto cuidado. La nota es la de la versión de referencia, que Filtro Junior debe reproducir; el campo 'esperado' es el juicio humano del tramo.",
+  "tolerancia": 5,
+  "repos": [
+    {
+      "url": "https://github.com/mdn/todo-react",
+      "esperado": "tutorial: D o E",
+      "nota": 49,
+      "pendientes": [
+        "historial-secretos",
+        "tests",
+        "tipado",
+        "decisiones",
+        "tests-comando"
+      ]
+    },
+    {
+      "url": "https://github.com/gothinkster/node-express-realworld-example-app",
+      "esperado": "ejemplo de referencia: C o B",
+      "nota": 75,
+      "pendientes": [
+        "ci",
+        "ci-tests",
+        "decisiones",
+        "tipado",
+        "readme-stack"
+      ]
+    },
+    {
+      "url": "https://github.com/gothinkster/angular-realworld-example-app",
+      "esperado": "ejemplo de referencia: C o B",
+      "nota": 82,
+      "pendientes": [
+        "despliegue",
+        "decisiones",
+        "ci-tests",
+        "readme-stack",
+        "dependencias-auto"
+      ]
+    },
+    {
+      "url": "https://github.com/spring-projects/spring-petclinic",
+      "esperado": "proyecto de ejemplo cuidado: B",
+      "nota": 86,
+      "pendientes": [
+        "decisiones",
+        "dependencias-auto",
+        "spec",
+        "env-ejemplo",
+        "ci-tests"
+      ]
+    },
+    {
+      "url": "https://github.com/alan2207/bulletproof-react",
+      "esperado": "arquitectura de referencia: B o A",
+      "nota": 84,
+      "pendientes": [
+        "readme-arrancar",
+        "decisiones",
+        "demo",
+        "dependencias-auto",
+        "spec"
+      ]
+    },
+    {
+      "url": "https://github.com/fastapi/full-stack-fastapi-template",
+      "esperado": "plantilla profesional: A",
+      "nota": 49,
+      "pendientes": [
+        "secretos",
+        "env-versionado",
+        "historial-secretos",
+        "decisiones",
+        "ci-tests"
+      ]
+    },
+    {
+      "url": "https://github.com/github/spec-kit",
+      "esperado": "herramienta profesional: A",
+      "nota": 90,
+      "pendientes": [
+        "lockfile",
+        "env-ejemplo",
+        "tipado",
+        "decisiones",
+        "readme-que-es"
+      ]
+    },
+    {
+      "url": "https://github.com/sindresorhus/is",
+      "perfil": "libreria",
+      "esperado": "librería cuidada: A o B",
+      "nota": 49,
+      "pendientes": [
+        "env-versionado",
+        "decisiones",
+        "tipado",
+        "despliegue",
+        "lockfile"
+      ]
+    }
+  ]
+}

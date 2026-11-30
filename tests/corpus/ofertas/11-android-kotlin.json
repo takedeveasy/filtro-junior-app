@@ -1,0 +1,18 @@
+{
+  "nota": "móvil",
+  "imprescindibles": [
+    "Kotlin",
+    "Android",
+    "Git",
+    "Room"
+  ],
+  "deseables": [
+    "Jetpack Compose",
+    "Firebase"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "jornada-intensiva",
+    "banda-salarial"
+  ]
+}

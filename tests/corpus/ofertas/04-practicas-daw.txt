@@ -1,0 +1,14 @@
+Prácticas de desarrollo web (FCT) · Estudio Trébol, Madrid
+
+En Estudio Trébol, una agencia pequeña de producto digital, ofrecemos 2 plazas de prácticas curriculares para estudiantes del ciclo superior de DAW (convenio con tu centro).
+
+Requisitos
+- HTML y CSS
+- JavaScript básico
+- Estar cursando un ciclo formativo de grado superior
+
+Valorable
+- React
+- Git
+
+Duración: 370 horas, de marzo a junio. Beca de transporte de 150 euros al mes.

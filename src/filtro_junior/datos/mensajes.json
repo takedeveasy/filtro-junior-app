@@ -1,0 +1,169 @@
+{
+  "titulo": "Mensajes para cuando te escriben, te rechazan, no te contestan o hay oferta",
+  "introduccion": [
+    "Son para los momentos que vienen después de enviar tu candidatura: cuando una empresa te escribe, cuando no te contesta, cuando te rechazan, cuando llega una oferta. Cambia los corchetes y léelo en voz alta antes de enviarlo: si suena a plantilla, reescríbelo.",
+    "Todas caben en un mensaje de LinkedIn o en el cuerpo de un correo corto. En la pantalla Candidaturas del panel (o con filtro seguimiento mensaje) salen ya rellenadas con lo que sabemos de cada empresa. Si la oferta o la empresa es en inglés, marca la candidatura como «en inglés» y te sale la versión en inglés (mensajes 14 a 19)."
+  ],
+  "mensajes": [
+    {
+      "numero": 1,
+      "clave": "consultora",
+      "titulo": "Responder a una consultora que te escribe",
+      "texto": "Hola, [nombre]. Gracias por escribirme. Me interesa. Para valorarlo bien, ¿me podrías decir para qué cliente o proyecto sería, la banda salarial, la modalidad (presencial, híbrido o remoto) y si la incorporación sería a un proyecto concreto o a banquillo? Te dejo mi CV y mi proyecto: [enlace]. Un saludo."
+    },
+    {
+      "numero": 2,
+      "clave": "pretension",
+      "titulo": "Contestar a «¿cuál es tu pretensión salarial?» por escrito",
+      "texto": "Por lo que he visto en ofertas parecidas de [ciudad] y en el convenio, para un puesto junior como este busco entre [mínimo] y [objetivo] € brutos al año. Me ayudaría saber la banda que tenéis prevista y en qué grupo del convenio entraría, para ver si encajamos."
+    },
+    {
+      "numero": 3,
+      "clave": "espontanea",
+      "titulo": "Candidatura espontánea a una empresa sin oferta publicada",
+      "texto": "Hola, [nombre]. Sigo lo que hace [empresa] con [producto o proyecto] y me gustaría trabajar en tu equipo cuando haya hueco para un perfil junior. Estudié [ciclo, bootcamp o grado] y he hecho [proyecto] con [stack]; lo puedes ver aquí: [enlace]. ¿Tiene sentido que te mande el CV, o hay alguien a quien sea mejor escribir?",
+      "en": 19
+    },
+    {
+      "numero": 4,
+      "clave": "antiguo-companero",
+      "titulo": "Escribir a alguien de tu ciclo que ya trabaja allí",
+      "texto": "Hola, [nombre]. Soy [tu nombre]; hice [ciclo] en [centro] unos años después que tú. Estoy buscando mi primer empleo y [empresa] me interesa mucho. ¿Te puedo hacer dos preguntas rápidas sobre cómo es entrar como junior? Si te viene mejor, 10 minutos por llamada cuando puedas."
+    },
+    {
+      "numero": 5,
+      "clave": "tras-prueba",
+      "titulo": "Seguimiento después de entregar la prueba técnica",
+      "texto": "Hola, [nombre]. Te escribo para confirmar que la prueba está entregada en [enlace] desde el [día]. En el README explico los supuestos que tomé y lo que haría con más tiempo. Si queréis que lo repasemos juntos, me adapto a vuestro horario."
+    },
+    {
+      "numero": 6,
+      "clave": "tras-entrevista",
+      "titulo": "Agradecer después de una entrevista",
+      "texto": "Gracias por la conversación de hoy, [nombre]. Me quedo con lo que me contaste de [algo concreto de la entrevista]; me ha dado más ganas de trabajar en ello. Sobre la pregunta de [tema], lo he pensado mejor: [una frase que complete o corrija tu respuesta]. Quedo pendiente de los siguientes pasos.",
+      "en": 17
+    },
+    {
+      "numero": 7,
+      "clave": "feedback",
+      "titulo": "Pedir feedback después de un rechazo",
+      "texto": "Gracias por avisarme, [nombre]. Lo entiendo. Si tienes un minuto, me ayudaría mucho saber en qué parte me quedé corto (la entrevista, la prueba técnica si la hubo o la experiencia), para mejorarlo de cara a la próxima. Me encantaría volver a intentarlo más adelante.",
+      "en": 18
+    },
+    {
+      "numero": 8,
+      "clave": "referencia",
+      "titulo": "Pedir una referencia a tu tutor de prácticas o a un profesor",
+      "texto": "Hola, [nombre]. Estoy en procesos de selección y alguna empresa me pide referencias. ¿Te importaría que diera tu contacto? Si te va bien, te resumo en tres líneas lo que hice en [prácticas o módulo] para que lo tengas fresco."
+    },
+    {
+      "numero": 9,
+      "clave": "plazo",
+      "titulo": "Pedir más plazo para decidir una oferta",
+      "texto": "Muchas gracias por la oferta, [nombre]; me hace mucha ilusión. Para responder con calma, ¿me podríais enviar las condiciones por escrito (salario bruto, grupo del convenio, periodo de prueba, modalidad y si hay pacto de permanencia) y darme hasta el [día]? Os contesto antes."
+    },
+    {
+      "numero": 10,
+      "clave": "rechazar-oferta",
+      "titulo": "Rechazar una oferta sin cerrar la puerta",
+      "texto": "Gracias de verdad por la oferta y por el proceso, [nombre]. Después de pensarlo, he aceptado otra propuesta que encaja mejor con [motivo breve y honesto]. Me ha gustado mucho conoceros y me encantaría seguir en contacto por si nuestros caminos se cruzan más adelante."
+    },
+    {
+      "numero": 11,
+      "clave": "seguimiento",
+      "titulo": "Seguimiento de una candidatura enviada",
+      "texto": "Hola, [nombre]. Hace [días] días te envié mi candidatura para [puesto] en [empresa] y quería confirmar que te ha llegado bien. Sigo con mucho interés en el puesto: en [proyecto] he trabajado con [stack] y creo que encaja con lo que buscas; lo tienes aquí: [enlace]. Si necesitas algo más de mi parte, dímelo y te lo mando hoy mismo. Un saludo.",
+      "en": 15
+    },
+    {
+      "numero": 12,
+      "clave": "oferta",
+      "titulo": "Nota para acompañar tu candidatura a una oferta",
+      "texto": "Hola, [nombre]. Te escribo por la oferta de [puesto] en [empresa]: te envío mi candidatura. Estudié [ciclo, bootcamp o grado] y en [proyecto] he trabajado con [stack], que creo que encaja con lo que buscáis; lo tienes aquí: [enlace]. Si te encaja, me encantaría contarte más en una llamada corta. Un saludo, [tu nombre].",
+      "en": 14
+    },
+    {
+      "numero": 13,
+      "clave": "seguimiento-final",
+      "titulo": "Último seguimiento",
+      "texto": "Hola, [nombre]. Te escribí hace [días] días por el puesto de [puesto] en [empresa] y no quiero insistir más: si ya está cubierto, te agradezco que me lo digas y lo entiendo perfectamente. Si sigue abierto, me encantaría contarte en diez minutos cómo trabajo; mi proyecto [proyecto] está aquí: [enlace]. Gracias por tu tiempo y un saludo.",
+      "en": 16
+    },
+    {
+      "numero": 14,
+      "clave": "oferta-en",
+      "idioma": "en",
+      "titulo": "Nota para acompañar tu candidatura (en inglés)",
+      "texto": "Hi [name], I'm writing about the [role] position at [company]: I'm sending you my application. I'm just starting my career, and in [project] I worked with [stack], which I think fits what you are looking for; you can see it here: [link]. If it looks like a fit, I'd love to tell you more in a short call. Best regards, [your name]."
+    },
+    {
+      "numero": 15,
+      "clave": "seguimiento-en",
+      "idioma": "en",
+      "titulo": "Seguimiento de una candidatura enviada (en inglés)",
+      "texto": "Hi [name], I applied for the [role] position at [company] [days] days ago and wanted to check that my application reached you. I'm still very interested: in [project] I worked with [stack], which I think matches what you're looking for; it's here: [link]. If you need anything else from me, just let me know and I'll send it today. Best regards."
+    },
+    {
+      "numero": 16,
+      "clave": "seguimiento-final-en",
+      "idioma": "en",
+      "titulo": "Último seguimiento (en inglés)",
+      "texto": "Hi [name], I wrote to you [days] days ago about the [role] position at [company] and I don't want to keep pushing: if it's already filled, thank you for letting me know, I completely understand. If it's still open, I'd love to show you in ten minutes how I work; my project [project] is here: [link]. Thank you for your time."
+    },
+    {
+      "numero": 17,
+      "clave": "tras-entrevista-en",
+      "idioma": "en",
+      "titulo": "Agradecer después de una entrevista (en inglés)",
+      "texto": "Thank you for the conversation today, [name]. I especially enjoyed what you told me about [something specific from the interview]; it made me even more excited about the role. About your question on [topic], I've thought about it more: [one sentence that completes or corrects your answer]. I look forward to the next steps."
+    },
+    {
+      "numero": 18,
+      "clave": "feedback-en",
+      "idioma": "en",
+      "titulo": "Pedir feedback después de un rechazo (en inglés)",
+      "texto": "Thank you for letting me know, [name]. I understand. If you have a minute, it would help me a lot to know where I fell short (the technical test, the interview or my experience) so I can improve for next time. I'd love to try again in the future."
+    },
+    {
+      "numero": 19,
+      "clave": "espontanea-en",
+      "idioma": "en",
+      "titulo": "Candidatura espontánea a una empresa sin oferta (en inglés)",
+      "texto": "Hi [name], I follow what [company] is doing with [product or project] and I'd love to join your team when there is room for a junior profile. I studied software development and built [project] with [stack]; you can see it here: [link]. Does it make sense to send you my CV, or is there someone better to write to?"
+    }
+  ],
+  "cierre": {
+    "titulo": "Antes de enviar cualquiera:",
+    "lista": [
+      "Va a una persona con nombre, no a «Estimado equipo»",
+      "Cabe en una pantalla de móvil",
+      "Tiene una sola pregunta o petición",
+      "Lo has apuntado en tu seguimiento (el archivo candidaturas.csv de tu carpeta mi-candidatura, o la pantalla Candidaturas del panel)"
+    ]
+  },
+  "variables": {
+    "nombre": "contacto",
+    "tu nombre": "usuario",
+    "empresa": "empresa",
+    "proyecto": "proyecto",
+    "enlace": "enlace",
+    "ciclo": "formacion",
+    "ciclo, bootcamp o grado": "formacion",
+    "ciudad": "ciudad",
+    "puesto": "puesto",
+    "días": "dias",
+    "stack": "stack",
+    "name": "contacto",
+    "company": "empresa",
+    "role": "puesto",
+    "project": "proyecto",
+    "link": "enlace",
+    "days": "dias",
+    "your name": "usuario"
+  },
+  "formaciones": {
+    "fp": "el ciclo de FP",
+    "bootcamp": "el bootcamp",
+    "grado": "el grado"
+  }
+}

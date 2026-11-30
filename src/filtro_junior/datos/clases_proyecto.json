@@ -1,0 +1,645 @@
+{
+  "descripcion": "Qué clase de proyecto es un repositorio (móvil, datos, infraestructura…) y con qué ecosistema se construye, para no dar a todos consejos de web con Node. Cada clase dice qué cuenta como demo y como despliegue; cada ecosistema, sus comandos.",
+  "orden_clases": [
+    "videojuego",
+    "movil",
+    "escritorio",
+    "datos",
+    "infra",
+    "web-back",
+    "web-front"
+  ],
+  "clases": {
+    "videojuego": {
+      "nombre": "Videojuego",
+      "detectar": {
+        "archivos": [
+          "(^|/)ProjectSettings/ProjectVersion\\.txt$",
+          "(^|/)project\\.godot$",
+          "\\.uproject$"
+        ],
+        "contenido": []
+      },
+      "demo": {
+        "enlaces": "itch\\.io|gamejolt\\.com|/releases|youtu\\.be|youtube\\.com|\\.apk\\b|store\\.steampowered\\.com",
+        "readme": "",
+        "ok": "Juego jugable o grabado",
+        "como": "Un juego se enseña jugándolo: sube una build (WebGL en itch.io o un ejecutable en las Releases de GitHub) y enlaza un vídeo o GIF de 30 segundos en el README.",
+        "ejemplo": "**Juega:** https://tu-usuario.itch.io/plataformas · [Vídeo de 30 s](https://youtu.be/xxxx)",
+        "etiqueta": "build jugable",
+        "etiqueta_en": "playable build",
+        "frase": "Hay una build jugable{en}.",
+        "titulo": "Tiene una build jugable enlazada"
+      },
+      "despliegue": {
+        "archivos": "",
+        "ci": "game-ci|unity-builder|godot.*export|butler push",
+        "como": "Automatiza la build en el CI (game-ci para Unity, export headless para Godot) y publícala con butler en itch.io o como Release.",
+        "ejemplo": "Un workflow con «game-ci/unity-builder» que genere la build WebGL y la suba como artefacto.",
+        "titulo": "Tiene la build exportada o publicada"
+      }
+    },
+    "movil": {
+      "nombre": "App móvil",
+      "detectar": {
+        "archivos": [
+          "(^|/)AndroidManifest\\.xml$",
+          "\\.xcodeproj/",
+          "\\.xcworkspace/",
+          "(^|/)Podfile$"
+        ],
+        "contenido": [
+          [
+            "(^|/)pubspec\\.yaml$",
+            "(?m)^\\s*flutter\\s*:"
+          ],
+          [
+            "(^|/)package\\.json$",
+            "\"(react-native|expo)\""
+          ],
+          [
+            "(^|/)build\\.gradle(\\.kts)?$",
+            "com\\.android\\."
+          ],
+          [
+            "\\.csproj$",
+            "UseMaui|Xamarin"
+          ]
+        ]
+      },
+      "demo": {
+        "enlaces": "/releases|play\\.google\\.com|testflight\\.apple\\.com|apps\\.apple\\.com|expo\\.dev|appetize\\.io|youtu\\.be|youtube\\.com|\\.apk\\b",
+        "readme": "",
+        "ok": "APK, ficha de tienda o vídeo",
+        "como": "Una app móvil no se «despliega» como una web: sube un APK firmado a las Releases de GitHub (o una prueba interna en Google Play / TestFlight) y enlaza un vídeo o GIF corto de la app en el README.",
+        "ejemplo": "**Descarga:** [APK v1.0](https://github.com/tu-usuario/tu-app/releases) · [Vídeo de 30 s](https://youtu.be/xxxx)",
+        "etiqueta": "APK descargable",
+        "etiqueta_en": "downloadable APK",
+        "frase": "Se puede instalar el APK desde las Releases{en}.",
+        "titulo": "Tiene un APK o capturas enlazados"
+      },
+      "despliegue": {
+        "archivos": "(^|/)(fastlane/|eas\\.json|codemagic\\.ya?ml|bitrise\\.yml|Fastfile)",
+        "ci": "assembleRelease|bundleRelease|gradlew .*assemble|flutter build (apk|appbundle|ipa)|eas build|fastlane",
+        "como": "Añade un workflow que compile la app al crear un tag (assembleRelease, flutter build apk o eas build) y adjunte el APK a la Release.",
+        "ejemplo": "on: push: tags: [\"v*\"] y un paso «./gradlew assembleRelease» seguido de «gh release create».",
+        "titulo": "Tiene la entrega de la app configurada"
+      }
+    },
+    "escritorio": {
+      "nombre": "App de escritorio",
+      "detectar": {
+        "archivos": [
+          "\\.xaml$",
+          "\\.fxml$",
+          "(^|/)tauri\\.conf\\.json$"
+        ],
+        "contenido": [
+          [
+            "\\.csproj$",
+            "UseWPF|UseWindowsForms|Avalonia"
+          ],
+          [
+            "(^|/)package\\.json$",
+            "\"(electron|@tauri-apps/[a-z-]+)\""
+          ],
+          [
+            "(^|/)pom\\.xml$|(^|/)build\\.gradle(\\.kts)?$",
+            "javafx"
+          ],
+          [
+            "(^|/)(requirements[^/]*\\.txt|pyproject\\.toml)$",
+            "(?i)\\b(pyqt[0-9]?|pyside[0-9]?|customtkinter|kivy)\\b"
+          ]
+        ]
+      },
+      "demo": {
+        "enlaces": "/releases|youtu\\.be|youtube\\.com|winget|chocolatey\\.org|flathub\\.org|\\.(exe|msi|dmg|AppImage)\\b",
+        "readme": "",
+        "ok": "Instalador o vídeo",
+        "como": "Una app de escritorio se enseña con un instalador o un ejecutable en las Releases de GitHub y un vídeo o GIF corto en el README.",
+        "ejemplo": "**Descarga:** [Inventario v1.0 (.exe)](https://github.com/tu-usuario/inventario/releases) · [Vídeo de 30 s](https://youtu.be/xxxx)",
+        "etiqueta": "instalador descargable",
+        "etiqueta_en": "downloadable installer",
+        "frase": "Hay un instalador descargable{en}.",
+        "titulo": "Tiene un instalador o un vídeo enlazados"
+      },
+      "despliegue": {
+        "archivos": "(^|/)(installer|setup)[^/]*\\.(iss|wxs|nsi)$|(^|/)(electron-builder|forge\\.config)[^/]*$|\\.spec$",
+        "ci": "dotnet publish|jpackage|electron-builder|pyinstaller|tauri build|inno ?setup|msbuild",
+        "como": "Automatiza el empaquetado (dotnet publish, jpackage, electron-builder o PyInstaller) en un workflow que adjunte el instalador a la Release.",
+        "ejemplo": "Un paso «dotnet publish -c Release -r win-x64 --self-contained» y la subida del resultado a la Release.",
+        "titulo": "Tiene el empaquetado configurado"
+      }
+    },
+    "datos": {
+      "nombre": "Datos o machine learning",
+      "detectar": {
+        "archivos": [
+          "\\.ipynb$"
+        ],
+        "contenido": [
+          [
+            "(^|/)(requirements[^/]*\\.txt|pyproject\\.toml|environment\\.ya?ml|Pipfile)$",
+            "(?i)\\b(pandas|scikit-learn|sklearn|tensorflow|torch|keras|jupyter|matplotlib|seaborn|xgboost|streamlit|polars)\\b"
+          ]
+        ]
+      },
+      "demo": {
+        "enlaces": "nbviewer\\.org|colab\\.research\\.google\\.com|kaggle\\.com|mybinder\\.org|streamlit\\.app|huggingface\\.co/spaces|public\\.tableau\\.com|app\\.powerbi\\.com|github\\.io",
+        "readme": "",
+        "ok": "Notebook o informe publicado",
+        "como": "Publica el análisis donde se pueda leer sin instalar nada: el notebook en nbviewer o Colab, un informe en GitHub Pages o una app en Streamlit Community Cloud, y enlázalo arriba del README.",
+        "ejemplo": "**Notebook:** https://nbviewer.org/github/tu-usuario/ventas/blob/main/notebooks/analisis.ipynb",
+        "etiqueta": "notebook publicado",
+        "etiqueta_en": "published notebook",
+        "frase": "Hay un notebook publicado con los resultados{en}.",
+        "titulo": "Tiene un notebook publicado"
+      },
+      "despliegue": {
+        "archivos": "(^|/)(Dockerfile|environment\\.ya?ml|binder/|runtime\\.txt|streamlit_app\\.py)$",
+        "ci": "papermill|nbconvert|nbmake|jupyter nbconvert|streamlit|dvc repro",
+        "como": "Haz que el análisis se reproduzca con un comando: un environment.yml o Dockerfile con las versiones y un paso de CI que ejecute los notebooks (nbmake o papermill).",
+        "ejemplo": "Un workflow con «pytest --nbmake notebooks/» para comprobar que los notebooks se ejecutan de principio a fin.",
+        "titulo": "Tiene el entorno o el notebook publicado"
+      }
+    },
+    "infra": {
+      "nombre": "Infraestructura o DevOps",
+      "detectar": {
+        "archivos": [
+          "\\.tf$",
+          "(^|/)ansible\\.cfg$",
+          "(^|/)(playbook|site)[^/]*\\.ya?ml$",
+          "(^|/)Chart\\.yaml$",
+          "(^|/)Pulumi\\.ya?ml$",
+          "(^|/)(k8s|kubernetes|manifests)/.+\\.ya?ml$"
+        ],
+        "contenido": [
+          [
+            "\\.ya?ml$",
+            "(?m)^kind:\\s*(Deployment|StatefulSet|Ingress|DaemonSet|CronJob)\\s*$"
+          ]
+        ]
+      },
+      "demo": {
+        "enlaces": "",
+        "readme": "(?is)(!\\[[^\\]]*(diagrama|arquitectura|architecture|diagram)[^\\]]*\\]\\()|(terraform plan|ansible-playbook .*--check|helm template|kubectl get)",
+        "ok": "Diagrama o salida del plan",
+        "como": "La infraestructura se enseña con un diagrama de la arquitectura (una imagen en el README) y la salida de «terraform plan» (o de tu herramienta) en un bloque de código o una captura.",
+        "ejemplo": "![Diagrama de la arquitectura](docs/arquitectura.png)\n\n```\nterraform plan\nPlan: 7 to add, 0 to change, 0 to destroy.\n```",
+        "etiqueta": "diagrama de arquitectura",
+        "etiqueta_en": "architecture diagram",
+        "frase": "Hay un diagrama de la arquitectura en el README.",
+        "titulo": "Tiene un diagrama o una salida de ejemplo"
+      },
+      "despliegue": {
+        "archivos": "\\.tf$|(^|/)(ansible\\.cfg|Chart\\.yaml|Pulumi\\.ya?ml|playbook[^/]*\\.ya?ml)$",
+        "ci": "terraform (init|plan|apply|validate)|ansible-playbook|helm (lint|template|upgrade)|kubectl apply|tflint",
+        "como": "Añade un workflow que valide la infraestructura en cada PR (terraform fmt y validate, y plan) para que nadie aplique algo sin revisar.",
+        "ejemplo": "Pasos del CI: «terraform fmt -check», «terraform validate» y «terraform plan».",
+        "titulo": "Tiene la validación y el despliegue automatizados"
+      }
+    },
+    "web-back": {
+      "nombre": "Web (backend)",
+      "gana_a": {
+        "datos": [
+          [
+            "(^|/)(requirements[^/]*\\.txt|pyproject\\.toml|Pipfile)$",
+            "(?i)\\b(django|flask|fastapi)\\b"
+          ],
+          [
+            "(^|/)composer\\.json$",
+            "laravel/framework"
+          ]
+        ]
+      },
+      "detectar": {
+        "archivos": [],
+        "contenido": [
+          [
+            "(^|/)package\\.json$",
+            "\"(express|@nestjs/core|fastify|koa|@hapi/hapi)\""
+          ],
+          [
+            "(^|/)pom\\.xml$|(^|/)build\\.gradle(\\.kts)?$",
+            "spring-boot-starter-web|spring-boot-starter|quarkus|micronaut"
+          ],
+          [
+            "\\.csproj$",
+            "Microsoft\\.NET\\.Sdk\\.Web|AspNetCore"
+          ],
+          [
+            "(^|/)(requirements[^/]*\\.txt|pyproject\\.toml|Pipfile)$",
+            "(?i)\\b(django|flask|fastapi)\\b"
+          ],
+          [
+            "(^|/)composer\\.json$",
+            "laravel/framework|symfony/"
+          ]
+        ]
+      },
+      "demo": {
+        "enlaces": "",
+        "readme": "",
+        "ok": "",
+        "como": "Despliega gratis la API (Render, Railway, Fly.io…) y pon el enlace arriba del README, con una ruta que se pueda abrir sin autenticarse (por ejemplo /docs o /health).",
+        "ejemplo": "**Demo:** https://tu-api.onrender.com/docs"
+      },
+      "despliegue": {
+        "archivos": "",
+        "ci": "",
+        "como": "Añade un Dockerfile de pocas líneas (FROM, COPY, RUN, CMD) o el render.yaml / fly.toml de tu plataforma, y un job de deploy en el CI.",
+        "ejemplo": "Un Dockerfile que construya la API y un render.yaml que la despliegue desde la rama main."
+      }
+    },
+    "web-full": {
+      "nombre": "Web (full stack)"
+    },
+    "web-front": {
+      "nombre": "Web (frontend)",
+      "detectar": {
+        "archivos": [],
+        "contenido": [
+          [
+            "(^|/)package\\.json$",
+            "\"(react|react-dom|vue|@angular/core|next|svelte|nuxt|vite)\""
+          ]
+        ]
+      }
+    },
+    "otro": {
+      "nombre": "Programa, script o librería",
+      "detectar": {
+        "archivos": [],
+        "contenido": []
+      },
+      "demo": {
+        "enlaces": "youtu\\.be|youtube\\.com|asciinema\\.org|/releases",
+        "readme": "(?i)asciinema|!\\[[^\\]]*\\]\\([^)]*\\.(gif|mp4|webm)\\)",
+        "ok": "GIF, vídeo o grabación de terminal",
+        "como": "Un programa sin web se enseña con un GIF o una grabación de terminal (asciinema) arriba del README, y una sección «Cómo ejecutarlo» con el comando exacto.",
+        "ejemplo": "![Demo](docs/demo.gif)\n\n## Cómo ejecutarlo\n\n<el comando exacto de tu programa>",
+        "etiqueta": "GIF de demostración",
+        "etiqueta_en": "demo GIF",
+        "frase": "Hay un GIF o una grabación que lo muestra funcionando.",
+        "titulo": "Tiene un GIF o una grabación del programa"
+      },
+      "despliegue": {
+        "archivos": "(^|/)(Dockerfile|Makefile|setup\\.py|pyproject\\.toml)$|(^|/)\\.goreleaser",
+        "ci": "release|publish|pypi|jpackage|dotnet publish|cargo publish|goreleaser",
+        "como": "Una librería o un programa se entrega como paquete o Release: publica un JAR, un paquete de PyPI o un binario en las Releases de GitHub desde un workflow.",
+        "ejemplo": "Un workflow que, al crear una etiqueta v1.0.0, construya el paquete y lo adjunte a la Release.",
+        "titulo": "Tiene un paquete o una Release"
+      }
+    }
+  },
+  "ecosistemas": {
+    "maven": {
+      "nombre": "Maven",
+      "detectar": [
+        "(^|/)pom\\.xml$"
+      ],
+      "instalar": "mvn clean install",
+      "ejecutar": "java -jar target/tu-app.jar",
+      "test": "mvn test",
+      "lint": "mvn checkstyle:check",
+      "linter": "Checkstyle o Spotless en el pom.xml",
+      "linter_ejemplo": "Añade el plugin maven-checkstyle-plugin al pom.xml y ejecuta «mvn checkstyle:check»; con Spotless, «mvn spotless:apply» formatea el código.",
+      "dependabot": "maven",
+      "gitignore": "target/, .idea/, *.class, .env",
+      "tests_ejemplo": "Añade JUnit 5 al pom.xml y deja los tests en src/test/java: «mvn test» los ejecuta."
+    },
+    "gradle": {
+      "nombre": "Gradle",
+      "detectar": [
+        "(^|/)build\\.gradle(\\.kts)?$"
+      ],
+      "instalar": "./gradlew build",
+      "ejecutar": "./gradlew run",
+      "test": "./gradlew test",
+      "lint": "./gradlew check",
+      "linter": "ktlint, detekt o Checkstyle en el build.gradle",
+      "linter_ejemplo": "Añade el plugin de ktlint (Kotlin) o de Checkstyle (Java) al build.gradle y ejecuta «./gradlew check».",
+      "dependabot": "gradle",
+      "gitignore": "build/, .gradle/, .idea/, local.properties, .env",
+      "tests_ejemplo": "Deja los tests en src/test y ejecútalos con «./gradlew test»."
+    },
+    "dotnet": {
+      "nombre": ".NET",
+      "detectar": [
+        "\\.csproj$",
+        "\\.sln$"
+      ],
+      "instalar": "dotnet restore",
+      "ejecutar": "dotnet run",
+      "test": "dotnet test",
+      "lint": "dotnet format --verify-no-changes",
+      "linter": "dotnet format con un .editorconfig",
+      "linter_ejemplo": "Añade un .editorconfig a la raíz y ejecuta «dotnet format --verify-no-changes» (en el CI) o «dotnet format» (para arreglar).",
+      "dependabot": "nuget",
+      "gitignore": "bin/, obj/, .vs/, *.user, .env",
+      "tests_ejemplo": "Crea un proyecto de tests (xUnit o NUnit) con «dotnet new xunit» y ejecútalo con «dotnet test»."
+    },
+    "composer": {
+      "nombre": "Composer (PHP)",
+      "detectar": [
+        "(^|/)composer\\.json$"
+      ],
+      "instalar": "composer install",
+      "ejecutar": "php artisan serve",
+      "test": "vendor/bin/phpunit",
+      "lint": "vendor/bin/phpcs",
+      "linter": "PHP_CodeSniffer o Laravel Pint",
+      "linter_ejemplo": "«composer require --dev laravel/pint» y ejecuta «vendor/bin/pint --test» (o PHP_CodeSniffer con «vendor/bin/phpcs»).",
+      "dependabot": "composer",
+      "gitignore": "vendor/, .env, storage/*.key",
+      "tests_ejemplo": "«composer require --dev phpunit/phpunit» y los tests en tests/: «vendor/bin/phpunit» los ejecuta.",
+      "lockfile": "composer.lock",
+      "lock_cmd": "composer install"
+    },
+    "cargo": {
+      "nombre": "Cargo (Rust)",
+      "detectar": [
+        "(^|/)Cargo\\.toml$"
+      ],
+      "instalar": "cargo build",
+      "ejecutar": "cargo run",
+      "test": "cargo test",
+      "lint": "cargo clippy -- -D warnings",
+      "linter": "clippy y rustfmt",
+      "linter_ejemplo": "Ejecuta «cargo clippy -- -D warnings» y «cargo fmt --check» en el CI.",
+      "dependabot": "cargo",
+      "gitignore": "target/, .env",
+      "tests_ejemplo": "Los tests van en el propio código (#[test]) o en tests/: «cargo test» los ejecuta.",
+      "lockfile": "Cargo.lock",
+      "lock_cmd": "cargo build"
+    },
+    "go": {
+      "nombre": "Go",
+      "detectar": [
+        "(^|/)go\\.mod$"
+      ],
+      "instalar": "go mod download",
+      "ejecutar": "go run .",
+      "test": "go test ./...",
+      "lint": "golangci-lint run",
+      "linter": "golangci-lint y gofmt",
+      "linter_ejemplo": "Añade un .golangci.yml y ejecuta «golangci-lint run» en el CI; «gofmt -l .» comprueba el formato.",
+      "dependabot": "gomod",
+      "gitignore": "bin/, *.test, .env",
+      "tests_ejemplo": "Archivos *_test.go junto al código: «go test ./...» los ejecuta todos.",
+      "lockfile": "go.sum",
+      "lock_cmd": "go mod tidy"
+    },
+    "pubspec": {
+      "nombre": "Dart y Flutter",
+      "detectar": [
+        "(^|/)pubspec\\.yaml$"
+      ],
+      "instalar": "flutter pub get",
+      "ejecutar": "flutter run",
+      "test": "flutter test",
+      "lint": "flutter analyze",
+      "linter": "el analizador de Dart con flutter_lints",
+      "linter_ejemplo": "Añade «flutter_lints» a dev_dependencies, un analysis_options.yaml y ejecuta «flutter analyze».",
+      "dependabot": "pub",
+      "gitignore": ".dart_tool/, build/, .env, *.iml",
+      "tests_ejemplo": "Los tests van en test/ con sufijo _test.dart: «flutter test» los ejecuta.",
+      "lockfile": "pubspec.lock",
+      "lock_cmd": "flutter pub get"
+    },
+    "terraform": {
+      "nombre": "Terraform",
+      "detectar": [
+        "\\.tf$"
+      ],
+      "instalar": "terraform init",
+      "ejecutar": "terraform plan",
+      "test": "terraform validate",
+      "lint": "terraform fmt -check",
+      "linter": "terraform fmt y tflint",
+      "linter_ejemplo": "Ejecuta «terraform fmt -check» y «tflint» en el CI, junto con «terraform validate».",
+      "dependabot": "terraform",
+      "gitignore": ".terraform/, *.tfstate, *.tfstate.backup, *.tfvars",
+      "tests_ejemplo": "«terraform validate» y «terraform plan» en cada PR; para ir más allá, pruebas con Terratest.",
+      "lockfile": ".terraform.lock.hcl",
+      "lock_cmd": "terraform init"
+    },
+    "unity": {
+      "nombre": "Unity",
+      "primero": true,
+      "detectar": [
+        "(^|/)ProjectSettings/ProjectVersion\\.txt$"
+      ],
+      "instalar": "Abre la carpeta con Unity Hub (Unity 2022.3 LTS)",
+      "ejecutar": "Abre la escena Main y pulsa Play",
+      "test": "game-ci/unity-test-runner",
+      "lint": "dotnet format --verify-no-changes",
+      "linter": "un .editorconfig y dotnet format sobre los scripts de C#",
+      "linter_ejemplo": "Añade un .editorconfig a la raíz y ejecuta «dotnet format --verify-no-changes» sobre el .sln que genera Unity.",
+      "dependabot": "nuget",
+      "gitignore": "Library/, Temp/, Logs/, obj/, UserSettings/, *.csproj, *.sln",
+      "tests_ejemplo": "Crea tests en Assets/Tests con el Unity Test Runner (Window > General > Test Runner) y ejecútalos en el CI con game-ci/unity-test-runner."
+    },
+    "godot": {
+      "nombre": "Godot",
+      "primero": true,
+      "detectar": [
+        "(^|/)project\\.godot$"
+      ],
+      "instalar": "Abre project.godot con Godot 4",
+      "ejecutar": "Pulsa F5 para jugar",
+      "test": "gdUnit4",
+      "lint": "gdlint .",
+      "linter": "gdtoolkit (gdlint y gdformat)",
+      "linter_ejemplo": "«pip install gdtoolkit» y ejecuta «gdlint .» y «gdformat --check .» en el CI.",
+      "dependabot": "github-actions",
+      "gitignore": ".godot/, .import/, export_presets.cfg, *.translation",
+      "tests_ejemplo": "Instala el addon gdUnit4 o GUT y deja los tests en test/; el addon trae su comando de ejecución."
+    },
+    "python": {
+      "nombre": "Python",
+      "detectar": [
+        "(^|/)(pyproject\\.toml|requirements[^/]*\\.txt|setup\\.py|Pipfile)$"
+      ],
+      "instalar": "pip install -r requirements.txt",
+      "ejecutar": "python -m tu_paquete",
+      "test": "pytest",
+      "lint": "ruff check .",
+      "linter": "Ruff",
+      "linter_ejemplo": "Añade [tool.ruff] a pyproject.toml y ejecuta «ruff check .» y «ruff format --check .» en el CI.",
+      "dependabot": "pip",
+      "gitignore": "__pycache__/, .venv/, .env, dist/, *.egg-info/",
+      "tests_ejemplo": "Los tests van en tests/ con nombre test_*.py y una sección [tool.pytest.ini_options] en pyproject.toml; «pytest» los ejecuta.",
+      "lockfile": "uv.lock o poetry.lock",
+      "lock_cmd": "uv lock"
+    },
+    "npm": {
+      "nombre": "Node",
+      "detectar": [
+        "(^|/)package\\.json$"
+      ]
+    }
+  },
+  "plantillas": {
+    "repo.readme-arrancar": {
+      "como": "Añade una sección «Cómo ejecutarlo» con requisitos y los comandos exactos en un bloque de código.",
+      "ejemplo": "## Cómo ejecutarlo\n\n```bash\n{instalar}\n{ejecutar}\n```"
+    },
+    "repo.ci-tests": {
+      "como": "Añade al workflow los pasos de lint y tests ({lint} y {test}).",
+      "ejemplo": "Añade al workflow dos pasos: «- run: {lint}» y «- run: {test}»."
+    },
+    "repo.linter": {
+      "como": "Añade {linter} y un formateador.",
+      "ejemplo": "{linter_ejemplo}"
+    },
+    "repo.gitignore": {
+      "como": "Crea .gitignore con la plantilla de tu stack (gitignore.io) e incluye .env y las carpetas de dependencias y build.",
+      "ejemplo": "Un .gitignore para {nombre}: {gitignore}."
+    },
+    "repo.dependencias-auto": {
+      "como": "Añade .github/dependabot.yml con los ecosistemas de tu stack (o renovate.json si usas GitLab).",
+      "ejemplo": "Crea .github/dependabot.yml con «package-ecosystem: {dependabot}», «directory: \"/\"» y «interval: weekly»."
+    },
+    "repo.tests-comando": {
+      "como": "Haz que los tests se ejecuten con un único comando estándar ({test}).",
+      "ejemplo": "{tests_ejemplo}"
+    },
+    "repo.lockfile": {
+      "como": "Sube el lockfile ({lockfile}) para que todos instalen las mismas versiones.",
+      "ejemplo": "Ejecuta «{lock_cmd}» y sube {lockfile} al repo."
+    }
+  },
+  "consejos": {
+    "unity": {
+      "repo.ci-tests": {
+        "como": "Añade un workflow con game-ci que ejecute los tests del Unity Test Runner y compruebe el formato de los scripts.",
+        "ejemplo": "Un paso «uses: game-ci/unity-test-runner@v4» y otro «run: dotnet format --verify-no-changes»."
+      },
+      "repo.dependencias-auto": {
+        "como": "Unity guarda sus paquetes en Packages/manifest.json, que Dependabot no revisa: fija la versión del editor (ProjectSettings/ProjectVersion.txt) y anota en el README las versiones de los paquetes clave.",
+        "ejemplo": "En el README: «Unity 2022.3.10f1 · Cinemachine 2.9 · Input System 1.7»."
+      }
+    },
+    "godot": {
+      "repo.dependencias-auto": {
+        "como": "Godot no tiene gestor de paquetes: anota en el README la versión del motor y de los addons que usas, y deja los addons dentro de addons/.",
+        "ejemplo": "En el README: «Godot 4.2 · gdUnit4 4.2»."
+      }
+    },
+    "maven": {
+      "repo.lockfile": {
+        "como": "Maven no usa lockfile: fija la versión exacta de cada dependencia en el pom.xml (sin rangos ni LATEST) y centraliza las versiones en dependencyManagement.",
+        "ejemplo": "<version>3.3.4</version> en cada dependencia, nunca [3.0,) ni LATEST."
+      },
+      "repo.secretos": {
+        "como": "Mueve cada clave a la configuración externa de tu stack, bórrala del código y del historial, y rótala en el proveedor.",
+        "ejemplo": "En application.properties escribe spring.datasource.password=${DB_PASSWORD} y define DB_PASSWORD en tu entorno; sube solo un application.properties.example."
+      }
+    },
+    "gradle": {
+      "repo.lockfile": {
+        "como": "Activa el bloqueo de dependencias de Gradle y sube los archivos de bloqueo, o fija versiones exactas en el build.gradle.",
+        "ejemplo": "dependencyLocking { lockAllConfigurations() } y «./gradlew dependencies --write-locks»."
+      },
+      "repo.secretos": {
+        "como": "Mueve cada clave a la configuración externa de tu stack, bórrala del código y del historial, y rótala en el proveedor.",
+        "ejemplo": "En application.properties escribe spring.datasource.password=${DB_PASSWORD} (o lee System.getenv(\"DB_PASSWORD\")) y define DB_PASSWORD en tu entorno."
+      }
+    },
+    "dotnet": {
+      "repo.lockfile": {
+        "como": "Activa el archivo de bloqueo de NuGet y súbelo al repo.",
+        "ejemplo": "<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile> en el .csproj y sube packages.lock.json."
+      },
+      "repo.secretos": {
+        "como": "Mueve cada clave a la configuración externa de tu stack, bórrala del código y del historial, y rótala en el proveedor.",
+        "ejemplo": "Guarda el valor con «dotnet user-secrets set \"Db:Password\" \"...\"» y léelo desde configuration[\"Db:Password\"]; en producción, una variable de entorno."
+      }
+    },
+    "npm": {
+      "repo.readme-arrancar": {
+        "como": "Añade una sección \"Cómo ejecutarlo\" con requisitos y los comandos exactos en un bloque de código.",
+        "ejemplo": "## Cómo ejecutarlo\n\n```bash\nnpm install\ncp .env.example .env\nnpm run dev\n```"
+      },
+      "repo.tests-comando": {
+        "como": "Configura el script \"test\" en el package.json.",
+        "ejemplo": "En package.json: \"scripts\": { \"test\": \"vitest run\" }."
+      },
+      "repo.linter": {
+        "como": "Añade ESLint o Biome y un formateador (Prettier).",
+        "ejemplo": "npm i -D eslint prettier, y un script \"lint\" en el package.json."
+      },
+      "repo.lockfile": {
+        "como": "Sube el lockfile (package-lock.json o pnpm-lock.yaml) para que todos instalen las mismas versiones.",
+        "ejemplo": "Ejecuta «npm install» (genera package-lock.json) y sube el archivo al repo."
+      },
+      "repo.versiones": {
+        "como": "Sube a una versión con soporte (Node 22 o 24, Angular 20+) y comprueba que los tests pasan.",
+        "ejemplo": "Cambia FROM node:18 por FROM node:22 en el Dockerfile y el campo \"engines\" del package.json; después ejecuta los tests."
+      },
+      "repo.ci-tests": {
+        "como": "Añade al workflow los pasos de lint y tests (npm run lint y npm test).",
+        "ejemplo": "Añade al workflow dos pasos: «- run: npm run lint» y «- run: npm test»."
+      },
+      "repo.despliegue": {
+        "como": "Añade un Dockerfile o la configuración de tu plataforma (vercel.json, netlify.toml, render.yaml…) o un job de deploy.",
+        "ejemplo": "Un Dockerfile de cuatro líneas (FROM, COPY, RUN, CMD) o un vercel.json si es una web estática."
+      },
+      "repo.secretos": {
+        "como": "Mueve cada clave a variables de entorno, bórrala del código y del historial, y rótala en el proveedor.",
+        "ejemplo": "Sustituye const key = \"sk-...\" por const key = process.env.OPENAI_API_KEY, guarda el valor real en .env y rota la clave en el panel del proveedor."
+      },
+      "repo.gitignore": {
+        "como": "Crea .gitignore con la plantilla de Node e incluye .env y las carpetas de dependencias y build.",
+        "ejemplo": "Un .gitignore para Node: node_modules/, dist/, .env, .DS_Store."
+      },
+      "repo.peso": {
+        "como": "Elimina node_modules y los binarios con git rm -r --cached, añádelos a .gitignore y usa Git LFS si de verdad necesitas binarios.",
+        "ejemplo": "git rm -r --cached node_modules && echo \"node_modules/\" >> .gitignore && git commit -m \"chore: deja de versionar node_modules\""
+      },
+      "repo.dependencias-auto": {
+        "como": "Añade .github/dependabot.yml con los ecosistemas de tu stack (o renovate.json si usas GitLab).",
+        "ejemplo": "Crea .github/dependabot.yml con «package-ecosystem: npm», «directory: \"/\"» y «interval: weekly»."
+      }
+    },
+    "python": {
+      "repo.secretos": {
+        "como": "Mueve cada clave a la configuración externa de tu stack, bórrala del código y del historial, y rótala en el proveedor.",
+        "ejemplo": "Sustituye KEY = \"sk-...\" por KEY = os.environ[\"OPENAI_API_KEY\"], guarda el valor real en un .env que no se sube y rota la clave en el panel del proveedor."
+      }
+    }
+  },
+  "consejos_clase": {
+    "infra": {
+      "repo.tests": {
+        "como": "La infraestructura también se prueba: valida cada módulo con «terraform validate» y escribe tests con «terraform test» (o Terratest; Molecule si usas Ansible).",
+        "ejemplo": "Un archivo tests/red.tftest.hcl con un run «plan» que compruebe que la subred privada no tiene IP pública: «terraform test» lo ejecuta."
+      }
+    },
+    "movil/gradle": {
+      "repo.readme-arrancar": {
+        "como": "Añade una sección «Cómo ejecutarlo» con la versión de Android Studio y del SDK, y los comandos para compilar e instalar la app en un emulador o un móvil.",
+        "ejemplo": "## Cómo ejecutarlo\n\nAbre el proyecto en Android Studio (SDK 34) y pulsa Run, o desde la terminal con un emulador abierto:\n\n```bash\n./gradlew installDebug\n```"
+      }
+    },
+    "web-back/composer": {
+      "repo.demo": {
+        "como": "Despliega gratis la aplicación (Railway, Render o Fly.io con su Dockerfile de PHP) y pon el enlace arriba del README, con una página que se pueda abrir sin iniciar sesión.",
+        "ejemplo": "**Demo:** https://tu-app.up.railway.app"
+      }
+    }
+  },
+  "otro_ecosistemas": [
+    "python",
+    "go",
+    "cargo",
+    "maven",
+    "gradle",
+    "dotnet"
+  ],
+  "readme_plantilla": "(?i)this template provides|bootstrapped with|getting started with create react app|spring initializr|reference documentation|this is a \\[?next\\.js\\]? project|generated with \\[?angular cli|react \\+ vite|vite \\+ (react|vue|svelte)|^# vue 3 \\+ vite|this is a starter|lorem ipsum|add your description here"
+}

@@ -1,0 +1,23 @@
+{
+  "nota": "consultora, sin banda, viajar",
+  "imprescindibles": [
+    "Java",
+    "Spring Boot",
+    "Angular",
+    "TypeScript",
+    "SQL",
+    "Oracle",
+    "PostgreSQL"
+  ],
+  "deseables": [
+    "Maven",
+    "CI/CD",
+    "Scrum/Agile"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "consultora",
+    "viajar",
+    "salario-sin-banda"
+  ]
+}

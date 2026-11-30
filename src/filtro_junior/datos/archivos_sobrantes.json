@@ -1,0 +1,14 @@
+{
+  "descripcion": "Archivos que no son parte del proyecto y suelen colarse en un repo. Solo se avisa, no puntúa (modo sombra). Los patrones se comparan con la ruta relativa.",
+  "patrones": {
+    "sistema": "(^|/)(\\.DS_Store|Thumbs\\.db|desktop\\.ini|\\._[^/]+)$",
+    "copia": "(^|/)(copia de |copy of )[^/]+$|(^|/)[^/]*( - copia| - copy|\\s\\(\\d+\\))(\\.\\w+)?$"
+  },
+  "motivos": {
+    "sistema": "lo crea tu sistema operativo",
+    "copia": "parece una copia del archivo original"
+  },
+  "max_listados": 5,
+  "aviso": "Archivos que sobran en el repo ({n}): {lista}. {consejo}",
+  "consejo": "No son parte del proyecto: bórralos del repo (git rm) y, si los crea tu sistema, añádelos al .gitignore."
+}

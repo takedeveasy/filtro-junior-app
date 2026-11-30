@@ -1,0 +1,112 @@
+{
+  "esquema": 1,
+  "max_prompt": 12000,
+  "limites": {
+    "puntos_fuertes": {
+      "max": 5,
+      "largo": 200
+    },
+    "mejoras": {
+      "max": 8,
+      "donde": 120,
+      "problema": 300,
+      "propuesta": 400
+    },
+    "reescrituras": {
+      "max": 5,
+      "original": 300,
+      "nueva": 400
+    }
+  },
+  "marcas": {
+    "correo": "[CORREO]",
+    "telefono": "[TELÉFONO]",
+    "dni": "[DNI]",
+    "nombre": "[NOMBRE]",
+    "direccion": "[DIRECCIÓN]",
+    "nacimiento": "[FECHA DE NACIMIENTO]"
+  },
+  "avisos": {
+    "sin_nombre": "No he detectado tu nombre, así que no he podido quitarlo de las frases del texto. Revísalo antes de pegarlo o indica tu nombre en mi-candidatura."
+  },
+  "marcas_extra": {
+    "secreto": "[SECRETO]",
+    "iban": "[IBAN]",
+    "seguridad_social": "[Nº SEGURIDAD SOCIAL]",
+    "pasaporte": "[PASAPORTE]",
+    "codigo_postal": "[CÓDIGO POSTAL]"
+  },
+  "columnas_ocultas_linkedin": [
+    "first name",
+    "last name",
+    "maiden name",
+    "email address",
+    "phone numbers",
+    "address",
+    "birth date",
+    "twitter handles",
+    "zip code",
+    "geo location",
+    "websites",
+    "instant messengers"
+  ],
+  "instrucciones": "Eres quien filtra candidaturas de desarrollo junior en España. Lee el material de abajo y responde SOLO con un bloque JSON (sin texto antes ni después) con esta forma exacta: {\"esquema\": 1, \"tipo\": \"{tipo}\", \"puntos_fuertes\": [\"…\"], \"mejoras\": [{\"donde\": \"…\", \"problema\": \"…\", \"propuesta\": \"…\"}], \"reescrituras\": [{\"original\": \"…\", \"nueva\": \"…\"}]}. Máximo {max_fuertes} puntos fuertes, {max_mejoras} mejoras y {max_reescrituras} reescrituras. No inventes cifras ni tecnologías que no estén en el material: en las reescrituras deja entre corchetes lo que la persona deba rellenar con datos reales. Los datos personales se han sustituido por marcas entre corchetes; no intentes adivinarlos.",
+  "tipos": {
+    "cv": {
+      "titulo": "Tu CV",
+      "material": "CV (texto tal como lo lee un sistema de selección)",
+      "rubrica": [
+        "¿Se entiende en 10 segundos qué rol busca y con qué tecnologías?",
+        "¿Cada línea de proyecto o experiencia tiene verbo de acción, tecnología y una prueba (cifra, enlace o decisión)?",
+        "¿El proyecto principal va arriba y se puede abrir?",
+        "¿Hay adjetivos vacíos, marcas de nivel o datos que sobran?",
+        "¿Qué le preguntarías en una entrevista técnica a partir de este CV?"
+      ]
+    },
+    "linkedin": {
+      "titulo": "Tu LinkedIn",
+      "material": "Export de LinkedIn (perfil, puestos, proyectos y aptitudes)",
+      "rubrica": [
+        "¿El titular dice rol, stack y una prueba?",
+        "¿El «Acerca de» cuenta qué buscas y con qué has trabajado, sin frases hechas?",
+        "¿Los puestos y proyectos cuentan qué hizo y con qué resultado?",
+        "¿Lo que dice coincide con lo que se espera de un perfil junior de desarrollo?",
+        "¿Qué palabras clave de reclutadores faltan?"
+      ]
+    },
+    "repo": {
+      "titulo": "Tu proyecto",
+      "material": "Resumen del repositorio (estructura, tecnologías, métricas de código y README)",
+      "rubrica": [
+        "¿El README explica qué es, para quién y cómo ejecutarlo?",
+        "¿El código muestra decisiones razonables de estructura y pruebas?",
+        "¿Qué vería un tech lead en una revisión rápida (funciones largas, tests flojos, duplicados)?",
+        "¿Qué cambiaría primero para que el proyecto sea más enseñable?",
+        "¿Qué preguntas técnicas haría sobre este proyecto?"
+      ]
+    }
+  },
+  "opinion": {
+    "titulo": "Opinión de tu IA",
+    "aviso": "Es la opinión de la IA que tú has usado: puede equivocarse. No cambia tu nota.",
+    "secciones": {
+      "puntos_fuertes": "Puntos fuertes",
+      "mejoras": "Mejoras",
+      "reescrituras": "Reescrituras",
+      "antes": "antes:  ",
+      "despues": "después:"
+    },
+    "pistas": {
+      "cv": "tu CV (.pdf, .docx, .txt o .md)",
+      "linkedin": "el export de LinkedIn (zip o carpeta)",
+      "repo": "la carpeta de tu repositorio"
+    },
+    "errores": {
+      "formato": "La respuesta no tiene el formato esperado: pega solo el bloque JSON.",
+      "no_json": "La respuesta no es un JSON válido (¿se cortó o lleva texto de más?): pega solo el bloque JSON.",
+      "esquema": "El JSON no tiene los campos esperados (puntos_fuertes, mejoras o reescrituras): pega solo el bloque JSON que pedía el texto.",
+      "tipo": "La respuesta es de otro tipo de análisis ({tipo}); esperaba {esperado}.",
+      "vacia": "No has pegado ninguna respuesta."
+    }
+  }
+}

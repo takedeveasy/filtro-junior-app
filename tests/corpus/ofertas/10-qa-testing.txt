@@ -1,0 +1,16 @@
+QA Tester junior — Servicios Zenit (Madrid)
+
+Zenit es una consultora de software con proyectos para nuestros clientes del sector público y bancario.
+
+Requisitos
+- Conocimientos de testing manual y automatizado
+- Selenium o Cypress
+- Jira para gestionar incidencias
+- Metodología Scrum
+
+Se valorará
+- Playwright
+- SQL básico
+- ISTQB Foundation
+
+Contrato indefinido, 26.000 €/año. Teletrabajo parcial.

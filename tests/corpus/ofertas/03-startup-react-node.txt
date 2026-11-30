@@ -1,0 +1,16 @@
+Frontend developer junior · Pinzas Labs (remoto)
+
+Pinzas Labs es una startup de 12 personas que construye herramientas de facturación para autónomos. Buscamos a alguien con ganas de aprender rápido y de tocar producto desde el primer día.
+
+Lo que necesitas (must have)
+- React y TypeScript
+- Node.js para el BFF
+- Haber desplegado algo tuyo, aunque sea pequeño
+
+Nice to have
+- Docker
+- AWS
+- Tests con Jest o Vitest
+
+Cómo trabajamos
+Equipo 100% remoto en España, con una reunión semanal presencial opcional. Horario flexible. Sueldo a negociar según tu experiencia.

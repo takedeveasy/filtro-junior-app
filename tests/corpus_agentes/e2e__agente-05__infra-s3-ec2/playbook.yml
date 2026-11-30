@@ -1,0 +1,20 @@
+---
+- name: Preparar servidor base
+  hosts: servidores
+  become: true
+  tasks:
+    - name: Actualizar paquetes
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: dist
+
+    - name: Instalar Docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+
+    - name: Arrancar Docker al inicio
+      ansible.builtin.systemd:
+        name: docker
+        enabled: true
+        state: started

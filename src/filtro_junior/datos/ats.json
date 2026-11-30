@@ -1,0 +1,38 @@
+{
+  "descripcion": "Umbrales de la comprobación de texto oculto y relleno de palabras clave, y secciones que un ATS espera encontrar.",
+  "letras_minimas_para_puntuar": 100,
+  "pdftotext": {
+    "version_minima": 22,
+    "aviso": "Tu pdftotext es la versión {version}, muy antigua: puede leer mal las columnas y los acentos de tu CV. Actualiza poppler (o instala pypdf con «pip install pypdf») y vuelve a revisarlo."
+  },
+  "foto": {
+    "aviso": "Tu CV lleva una foto. No es obligatoria y no suma: los ATS no la leen y muchas empresas prefieren el CV sin ella para evitar sesgos. Si la mantienes, que sea pequeña y profesional.",
+    "min_ancho_emu": 540000,
+    "min_pixeles": 120,
+    "proporcion_min": 0.75,
+    "proporcion_max": 1.4
+  },
+  "sin_texto": {
+    "etiqueta": "No puedo leer tu CV",
+    "resumen": "No puedo leer tu CV: no he podido sacar texto de él; parece una imagen, un PDF escaneado o un diseño exportado como imagen. Un sistema de selección lo leerá vacío y yo no puedo comprobar nada, así que no le pongo nota (cualquier número sería inventado). Expórtalo como PDF con texto (desde Word, Google Docs o Canva con «PDF estándar») y vuelve a revisarlo. Se comprueba abriéndolo y seleccionando una frase con el ratón: si se selecciona, tiene texto."
+  },
+  "sin_texto_plano": {
+    "etiqueta": "Tu CV está vacío",
+    "resumen": "No hay texto en tu CV: el archivo está vacío o casi sin texto. Escribe o pega tu CV en él, guárdalo y vuelve a revisarlo. Mientras no haya texto no le pongo nota (cualquier número sería inventado)."
+  },
+  "nota_formato": "Esta nota mide sobre todo el formato de tu CV: que un sistema de selección lo lea bien y que tenga lo que se espera. No dice si el contenido es bueno. Para eso, pide la opinión de tu IA con «filtro profundo cv tu-cv.pdf --prompt» (los datos personales se quitan antes).",
+  "tamano_minimo_pt": 4,
+  "max_terminos_en_bloque": 25,
+  "max_palabras_por_termino": 4,
+  "max_repeticiones": 8,
+  "excluir_repeticion": ["Git", "Testing", "Inglés", "IA generativa", "Scrum/Agile", "REST", "CI/CD", "Linux"],
+  "secciones": {
+    "perfil": "Perfil",
+    "proyecto": "Proyectos",
+    "experiencia": "Experiencia",
+    "formacion": "Formación",
+    "habilidades": "Habilidades",
+    "idiomas": "Idiomas"
+  },
+  "secciones_esperadas": ["proyecto", "experiencia", "formacion", "habilidades"]
+}

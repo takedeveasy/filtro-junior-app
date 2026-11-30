@@ -1,0 +1,4 @@
+config_version=5
+[application]
+config/name="Godot Plat"
+config/features=PackedStringArray("4.2")

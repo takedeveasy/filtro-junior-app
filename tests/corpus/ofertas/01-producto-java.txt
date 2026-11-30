@@ -1,0 +1,23 @@
+Desarrollador/a Java junior · Lumbrera Software (Valencia)
+
+Somos Lumbrera, una empresa de producto con una plataforma de reservas para clubes deportivos que usan más de 400 clubes en España.
+
+Qué harás
+Trabajarás en el equipo de backend desarrollando nuevas funcionalidades de nuestra API, junto a una persona senior que te acompañará.
+
+Requisitos
+- Java y Spring Boot (puedes haberlo usado en un proyecto de clase o en prácticas)
+- SQL y PostgreSQL
+- Git
+- Ganas de aprender y buen nivel de comunicación
+
+Se valorará
+- Docker
+- Angular
+- Inglés técnico
+
+Qué ofrecemos
+- Contrato indefinido con una banda salarial de 24.000 a 28.000 € brutos anuales
+- Modalidad híbrida: 2 días en la oficina de Valencia
+- Jornada intensiva en verano y los viernes
+- Plan de formación a cargo de la empresa y mentoring durante los 6 primeros meses

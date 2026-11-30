@@ -1,0 +1,20 @@
+{
+  "nota": "inglés",
+  "imprescindibles": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "Git"
+  ],
+  "deseables": [
+    "Docker",
+    "Kubernetes",
+    "AWS"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "salario-sin-banda",
+    "teletrabajo",
+    "formacion"
+  ]
+}

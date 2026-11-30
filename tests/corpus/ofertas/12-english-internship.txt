@@ -1,0 +1,12 @@
+Software Engineering Intern (paid internship) — Fjord Systems, hybrid in Barcelona
+
+Join our product team for a 6-month paid internship. You will ship real features with a mentor.
+
+Requirements
+- Java or JavaScript
+- Basic SQL
+- Fluent English
+
+Bonus points
+- React
+- Docker

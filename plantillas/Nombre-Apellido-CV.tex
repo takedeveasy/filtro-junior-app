@@ -1,0 +1,60 @@
+% CV de una columna que leen bien los ATS. Compílalo con pdflatex (Overleaf vale) y guarda el PDF como Nombre-Apellido-CV.pdf.
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.8cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{petroleo}{HTML}{193A44}
+\titleformat{\section}{\color{petroleo}\bfseries\normalsize}{}{0pt}{}[\vspace{-6pt}\color{petroleo}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\setlist[itemize]{leftmargin=12pt,itemsep=1pt,topsep=2pt}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\color{petroleo}\LARGE\bfseries Nombre Apellido}\\[2pt]
+{\color{petroleo}\large Desarrollador web junior · Java, Spring Boot y Angular}\\[3pt]
+{\small Ciudad (presencial, híbrido o remoto) · nombre.apellido@email.com · +34 600 000 000 · \href{https://linkedin.com/in/tu-usuario}{linkedin.com/in/tu-usuario} · \href{https://github.com/tu-usuario}{github.com/tu-usuario}}
+\section*{PERFIL}
+Desarrollador web titulado en DAW, con 3 meses de prácticas en una consultora. Construyo aplicaciones con Spring Boot y Angular a partir de una spec, con tests en cada cambio y revisando el código que propone la IA antes de integrarlo. Busco mi primer puesto en un equipo de producto o de consultoría donde las revisiones de código sean parte del día a día.
+\section*{PROYECTOS DESTACADOS}
+\textbf{PistaLibre} · reservas de pistas deportivas · demo: \href{https://tu-proyecto.onrender.com}{tu-proyecto.onrender.com} · \href{https://github.com/tu-usuario/pistalibre}{github.com/tu-usuario/pistalibre}
+\begin{itemize}
+  \item Stack: Java 21, Spring Boot 3, Angular 18, PostgreSQL y Docker.
+  \item Definí 4 specs con criterios de aceptación antes de escribir código; cada una se cerró con un PR revisado.
+  \item 24 tests (JUnit y Testcontainers) en GitHub Actions en cada PR: la rama principal no acepta cambios sin pasarlos.
+  \item Una restricción de PostgreSQL impide las reservas solapadas; documenté la decisión en un ADR.
+\end{itemize}
+\textbf{Gastos de Piso} · reparto de gastos entre compañeros · \href{https://github.com/tu-usuario/gastos-piso}{github.com/tu-usuario/gastos-piso}
+\begin{itemize}
+  \item API REST con 9 endpoints documentados con OpenAPI y validación de cada entrada.
+  \item Lo usan 4 personas desde enero de 2026; sus 3 peticiones de mejora están resueltas en los issues.
+\end{itemize}
+\section*{HABILIDADES TÉCNICAS}
+\textbf{Lenguajes:} Java, TypeScript, SQL, HTML y CSS\\
+\textbf{Backend:} Spring Boot, Spring Data JPA, API REST, PostgreSQL y MySQL\\
+\textbf{Frontend:} Angular, RxJS y formularios reactivos\\
+\textbf{Calidad y despliegue:} JUnit, Mockito, Testcontainers, Git, GitHub Actions y Docker\\
+\textbf{Forma de trabajar:} specs con criterios de aceptación · PR pequeños · revisión del código generado por IA\\
+\section*{EXPERIENCIA}
+\textbf{Desarrollador en prácticas (FCT)} · Nombre de la empresa, Ciudad · mar. 2026 – jun. 2026
+\begin{itemize}
+  \item Corregí 6 incidencias en una aplicación interna en Java y añadí tests a cada módulo que toqué.
+  \item Automaticé la carga de un informe semanal: de 2 horas a 5 minutos.
+\end{itemize}
+\textbf{Dependiente, fines de semana} · Nombre del comercio · 2022 – 2025
+\begin{itemize}
+  \item Atendí a clientes en hora punta y formé a 3 compañeros nuevos en caja y almacén.
+\end{itemize}
+\section*{FORMACIÓN}
+CFGS Desarrollo de Aplicaciones Web · Nombre del centro · 2024 – 2026\\
+Bachillerato de Ciencias · Nombre del instituto · 2022 – 2024\\
+\section*{CERTIFICACIONES Y CURSOS}
+Curso de Spring Boot y testing (40 h) · Plataforma o centro · 2025\\
+\section*{IDIOMAS}
+Español nativo · Inglés B2 (lectura técnica fluida, conversación en reuniones)\\
+\end{document}

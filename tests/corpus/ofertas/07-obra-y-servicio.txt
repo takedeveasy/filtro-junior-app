@@ -1,0 +1,14 @@
+Programador PHP/Laravel – Tecnologías Albatros (Zaragoza)
+
+Contrato por obra y servicio vinculado a un proyecto de 8 meses para una cadena de supermercados.
+
+Imprescindible:
+- PHP 8 y Laravel
+- MySQL
+- HTML, CSS y algo de JavaScript
+
+Deseable:
+- Vue.js
+- Experiencia con APIs REST
+
+Jornada completa de lunes a viernes. Presencial en Zaragoza.

@@ -1,0 +1,18 @@
+{
+  "nota": "junior que pide 3 años",
+  "imprescindibles": [
+    "Java",
+    "Spring Boot",
+    "Oracle",
+    "SQL",
+    "Kafka"
+  ],
+  "deseables": [
+    "Microservicios"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "junior-experiencia",
+    "salario-sin-banda"
+  ]
+}

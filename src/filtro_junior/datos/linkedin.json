@@ -1,0 +1,86 @@
+{
+  "descripcion": "Qué se lee del export oficial de LinkedIn y cómo se puntúa. Solo se abren estos siete archivos; el resto (Connections.csv, messages.csv, Invitations.csv…) no se abre nunca.",
+  "archivos": ["Profile.csv", "Positions.csv", "Education.csv", "Skills.csv", "Projects.csv", "Certifications.csv", "Languages.csv"],
+  "columnas": {
+    "Profile.csv": ["first name", "last name", "headline", "summary", "industry", "geo location", "websites", "address", "zip code"],
+    "Positions.csv": ["company name", "title", "description", "location", "started on", "finished on"],
+    "Education.csv": ["school name", "start date", "end date", "notes", "degree name", "activities"],
+    "Skills.csv": ["name"],
+    "Projects.csv": ["title", "description", "url", "started on", "finished on"],
+    "Certifications.csv": ["name", "url", "authority", "started on", "finished on", "license number"],
+    "Languages.csv": ["name", "proficiency"]
+  },
+  "max_bytes_por_archivo": 20000000,
+  "titular_max": 120,
+  "acerca_min": 300,
+  "acerca_max": 2000,
+  "aptitudes_min": 5,
+  "frases_vacias": [
+    "en\\s+busca\\s+de\\s+(?:nuevos?\\s+)?retos?",
+    "apasionad[oa]",
+    "motivad[oa]",
+    "proactiv[oa]",
+    "ganas\\s+de\\s+aprender",
+    "hambre\\s+de\\s+aprender",
+    "team\\s*player",
+    "orientad[oa]\\s+a\\s+resultados",
+    "entusiasta",
+    "persona\\s+din[aá]mic[oa]",
+    "buscando\\s+mi\\s+(?:primera|primer)",
+    "estudiante\\s+en\\s+busca"
+  ],
+  "open_to_work": "#?open\\s*to\\s*work|abiert[oa]\\s+a\\s+(?:nuevas\\s+)?oportunidades|buscando\\s+(?:empleo|trabajo)",
+  "rol": "desarroll\\w*|developer|programador\\w*|ingenier\\w*|engineer|full[\\s-]?stack|back[\\s-]?end|front[\\s-]?end|software|\\bweb\\b|m[oó]vil|mobile|android|\\bios\\b|\\bqa\\b|devops|\\bdatos\\b|\\bdata\\b",
+  "cifra": "\\d[\\d.,]*\\s*(?:%|tests?|pruebas|usuarios?|clientes?|commits|reglas|endpoints|m[oó]dulos|pantallas|ofertas|incidencias|descargas|estrellas|personas|alumnos|empleados|socios|pedidos|peticiones|reservas|ms\\b|milisegundos|segundos|minutos|horas|users?|tests? passing)",
+  "proyecto_construido": "\\b(?:constru[ií]|desarroll[eé]|cre[eé]|hice|program[eé]|dise[ñn][eé]|implement[eé]|levant[eé]|built|developed|created|made)\\s+(?:[^\\s.;:]+\\s+){0,6}?(?:con|en|usando|sobre|with|using|in)\\s+(?P<stack>[^.;\\n]{1,80})",
+  "comprobable": "\\bdemo\\b|desplegad[oa]|en\\s+producci[oó]n|publicad[oa]|\\bonline\\b|cobertura|github\\.com",
+  "proyecto_generico": "\\b(?:proyecto|proyectos|tfg|tfm|aplicaci[oó]n|app|api|portfolio)\\b",
+  "accion": "\\b(?:desarroll|implement|cre[eé]|constru|dise[ñn]|mejor[eé]|correg|migr|automatic|configur|document|optimiz|integr|a[ñn]ad|reduj|ayud[eé]|gestion|atend|form[eé]|program|prob[eé]|mantuv|despleg|refactor|resolv|coordin|realic|ofrec|trabaj[eé]|colabor|aprend[ií]|vend[ií]|prepar|organiz|reparti|limpi|control|revis|supervis|montaj|instal)\\w*|\\d",
+  "portfolio": "github\\.io|vercel\\.app|netlify\\.app|pages\\.dev|onrender\\.com|herokuapp\\.com|\\.dev(?:/|$)|portfolio|portafolio",
+  "meses": {
+    "ene": 1, "enero": 1, "jan": 1, "january": 1, "feb": 2, "febrero": 2, "february": 2, "mar": 3, "marzo": 3, "march": 3,
+    "abr": 4, "abril": 4, "apr": 4, "april": 4, "may": 5, "mayo": 5, "jun": 6, "junio": 6, "june": 6, "jul": 7, "julio": 7, "july": 7,
+    "ago": 8, "agosto": 8, "aug": 8, "august": 8, "sep": 9, "sept": 9, "septiembre": 9, "set": 9, "september": 9,
+    "oct": 10, "octubre": 10, "october": 10, "nov": 11, "noviembre": 11, "november": 11, "dic": 12, "diciembre": 12, "dec": 12, "december": 12
+  },
+  "backend": ["Spring Boot", "Express", "NestJS", "Django", "FastAPI", "Flask", "Laravel", "Symfony", "Node.js", "Hibernate/JPA"],
+  "frontend": ["React", "Angular", "Vue", "Next.js", "Tailwind", "RxJS"],
+  "movil": ["Android", "Jetpack Compose", "Flutter", "React Native", "iOS", "Swift", "SwiftUI"],
+  "qa": ["Selenium", "Cypress", "Playwright", "Postman", "Katalon", "Appium", "TestRail", "Zephyr", "Xray", "Gherkin", "Cucumber"],
+  "datos": ["Pandas", "Scikit-learn", "PyTorch", "TensorFlow", "Jupyter", "Power BI"],
+  "infra": ["Terraform", "Ansible", "Prometheus/Grafana"],
+  "escritorio": ["WPF", "JavaFX", "Electron"],
+  "juegos": ["Unity", "Godot"],
+  "tratamientos": {
+    "ambos": {"nombre": "Desarrollador/a (sin concretar)", "puesto": "Desarrollador/a", "persona": "desarrollador/a"},
+    "masculino": {"nombre": "Desarrollador", "puesto": "Desarrollador", "persona": "desarrollador"},
+    "femenino": {"nombre": "Desarrolladora", "puesto": "Desarrolladora", "persona": "desarrolladora"},
+    "neutro": {"nombre": "Perfil de desarrollo (sin género)", "puesto": "Perfil de desarrollo", "persona": "perfil de desarrollo"}
+  },
+  "formaciones": {
+    "fp": "un ciclo de FP",
+    "bootcamp": "un bootcamp",
+    "grado": "un grado universitario",
+    "autodidacta": "formación por mi cuenta",
+    "homologando": "un título extranjero en proceso de homologación"
+  },
+  "formaciones_frase": {
+    "autodidacta": "autodidacta"
+  },
+  "formacion_detectar": {
+    "grado": "\\bgrado\\s+(?:en|de)\\b|\\bingenier[ií]a\\s+(?:inform|de\\s+(?:software|computadores|telecomunicaci)|telem)|\\blicenciatura\\b|\\bbachelor\\b|\\bdegree\\s+in\\b|\\bm[aá]ster\\s+(?:en|universitario)\\b",
+    "fp": "\\b(?:daw|dam|asir|smr|cfgs|cfgm)\\b|ciclo\\s+formativo|t[eé]cnico\\s+superior|\\bfp\\b|formaci[oó]n\\s+profesional",
+    "bootcamp": "\\bbootcamp\\b"
+  },
+  "puesto_en_practicas": "pr[aá]cticas|\\bbecari[oa]\\b|\\bbeca\\b|\\bintern(?:ship)?\\b|\\btrainee\\b",
+  "manual": [
+    "Foto: reciente, de cara, con buena luz y fondo sencillo.",
+    "Banner: una imagen con tu rol y tu stack. Cualquier cosa es mejor que el banner por defecto.",
+    "Destacados: la demo de tu proyecto y el repositorio, en ese orden.",
+    "«Open to work»: actívalo solo para reclutadores si no quieres que lo vea todo el mundo, y no lo uses como única frase del titular.",
+    "Dirección del perfil personalizada: linkedin.com/in/nombre-apellido.",
+    "Idiomas: el nivel de inglés que pones debe ser el mismo que en tu CV.",
+    "Publicaciones: una sola cuando el proyecto esté desplegado (el problema, una decisión difícil y el enlace en el primer comentario)."
+  ],
+  "como_pedir_el_export": "En LinkedIn: Ajustes → Privacidad de datos → Obtener una copia de tus datos. Basta con la descarga rápida (el archivo más pequeño): pídela. LinkedIn te lo envía por correo en unos minutos."
+}

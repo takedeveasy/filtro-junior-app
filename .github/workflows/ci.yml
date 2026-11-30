@@ -1,0 +1,20 @@
+name: ci
+on: workflow_dispatch  # solo a mano: no gastar minutos de Actions en cada push
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # ubuntu-24.04 y no ubuntu-latest: en Ubuntu 26.04 setup-python ya no tiene Python 3.9, que es el mínimo que soporta la app.
+        os: [ubuntu-24.04, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install ruff pypdf && ruff check .
+      - run: python -m unittest discover -s tests -v

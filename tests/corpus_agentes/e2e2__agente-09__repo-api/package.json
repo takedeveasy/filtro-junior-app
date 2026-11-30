@@ -1,0 +1,1 @@
+{"name":"api-tareas","dependencies":{"express":"^4","pg":"^8"},"devDependencies":{"jest":"^29"},"scripts":{"test":"jest"}}

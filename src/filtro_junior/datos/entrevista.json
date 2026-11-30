@@ -1,0 +1,1759 @@
+{
+  "descripcion": "Plantillas de preguntas de entrevista técnica para un junior en España. Cada una se activa con algo que se encuentra en el repo, la oferta o el CV. Sin IA: el texto es siempre el de aquí, rellenado con datos de tu proyecto.",
+  "max_mostradas": 15,
+  "orden_fuentes": [
+    "puntos-debiles",
+    "oferta",
+    "decisiones",
+    "codigo",
+    "stack",
+    "siempre"
+  ],
+  "fuentes": {
+    "stack": "Tecnología de tu proyecto",
+    "decisiones": "Decisión de tu proyecto",
+    "puntos-debiles": "Punto débil de tu proyecto",
+    "codigo": "Código concreto",
+    "oferta": "La oferta",
+    "siempre": "Pregunta de siempre"
+  },
+  "chuleta_preguntas": 5,
+  "max_tecnologias": 4,
+  "stack": {
+    "Java": [
+      {
+        "texto": "¿Qué diferencia hay entre una clase abstracta y una interfaz en Java? ¿Has usado alguna en {proyecto}?",
+        "por_que": "Es la pregunta de Java más típica de un primer empleo: comprueban si entiendes la orientación a objetos y no solo la sintaxis.",
+        "como": "Explica la diferencia con un ejemplo de tu código: qué contrato define la interfaz y qué comparten las clases. Si no has usado ninguna, dilo y pon un ejemplo pequeño que podrías añadir.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Cuándo usarías una List y cuándo un Map? ¿Qué pasa si metes dos claves iguales en un HashMap?",
+        "por_que": "Quieren ver que conoces las colecciones básicas y que sabes razonar sobre su coste.",
+        "como": "Responde con un caso real de {proyecto}: qué guardas, cómo lo buscas y por qué esa estructura.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué diferencia hay entre == y equals() en Java? ¿Dónde te importa en {proyecto}?",
+        "por_que": "Es un clásico que separa a quien entiende referencias de quien no.",
+        "como": "Explica identidad frente a igualdad de contenido, el caso de String y por qué equals y hashCode van juntos.",
+        "probabilidad": 6,
+        "nivel": "basico",
+        "repregunta": "¿Qué pasa si sobrescribes equals y no hashCode y metes el objeto en un HashSet?"
+      },
+      {
+        "texto": "¿Qué es una excepción comprobada (checked) y una no comprobada? ¿Cuáles lanzas tú en {proyecto}?",
+        "por_que": "El manejo de errores en Java se pregunta casi siempre.",
+        "como": "Explica la diferencia, pon un ejemplo de cada una y cuenta cómo gestionas los errores en tu proyecto (un manejador global, por ejemplo).",
+        "probabilidad": 5,
+        "nivel": "medio",
+        "repregunta": "¿Cuándo crearías tu propia excepción?"
+      },
+      {
+        "texto": "¿Qué son los streams de Java? Reescribe en voz alta un bucle de {proyecto} con stream, filter y map.",
+        "por_que": "Los streams son el Java moderno que esperan ver en código nuevo.",
+        "como": "Ten localizado un bucle de tu proyecto y explica cómo quedaría con streams y cuándo prefieres el bucle por claridad.",
+        "probabilidad": 5,
+        "nivel": "medio",
+        "repregunta": "¿Qué diferencia hay entre map y flatMap?"
+      },
+      {
+        "texto": "¿Qué es Optional y por qué no deberías devolver null en {proyecto}?",
+        "por_que": "Optional aparece en cualquier repositorio de Spring Data; quieren ver que lo usas bien.",
+        "como": "Explica que obliga a tratar la ausencia, y los usos correctos (orElseThrow) e incorrectos (get sin comprobar, Optional como campo).",
+        "probabilidad": 5,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es la inmutabilidad y qué ventaja tiene un record frente a una clase normal?",
+        "por_que": "Pregunta habitual en Java 17+, versión que piden la mayoría de ofertas.",
+        "como": "Explica qué genera un record y por qué un objeto inmutable es más fácil de compartir entre hilos y de probar.",
+        "probabilidad": 4,
+        "nivel": "medio"
+      }
+    ],
+    "Spring Boot": [
+      {
+        "texto": "¿Qué hace @Transactional y dónde lo has usado en {proyecto}?",
+        "por_que": "Es el punto donde se nota si has entendido Spring o has copiado un tutorial: las transacciones son lo que evita datos a medias.",
+        "como": "Di qué problema resuelve (todo o nada), pon el método de tu código donde lo usas y qué pasaría sin él. Si no lo has usado, reconócelo y explica dónde lo pondrías.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué es la inyección de dependencias y cómo la usa Spring en {proyecto}?",
+        "por_que": "Es la base de Spring. Si no la explicas con tus palabras, el resto de preguntas del framework se complican.",
+        "como": "Explícala con tu propio código: una clase que recibe otra por el constructor en lugar de crearla, y por qué eso facilita los tests.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué diferencia hay entre @Controller, @Service y @Repository? ¿Por qué separas esas capas?",
+        "por_que": "Comprueban que entiendes la arquitectura por capas y no solo que el proyecto funcione.",
+        "como": "Nombra una clase tuya de cada capa y qué responsabilidad tiene. Si mezclas capas en algún sitio, dilo y explica cómo lo separarías.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué hace exactamente @SpringBootApplication y qué es la autoconfiguración?",
+        "por_que": "Comprueba que entiendes qué hace Spring por ti en {proyecto} y no solo que lo usas.",
+        "como": "Explica que junta @Configuration, @EnableAutoConfiguration y @ComponentScan, y pon un ejemplo de algo que Spring configuró solo al añadir una dependencia.",
+        "probabilidad": 6,
+        "nivel": "medio",
+        "repregunta": "¿Cómo desactivarías una autoconfiguración concreta?"
+      },
+      {
+        "texto": "¿Qué diferencia hay entre @Component, @Service, @Repository y @Controller?",
+        "por_que": "Es casi fija en entrevistas de Spring para junior.",
+        "como": "Di que todas registran un bean y que la diferencia es de intención; añade que @Repository traduce las excepciones de la base de datos.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Cómo gestionas los errores en la API de {proyecto}? ¿Qué devuelve si piden un recurso que no existe?",
+        "por_que": "Un manejo de errores coherente distingue un proyecto cuidado.",
+        "como": "Enseña tu @ControllerAdvice/@ExceptionHandler o explica cómo lo añadirías, con el código 404 y un cuerpo de error claro.",
+        "probabilidad": 7,
+        "nivel": "medio",
+        "repregunta": "¿Qué información nunca debería aparecer en un mensaje de error?"
+      },
+      {
+        "texto": "¿Por qué inyectas dependencias por constructor y no con @Autowired en el campo?",
+        "por_que": "Es una buena práctica que se pregunta para ver si sabes el porqué.",
+        "como": "Habla de campos final, de poder crear el objeto en un test sin Spring y de ver de un vistazo qué dependencias tiene la clase.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo separas la configuración de desarrollo y producción en {proyecto}?",
+        "por_que": "Los perfiles y las variables de entorno son lo primero que necesitas al desplegar.",
+        "como": "Explica application.yml con perfiles (dev, prod) y que los secretos van en variables de entorno, nunca en el repositorio.",
+        "probabilidad": 6,
+        "nivel": "basico",
+        "repregunta": "¿Dónde guardarías la contraseña de la base de datos en producción?"
+      }
+    ],
+    "Hibernate/JPA": [
+      {
+        "texto": "¿Qué es el problema N+1 en JPA y cómo lo evitarías?",
+        "por_que": "Es el fallo de rendimiento más habitual con un ORM y una de las preguntas favoritas en entrevistas de Java.",
+        "como": "Explica que se lanza una consulta por cada elemento de una lista y que se arregla con un join fetch o una consulta pensada. Si no lo has sufrido, di cómo lo detectarías (mirando las consultas que se ejecutan).",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es el problema N+1 en JPA y cómo lo evitarías en {proyecto}?",
+        "por_que": "Es la pregunta de rendimiento más frecuente con JPA.",
+        "como": "Explica que al recorrer una lista se lanza una consulta por cada relación, y las soluciones: fetch join, @EntityGraph o consultas a medida.",
+        "probabilidad": 7,
+        "nivel": "reto",
+        "repregunta": "¿Cómo lo detectarías mirando los logs?"
+      },
+      {
+        "texto": "¿Qué diferencia hay entre carga LAZY y EAGER? ¿Qué es una LazyInitializationException?",
+        "por_que": "Es el error de JPA con el que se encuentra todo el mundo.",
+        "como": "Explica cuándo se carga cada relación y que la excepción salta al acceder a una relación perezosa fuera de la transacción.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "En {proyecto}, ¿qué relación entre entidades te costó más mapear y por qué?",
+        "por_que": "Preguntar por algo que hiciste comprueba que lo entiendes.",
+        "como": "Elige una relación (OneToMany, ManyToMany) y explica quién es el dueño, el mappedBy y la cascada que usaste.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "JavaScript": [
+      {
+        "texto": "¿Qué diferencia hay entre var, let y const? ¿Y entre == y ===?",
+        "por_que": "Es el filtro básico de JavaScript: quien lo falla suele fallar el resto.",
+        "como": "Responde en dos frases cada una y enlázalo con tu código: por qué usas const casi siempre y === siempre.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es una promesa y qué hace async/await? ¿Dónde lo usas en {proyecto}?",
+        "por_que": "Casi todo el código real de JavaScript es asíncrono; quieren ver que lo entiendes y que sabes gestionar errores.",
+        "como": "Pon un ejemplo de tu código: una llamada a una API con await y su try/catch. Explica qué pasaría si no esperaras la respuesta.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre var, let y const? ¿Qué es el hoisting?",
+        "por_que": "Es la primera pregunta de JavaScript en muchísimas entrevistas junior.",
+        "como": "Explica el ámbito de bloque frente al de función, que const no hace inmutable un objeto y qué pasa al usar una variable antes de declararla.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es una promesa y qué diferencia hay entre usar .then() y async/await? Pon un ejemplo de {proyecto}.",
+        "por_que": "La asincronía es lo que más se pregunta de JavaScript.",
+        "como": "Explica los estados de una promesa, que async/await es otra forma de escribir lo mismo y cómo capturas errores en cada caso.",
+        "probabilidad": 7,
+        "nivel": "medio",
+        "repregunta": "¿Cómo lanzarías tres peticiones a la vez y esperarías a todas?"
+      },
+      {
+        "texto": "¿Qué es el event loop? ¿En qué orden se ejecutan un setTimeout de 0 ms y una promesa resuelta?",
+        "por_que": "Comprueba que entiendes cómo funciona JavaScript por dentro.",
+        "como": "Explica la pila, la cola de microtareas (promesas) y la de tareas (setTimeout): primero la promesa.",
+        "probabilidad": 5,
+        "nivel": "reto"
+      },
+      {
+        "texto": "¿Qué es un closure? ¿Dónde hay uno en {proyecto}?",
+        "por_que": "Es un concepto base que aparece en manejadores de eventos y hooks.",
+        "como": "Explica que una función recuerda las variables de donde se creó y busca un ejemplo en tu código (un manejador o un callback).",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué diferencia hay entre == y ===?",
+        "por_que": "Pregunta rápida para ver si conoces la conversión de tipos.",
+        "como": "Explica la conversión implícita de == con un ejemplo raro ('0' == 0) y por qué usas siempre ===.",
+        "probabilidad": 4,
+        "nivel": "basico"
+      }
+    ],
+    "TypeScript": [
+      {
+        "texto": "¿Qué te aporta TypeScript frente a JavaScript en {proyecto}? ¿Qué diferencia hay entre type e interface?",
+        "por_que": "Quieren saber si usas los tipos para encontrar errores o los has puesto por obligación.",
+        "como": "Cuenta un error que los tipos te evitaron. Para type e interface basta con que digas cuál usas para qué y por qué.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué significa tener el modo estricto activado y qué hace el tipo unknown frente a any?",
+        "por_que": "Sirve para distinguir a quien tipa de verdad de quien pone any para que compile.",
+        "como": "Di si tu proyecto tiene strict activado. Explica que any apaga la comprobación y unknown te obliga a comprobar antes de usar el valor.",
+        "probabilidad": 3
+      },
+      {
+        "texto": "¿Qué diferencia hay entre interface y type en TypeScript? ¿Cuál usas en {proyecto}?",
+        "por_que": "Es la pregunta de TypeScript más habitual.",
+        "como": "Explica que ambos describen formas, que interface se puede ampliar y fusionar, y que type admite uniones; di qué criterio sigues.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Por qué evitar any? ¿Qué es unknown?",
+        "por_que": "Abusar de any anula las ventajas de TypeScript; lo revisan en tu código.",
+        "como": "Explica que unknown obliga a comprobar el tipo antes de usarlo y enseña cómo tipas una respuesta de la API.",
+        "probabilidad": 6,
+        "nivel": "medio",
+        "repregunta": "¿Qué son los genéricos? Pon un ejemplo de {proyecto}."
+      },
+      {
+        "texto": "¿Qué es un tipo unión discriminado y para qué sirve con el estado de una petición (cargando, error, datos)?",
+        "por_que": "Modelar estados con tipos es TypeScript bien usado.",
+        "como": "Pon el ejemplo del estado de carga con un campo común (status) y cómo el compilador te obliga a tratar cada caso.",
+        "probabilidad": 4,
+        "nivel": "reto"
+      }
+    ],
+    "Node.js": [
+      {
+        "texto": "¿Cómo gestiona Node.js muchas peticiones a la vez si solo usa un hilo?",
+        "por_que": "Comprueban que entiendes el bucle de eventos, la base de cómo funciona Node.",
+        "como": "Explica con tus palabras que las operaciones lentas (red, disco) no bloquean el hilo porque se esperan sin parar el resto. Pon un ejemplo de tu API.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "Node.js usa un solo hilo: ¿cómo atiende a muchas peticiones a la vez? ¿Qué lo bloquearía?",
+        "por_que": "Es la pregunta conceptual básica de Node.",
+        "como": "Explica la E/S no bloqueante y el event loop, y que un cálculo pesado o una función síncrona bloquea a todos.",
+        "probabilidad": 6,
+        "nivel": "medio",
+        "repregunta": "¿Cómo harías un cálculo pesado sin bloquear el servidor?"
+      },
+      {
+        "texto": "¿Cómo gestionas las variables de entorno y los secretos en {proyecto}?",
+        "por_que": "Los secretos en el repositorio son un fallo grave y frecuente.",
+        "como": "Explica .env con dotenv, .env en el .gitignore y un .env.example con las claves sin valores.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué diferencia hay entre dependencies y devDependencies? ¿Para qué sirve el package-lock.json?",
+        "por_que": "Es una pregunta rápida para ver si entiendes tu propio proyecto.",
+        "como": "Explica qué se instala en producción y que el lock fija las versiones exactas para que todos instalen lo mismo.",
+        "probabilidad": 4,
+        "nivel": "basico"
+      }
+    ],
+    "Express": [
+      {
+        "texto": "¿Qué es un middleware en Express y cuál has escrito o usado en {proyecto}?",
+        "por_que": "Los middlewares son el núcleo de Express: errores, autenticación y validación pasan por ahí.",
+        "como": "Define middleware como una función que ve la petición antes que la ruta. Nombra uno tuyo (validar, autenticar, gestionar errores) y qué hace.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es un middleware en Express? ¿Cuáles usas en {proyecto} y en qué orden?",
+        "por_que": "Los middlewares son el núcleo de Express.",
+        "como": "Explica req, res y next, y enumera los tuyos (json, cors, autenticación, manejo de errores) explicando por qué importa el orden.",
+        "probabilidad": 7,
+        "nivel": "medio",
+        "repregunta": "¿Cómo escribirías un middleware que mida cuánto tarda cada petición?"
+      },
+      {
+        "texto": "¿Cómo gestionas los errores en Express, también los de funciones async?",
+        "por_que": "Un error en una ruta async sin capturar puede tumbar el servidor o dejar la petición colgada.",
+        "como": "Explica el middleware de errores con cuatro parámetros y cómo pasas los errores de async (try/catch con next(err) o un envoltorio).",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo organizas las rutas, controladores y servicios en {proyecto}?",
+        "por_que": "La estructura dice mucho de cómo piensas.",
+        "como": "Enseña tus carpetas y explica qué hace cada capa y por qué no metes la lógica en la ruta.",
+        "probabilidad": 5,
+        "nivel": "basico"
+      }
+    ],
+    "React": [
+      {
+        "texto": "¿Para qué sirve useEffect y qué pasa si olvidas la lista de dependencias?",
+        "por_que": "Es el hook que más errores produce; se usa para separar a quien entiende React de quien lo copia.",
+        "como": "Explica que ejecuta código cuando cambia algo del componente y que sin dependencias correctas se repite o se queda con datos viejos. Señala un useEffect de {proyecto}.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre estado y props? ¿Dónde guardas el estado en {proyecto} y por qué ahí?",
+        "por_que": "Comprueban que sabes quién es dueño de cada dato, que es lo que más importa al estructurar una interfaz.",
+        "como": "Props: lo que te da el padre y no cambias. Estado: lo que cambia dentro del componente. Pon un ejemplo tuyo y por qué lo subiste o no al padre.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué es el estado y qué son las props? ¿Cuándo subes el estado a un componente padre?",
+        "por_que": "Es la base de React y se pregunta siempre.",
+        "como": "Explica la diferencia con un componente de {proyecto} y un caso en el que dos hijos necesitaron compartir estado.",
+        "probabilidad": 7,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Para qué sirve el array de dependencias de useEffect? ¿Qué pasa si lo dejas vacío o lo quitas?",
+        "por_que": "useEffect es la fuente de fallos más común en React.",
+        "como": "Explica los tres casos (sin array, vacío, con dependencias), la función de limpieza y un efecto de tu proyecto.",
+        "probabilidad": 8,
+        "nivel": "medio",
+        "repregunta": "¿Qué es un bucle infinito de renderizado y cómo lo provocarías con useEffect?"
+      },
+      {
+        "texto": "¿Por qué las listas necesitan una key? ¿Por qué no usar el índice?",
+        "por_que": "Pregunta rápida y muy frecuente.",
+        "como": "Explica que la key ayuda a React a saber qué elemento cambió, y el fallo de usar el índice al reordenar o borrar.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué son useMemo y useCallback? ¿Los usas en {proyecto}? ¿Hacen falta?",
+        "por_que": "Quieren saber si optimizas con criterio o por costumbre.",
+        "como": "Explica que memorizan un valor o una función entre renderizados y que solo compensan con cálculos caros o hijos memorizados.",
+        "probabilidad": 5,
+        "nivel": "reto"
+      },
+      {
+        "texto": "¿Cómo compartes estado entre componentes lejanos en {proyecto}? ¿Context, una librería o subiendo props?",
+        "por_que": "La gestión del estado es una decisión de diseño que tienes que justificar.",
+        "como": "Explica qué usaste y por qué, y qué problema da Context cuando cambia muy a menudo.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué es un componente controlado en un formulario? ¿Cómo validas los formularios de {proyecto}?",
+        "por_que": "Los formularios son la tarea más habitual en un primer trabajo de frontend.",
+        "como": "Explica value y onChange, y cómo muestras errores al usuario (a mano o con una librería como React Hook Form).",
+        "probabilidad": 5,
+        "nivel": "basico"
+      }
+    ],
+    "Angular": [
+      {
+        "texto": "¿Qué es un servicio en Angular y cómo se inyecta? ¿Qué servicio has creado en {proyecto}?",
+        "por_que": "La inyección de dependencias es lo que diferencia a Angular de otras librerías: es una pregunta casi segura.",
+        "como": "Explica que un servicio agrupa lógica o datos compartidos y que Angular lo entrega por el constructor. Nombra uno tuyo y qué componentes lo usan.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Para qué sirven los Observables de RxJS y cuándo te suscribes y cuándo usas el pipe async?",
+        "por_que": "RxJS suele ser lo más difícil para un junior; quieren ver si lo has usado con criterio.",
+        "como": "Di que un Observable es un flujo de valores en el tiempo, y que el pipe async se suscribe y se desuscribe solo. Pon el ejemplo de una llamada HTTP de tu proyecto.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es la inyección de dependencias en Angular y qué significa providedIn: 'root'?",
+        "por_que": "Es el mecanismo central de Angular.",
+        "como": "Explica que Angular crea y comparte los servicios, y que root los hace únicos en toda la aplicación.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo comunicas un componente padre con un hijo y al revés en {proyecto}?",
+        "por_que": "Es una pregunta básica y muy frecuente.",
+        "como": "Explica @Input y @Output con EventEmitter (o signals) con un ejemplo tuyo, y cuándo usarías un servicio compartido.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es un Observable y en qué se diferencia de una promesa?",
+        "por_que": "RxJS está en todo Angular.",
+        "como": "Explica que un Observable puede emitir varios valores, es perezoso y se puede cancelar; enseña cómo te desuscribes (async pipe, takeUntilDestroyed).",
+        "probabilidad": 7,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué son los guards y los interceptores? ¿Los usas en {proyecto}?",
+        "por_que": "Autenticación y llamadas HTTP pasan por ahí.",
+        "como": "Explica un guard que protege rutas y un interceptor que añade el token a cada petición.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Vue": [
+      {
+        "texto": "¿Qué diferencia hay entre una propiedad computada y un watcher en Vue?",
+        "por_que": "Comprueban que entiendes la reactividad, la base de Vue.",
+        "como": "Computada: un valor derivado que se recalcula solo. Watcher: una acción cuando algo cambia. Pon un ejemplo de {proyecto}.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué diferencia hay entre computed y watch? Pon un ejemplo de {proyecto}.",
+        "por_que": "Es la pregunta de reactividad de Vue más frecuente.",
+        "como": "Explica que computed deriva un valor con caché y watch ejecuta un efecto cuando algo cambia.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Options API o Composition API? ¿Por qué usaste la que usaste?",
+        "por_que": "Vue 3 cambió la forma de escribir componentes.",
+        "como": "Explica la diferencia y una ventaja concreta de la que elegiste (reutilizar lógica con composables, por ejemplo).",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Next.js": [
+      {
+        "texto": "¿Qué diferencia hay entre renderizar en el servidor y en el cliente en Next.js? ¿Cuál usas en {proyecto}?",
+        "por_que": "Es la razón de ser de Next.js; si no la explicas, parece que solo has usado React.",
+        "como": "Explica qué páginas se generan en el servidor (SEO, primera carga) y cuáles necesitan interactividad en el cliente. Pon una de cada de tu proyecto.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué diferencia hay entre un componente de servidor y uno de cliente en Next.js?",
+        "por_que": "Es lo central del App Router.",
+        "como": "Explica qué se ejecuta dónde, por qué 'use client' y qué no puedes hacer en un componente de servidor.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo proteges las rutas privadas de {proyecto}? ¿En el middleware, en el servidor o en el cliente?",
+        "por_que": "La autenticación en Next tiene varias capas y es fácil dejar huecos.",
+        "como": "Explica dónde compruebas la sesión y por qué no basta con ocultar la página en el cliente.",
+        "probabilidad": 5,
+        "nivel": "reto"
+      }
+    ],
+    "Python": [
+      {
+        "texto": "¿Qué diferencia hay entre una lista, una tupla y un diccionario en Python? ¿Cuándo usarías cada uno?",
+        "por_que": "Es la pregunta de entrada de Python; quieren ver que eliges la estructura con criterio.",
+        "como": "Lista: ordenada y modificable. Tupla: fija. Diccionario: acceso por clave. Pon un ejemplo de {proyecto} para cada una que uses.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es un entorno virtual y por qué lo usas?",
+        "por_que": "Muestra si sabes gestionar las dependencias de un proyecto y si otra persona podrá arrancarlo.",
+        "como": "Explica que aísla las librerías de cada proyecto, y cómo lo creas en {proyecto} (venv, poetry…) y dónde quedan fijadas las versiones.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué diferencia hay entre una lista, una tupla, un conjunto y un diccionario? ¿Cuál usas en {proyecto} y por qué?",
+        "por_que": "Es la base de Python y se pregunta siempre.",
+        "como": "Explica mutabilidad, orden y búsqueda por clave, con un ejemplo de tu código.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es una list comprehension? ¿Cuándo no la usarías?",
+        "por_que": "Comprueba que escribes Python idiomático.",
+        "como": "Pon un ejemplo de tu código y di que si se vuelve difícil de leer prefieres un bucle normal.",
+        "probabilidad": 5,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es un entorno virtual y cómo fijas las dependencias de {proyecto}?",
+        "por_que": "Sin entorno ni dependencias fijadas, nadie puede ejecutar tu proyecto.",
+        "como": "Explica venv, requirements.txt o pyproject y por qué fijar versiones.",
+        "probabilidad": 6,
+        "nivel": "basico",
+        "repregunta": "¿Cómo lo arrancaría alguien que clona el repo por primera vez?"
+      },
+      {
+        "texto": "¿Qué es un decorador? ¿Usas alguno en {proyecto}?",
+        "por_que": "Los decoradores están en Flask, FastAPI, Django y en los tests.",
+        "como": "Explica que una función envuelve a otra y señala un decorador de tu proyecto (una ruta, un fixture).",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué pasa si usas una lista como valor por defecto de un parámetro (def f(x=[]))?",
+        "por_que": "Es una trampa clásica de Python.",
+        "como": "Explica que el valor se crea una sola vez y se comparte entre llamadas, y la solución con None.",
+        "probabilidad": 4,
+        "nivel": "reto"
+      }
+    ],
+    "Django": [
+      {
+        "texto": "¿Qué es el ORM de Django y qué es una migración? ¿Cuándo las lanzas en {proyecto}?",
+        "por_que": "Son la base del trabajo diario con Django y se preguntan casi siempre.",
+        "como": "El ORM te deja consultar la base de datos con código Python. Las migraciones aplican los cambios de tus modelos a la base de datos. Cuenta una migración que hayas hecho.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué es el ORM de Django y qué consulta sale de un filter con una relación? ¿Qué son select_related y prefetch_related?",
+        "por_que": "El rendimiento del ORM es la pregunta de Django más típica.",
+        "como": "Explica que las consultas son perezosas y cómo evitas el N+1 con select_related (ForeignKey) y prefetch_related (muchos).",
+        "probabilidad": 7,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo funcionan las migraciones de Django? ¿Qué haces si dos personas crean una a la vez?",
+        "por_que": "Las migraciones se rompen a menudo trabajando en equipo.",
+        "como": "Explica makemigrations y migrate, y que se resuelve con una migración de fusión.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué protección trae Django por defecto (CSRF, inyección SQL, XSS)?",
+        "por_que": "Saber qué te da el framework es parte de usarlo bien.",
+        "como": "Explica el token CSRF, el escapado de plantillas y las consultas parametrizadas del ORM.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "FastAPI": [
+      {
+        "texto": "¿Qué te da FastAPI con los modelos de Pydantic y cómo valida los datos de entrada en {proyecto}?",
+        "por_que": "Comprueban que entiendes por qué FastAPI se usa para APIs: validación y documentación automáticas.",
+        "como": "Explica que defines el modelo y FastAPI rechaza los datos que no encajan y genera la documentación. Pon un modelo de tu proyecto.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Cómo funciona la inyección de dependencias de FastAPI (Depends)? ¿Para qué la usas en {proyecto}?",
+        "por_que": "Depends es el mecanismo central de FastAPI.",
+        "como": "Pon tu ejemplo (sesión de base de datos, usuario actual) y explica que facilita sustituirlo en tests.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cuándo usarías una ruta async def y cuándo def normal?",
+        "por_que": "Mezclar async con código bloqueante es un fallo típico.",
+        "como": "Explica que una función async con una llamada bloqueante frena el servidor y que las def normales van a un hilo aparte.",
+        "probabilidad": 6,
+        "nivel": "reto"
+      },
+      {
+        "texto": "¿Por qué separas los esquemas de entrada, de salida y el modelo de base de datos?",
+        "por_que": "Evita exponer campos como la contraseña.",
+        "como": "Enseña un esquema de respuesta sin campos internos y explica response_model.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Flask": [
+      {
+        "texto": "¿Qué diferencia hay entre Flask y Django? ¿Por qué elegiste Flask para {proyecto}?",
+        "por_que": "Quieren ver que eliges la herramienta con un motivo, no por costumbre.",
+        "como": "Flask es mínimo y tú eliges las piezas; Django trae todo incluido. Da el motivo real de tu elección, aunque sea «era lo que conocía», y qué cambiarías.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Cómo estructurarías {proyecto} si creciera? ¿Qué son los blueprints y la application factory?",
+        "por_que": "Flask da libertad; quieren ver que sabes ordenarlo.",
+        "como": "Explica los blueprints por funcionalidad y create_app para configurar por entorno y probar.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Laravel": [
+      {
+        "texto": "¿Qué es Eloquent y cómo defines una relación entre dos modelos en {proyecto}?",
+        "por_que": "Eloquent es lo primero que se pregunta de Laravel.",
+        "como": "Es el ORM de Laravel. Pon un ejemplo de relación (un usuario tiene muchas publicaciones) y cómo lo has escrito.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es Eloquent y cómo evitas el problema N+1 con with()?",
+        "por_que": "Es la pregunta de rendimiento de Laravel por excelencia.",
+        "como": "Explica la carga ansiosa con with() y cómo lo verías con Debugbar o el log de consultas.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué son los middleware y las form requests en Laravel?",
+        "por_que": "Validación y autorización pasan por ahí.",
+        "como": "Explica una form request de tu proyecto con sus reglas y un middleware de autenticación.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Kotlin": [
+      {
+        "texto": "¿Qué ventajas tiene Kotlin sobre Java para ti? ¿Qué son los tipos que aceptan null?",
+        "por_que": "La seguridad frente a null es lo primero que se pregunta de Kotlin.",
+        "como": "Explica que el tipo dice si puede ser null y el compilador te obliga a tratarlo. Enséñalo con una línea de tu código.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Cómo te protege Kotlin de los null? ¿Qué hacen ?., ?: y !!?",
+        "por_que": "La seguridad frente a null es la primera ventaja de Kotlin.",
+        "como": "Explica los tipos anulables, los operadores y por qué !! en tu código es una señal de alarma.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es una corrutina y para qué la usas en {proyecto}?",
+        "por_que": "La asincronía en Android y backend con Kotlin va por corrutinas.",
+        "como": "Explica suspend, el scope (viewModelScope) y el dispatcher para red o disco.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué te da una data class?",
+        "por_que": "Pregunta rápida y habitual.",
+        "como": "Explica equals, hashCode, toString y copy generados, y dónde las usas.",
+        "probabilidad": 4,
+        "nivel": "basico"
+      }
+    ],
+    "Android": [
+      {
+        "texto": "¿Qué es el ciclo de vida de una actividad en Android y qué pasa con tus datos si el usuario gira el móvil?",
+        "por_que": "Es el error clásico de Android; quien no lo conoce pierde datos de pantalla sin darse cuenta.",
+        "como": "Explica los estados básicos (crear, mostrar, pausar, destruir) y cómo guardas el estado (ViewModel o similar) en {proyecto}.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué pasa con el estado de una pantalla de {proyecto} cuando giras el móvil? ¿Cómo lo conservas?",
+        "por_que": "El ciclo de vida es la pregunta de Android más clásica.",
+        "como": "Explica que la actividad se recrea y que el ViewModel sobrevive al cambio de configuración.",
+        "probabilidad": 7,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué arquitectura sigue {proyecto} (MVVM, MVI)? ¿Qué hace cada capa?",
+        "por_que": "La arquitectura es lo que más se revisa en un proyecto Android.",
+        "como": "Recorre una pantalla: vista, ViewModel, repositorio y fuente de datos.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      }
+    ],
+    "Flutter": [
+      {
+        "texto": "¿Qué diferencia hay entre un widget con estado y uno sin estado en Flutter?",
+        "por_que": "Es la primera pregunta de Flutter y se responde con un ejemplo sencillo.",
+        "como": "Sin estado: no cambia. Con estado: se redibuja cuando cambia algo. Pon uno de cada de tu app.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué diferencia hay entre un StatelessWidget y un StatefulWidget? ¿Cómo gestionas el estado en {proyecto}?",
+        "por_que": "Es la base de Flutter.",
+        "como": "Explica la diferencia y qué solución de estado usas (Provider, Riverpod, Bloc) y por qué.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      }
+    ],
+    "C#": [
+      {
+        "texto": "¿Qué diferencia hay entre una clase y un struct en C#? ¿Qué hace async/await?",
+        "por_que": "Son dos preguntas típicas de entrada en C#.",
+        "como": "Clase: por referencia. Struct: por valor. Para async, di que libera el hilo mientras se espera algo lento y pon un ejemplo de {proyecto}.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué es async/await en C# y qué pasa si llamas a .Result en una tarea?",
+        "por_que": "La asincronía mal usada bloquea o crea interbloqueos.",
+        "como": "Explica Task, await y por qué .Result o .Wait() bloquean el hilo.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué es LINQ? Pon una consulta de {proyecto}.",
+        "por_que": "LINQ está en todo el código C#.",
+        "como": "Explica la sintaxis de métodos, la ejecución diferida y cuándo se lanza la consulta a la base de datos con Entity Framework.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué ciclos de vida tiene la inyección de dependencias en ASP.NET (Singleton, Scoped, Transient)?",
+        "por_que": "Elegir mal el ciclo de vida da fallos difíciles de encontrar.",
+        "como": "Explica cada uno y por qué el DbContext es Scoped.",
+        "probabilidad": 5,
+        "nivel": "reto"
+      }
+    ],
+    "PostgreSQL": [
+      {
+        "texto": "¿Qué es un índice, cuándo ayuda y cuándo perjudica? ¿Has creado alguno en {proyecto}?",
+        "por_que": "Comprueban que sabes pensar en el rendimiento de una base de datos, no solo escribir consultas.",
+        "como": "Un índice acelera las búsquedas por una columna a cambio de ocupar espacio y ralentizar las escrituras. Di en qué columna lo pondrías en tu proyecto.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre INNER JOIN y LEFT JOIN? Escríbeme en una pizarra una consulta de {proyecto}.",
+        "por_que": "Casi siempre te piden escribir una consulta con un JOIN a mano.",
+        "como": "INNER: solo filas con pareja. LEFT: todas las de la izquierda, con vacío si no hay pareja. Practica con las tablas de tu proyecto.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué es un índice y qué columna de {proyecto} indexarías? ¿Cuándo un índice empeora las cosas?",
+        "por_que": "Los índices son la primera herramienta de rendimiento en base de datos.",
+        "como": "Explica que aceleran las búsquedas y ralentizan las escrituras, y elige la columna por la que más filtras.",
+        "probabilidad": 6,
+        "nivel": "medio",
+        "repregunta": "¿Cómo sabrías si una consulta usa el índice? (EXPLAIN)"
+      },
+      {
+        "texto": "¿Qué significa que PostgreSQL es ACID? Pon un ejemplo con {proyecto}.",
+        "por_que": "Las transacciones son base de cualquier backend.",
+        "como": "Explica atomicidad, consistencia, aislamiento y durabilidad con una operación de tu proyecto que deba ser todo o nada.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "MySQL": [
+      {
+        "texto": "¿Qué diferencia hay entre INNER JOIN y LEFT JOIN? Escríbeme una consulta de {proyecto}.",
+        "por_que": "Es la prueba más habitual de SQL en entrevistas junior.",
+        "como": "INNER: solo filas con pareja. LEFT: todas las de la izquierda. Practica con las tablas de tu proyecto.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué es una clave foránea y para qué sirve? ¿Qué pasa si borras la fila a la que apunta?",
+        "por_que": "Comprueban que entiendes la integridad de los datos.",
+        "como": "Une una tabla con otra y evita datos huérfanos. Di qué has configurado en tu proyecto (restringir o borrar en cascada).",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué es un índice y qué columna de {proyecto} indexarías?",
+        "por_que": "Es la pregunta de rendimiento básica en base de datos.",
+        "como": "Explica que acelera las búsquedas y penaliza las escrituras; elige la columna por la que más filtras y menciona EXPLAIN.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué diferencia hay entre INNER JOIN y LEFT JOIN? Pon un ejemplo con tus tablas.",
+        "por_que": "Los JOIN se preguntan siempre en entrevistas con SQL.",
+        "como": "Usa dos tablas de tu proyecto y explica qué filas salen en cada caso.",
+        "probabilidad": 7,
+        "nivel": "basico"
+      }
+    ],
+    "MongoDB": [
+      {
+        "texto": "¿Cuándo elegirías MongoDB y cuándo una base de datos relacional? ¿Por qué MongoDB en {proyecto}?",
+        "por_que": "Es la pregunta de decisión por excelencia: quieren ver criterio, no moda.",
+        "como": "MongoDB va bien con datos sin forma fija; lo relacional, con datos que se relacionan mucho y necesitan integridad. Da el motivo real de tu elección.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Cuándo embebes un documento y cuándo guardas una referencia? ¿Qué hiciste en {proyecto}?",
+        "por_que": "Es la decisión de modelado clave en MongoDB.",
+        "como": "Explica que embebes lo que se lee junto y no crece sin límite, y referencias lo que se comparte o crece mucho.",
+        "probabilidad": 7,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué es un índice en MongoDB y cómo verías si una consulta lo usa?",
+        "por_que": "Sin índices, MongoDB recorre toda la colección.",
+        "como": "Explica createIndex y explain(), con un campo por el que filtres en tu proyecto.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "SQL": [
+      {
+        "texto": "¿Qué diferencia hay entre WHERE y HAVING? ¿Y entre COUNT(*) y COUNT(columna)?",
+        "por_que": "Son dos de las preguntas de SQL más repetidas en las pruebas para junior.",
+        "como": "WHERE filtra filas antes de agrupar; HAVING filtra grupos. COUNT(*) cuenta filas y COUNT(columna) ignora los null. Si dudas, di que lo comprobarías con una consulta.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué diferencia hay entre WHERE y HAVING?",
+        "por_que": "Pregunta de SQL muy común en pruebas técnicas.",
+        "como": "Explica que WHERE filtra filas antes de agrupar y HAVING filtra grupos después, con un ejemplo de GROUP BY.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es la normalización? ¿Hasta qué forma normal llega tu esquema?",
+        "por_que": "Comprueba que diseñas tablas con criterio.",
+        "como": "Explica la idea (no repetir datos) con tus tablas y cuándo desnormalizarías a propósito.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "Escribe en voz alta una consulta que saque los 5 elementos más recientes de {proyecto} con su autor.",
+        "por_que": "Es el tipo de ejercicio que te pondrán en la pizarra.",
+        "como": "Practica JOIN, ORDER BY y LIMIT con tus propias tablas antes de la entrevista.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      }
+    ],
+    "Redis": [
+      {
+        "texto": "¿Para qué usas Redis en {proyecto}? ¿Qué pasa con esos datos si se reinicia?",
+        "por_que": "Quieren saber si lo usas con un motivo (caché, sesiones) y entiendes que vive en memoria.",
+        "como": "Explica qué guardas, cuánto tiempo y qué ocurriría si desaparece (se vuelve a calcular o se pierde).",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Para qué usas Redis en {proyecto} y qué pasa si se cae?",
+        "por_que": "Redis suele ser caché o cola; quieren ver que pensaste en el fallo.",
+        "como": "Explica el uso, la caducidad de las claves (TTL) y que la aplicación debe seguir funcionando sin la caché.",
+        "probabilidad": 5,
+        "nivel": "reto"
+      }
+    ],
+    "Docker": [
+      {
+        "texto": "¿Qué diferencia hay entre una imagen y un contenedor? ¿Qué hace el Dockerfile de {proyecto}?",
+        "por_que": "Docker aparece en casi todas las ofertas; quieren ver que lo entiendes más allá de copiar un comando.",
+        "como": "Imagen: la receta empaquetada. Contenedor: esa imagen en marcha. Cuenta qué hace cada línea de tu Dockerfile y por qué.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Para qué sirve docker-compose y qué servicios levanta tu proyecto?",
+        "por_que": "Comprueban que sabes arrancar varias piezas (aplicación y base de datos) con un comando.",
+        "como": "Di que describe varios servicios y su red en un archivo. Enumera los de tu proyecto y cómo se conectan.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué diferencia hay entre una imagen y un contenedor?",
+        "por_que": "Es la primera pregunta de Docker.",
+        "como": "Explica que la imagen es la plantilla y el contenedor una instancia en marcha; enseña tu Dockerfile.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Cómo harías más pequeña la imagen de {proyecto}? ¿Qué es un build multi-stage?",
+        "por_que": "Las imágenes enormes son un fallo típico.",
+        "como": "Explica la imagen base ligera, el multi-stage para no llevar herramientas de compilación y el .dockerignore.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo se conectan entre sí los contenedores de tu docker-compose? ¿Dónde se guardan los datos de la base de datos?",
+        "por_que": "Redes y volúmenes son lo que falla al montar un entorno.",
+        "como": "Explica que se llaman por el nombre del servicio y que los datos van en un volumen para no perderlos.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      }
+    ],
+    "Kubernetes": [
+      {
+        "texto": "¿Qué es un pod y para qué sirve Kubernetes? ¿Lo has usado o solo lo has visto?",
+        "por_que": "Para un junior es un plus; lo que más molesta es fingir que se domina.",
+        "como": "Sé honesto sobre tu nivel. Si lo has probado, explica qué desplegaste; si no, di que sabes qué problema resuelve (orquestar contenedores).",
+        "probabilidad": 3
+      },
+      {
+        "texto": "¿Qué es un Pod, un Deployment y un Service?",
+        "por_que": "Es el vocabulario básico de Kubernetes.",
+        "como": "Explica cada uno en una frase y cómo encajan para exponer tu aplicación.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Git": [
+      {
+        "texto": "¿Qué diferencia hay entre merge y rebase? ¿Cómo resuelves un conflicto?",
+        "por_que": "El día a día de un equipo pasa por Git: quieren ver que no te bloquearás en un conflicto.",
+        "como": "Merge une historias conservándolas; rebase las recoloca. Cuenta un conflicto real que resolvieras y cómo.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre merge y rebase? ¿Cuál usas?",
+        "por_que": "Es la pregunta de Git más frecuente.",
+        "como": "Explica que merge conserva la historia con un commit de unión y rebase la reescribe en línea; y que no se hace rebase de ramas compartidas.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo resuelves un conflicto? Cuéntame uno que te haya pasado.",
+        "por_que": "Trabajar en equipo es resolver conflictos.",
+        "como": "Explica los marcadores, cómo decides qué queda y que pruebas antes de confirmar.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "Si subiste por error una contraseña a {proyecto}, ¿qué harías?",
+        "por_que": "Pregunta de criterio y seguridad.",
+        "como": "Primero cambiar la contraseña (ya está expuesta), después borrarla del historial y añadirla al .gitignore.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Testing": [
+      {
+        "texto": "¿Qué diferencia hay entre un test unitario y uno de integración? ¿Qué has probado en {proyecto}?",
+        "por_que": "Comprueban que sabes qué merece un test y qué no.",
+        "como": "Unitario: una pieza aislada. Integración: varias piezas juntas (por ejemplo, el servicio y la base de datos). Nombra un test tuyo de cada tipo.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre un test unitario, uno de integración y uno de extremo a extremo? ¿Cuáles tiene {proyecto}?",
+        "por_que": "La estrategia de tests se pregunta en casi todas las entrevistas.",
+        "como": "Define cada uno con un ejemplo de tu proyecto y explica la pirámide de tests.",
+        "probabilidad": 7,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué es un mock y cuándo lo usarías?",
+        "por_que": "Los mocks mal usados dan tests que no prueban nada.",
+        "como": "Explica que sustituye una dependencia (la base de datos, una API) y pon un ejemplo tuyo.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Qué harías si un test falla solo a veces?",
+        "por_que": "Los tests inestables son un problema real de equipo.",
+        "como": "Habla de dependencias de tiempo, orden o red, y de cómo aislarlas.",
+        "probabilidad": 4,
+        "nivel": "reto"
+      }
+    ],
+    "JUnit": [
+      {
+        "texto": "¿Cómo pruebas una clase que depende de la base de datos sin usar la base de datos? ¿Qué es un mock?",
+        "por_que": "Es la pregunta de testing más repetida en Java.",
+        "como": "Un mock es un doble que simula la dependencia para probar tu lógica sola. Pon un test tuyo con Mockito o similar; si no lo has hecho, di cómo lo harías.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué estructura siguen tus tests de JUnit? ¿Qué son @BeforeEach y los tests parametrizados?",
+        "por_que": "Comprueba que escribes tests ordenados.",
+        "como": "Explica preparar, actuar y comprobar, y pon un test parametrizado para varios casos.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "Jest": [
+      {
+        "texto": "¿Qué es un mock y cuándo no deberías usarlo? Enséñame un test de {proyecto}.",
+        "por_que": "Quieren ver que no abusas de los mocks hasta probar solo el mock.",
+        "como": "Úsalo para lo externo (red, base de datos) y no para tu propia lógica. Escoge un test tuyo y explica qué comprueba.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Cómo pruebas con Jest una función que llama a una API?",
+        "por_que": "Es la duda práctica más común con Jest.",
+        "como": "Explica jest.mock o un servidor simulado (MSW) y que pruebas tanto el éxito como el error.",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "REST": [
+      {
+        "texto": "¿Qué significan los códigos 200, 201, 400, 401, 404 y 500? ¿Cuándo devuelve cada uno tu API?",
+        "por_que": "Es la pregunta de APIs más básica y se usa para ver si diseñas respuestas con sentido.",
+        "como": "Éxito, creado, petición mala, sin autenticar, no existe y error del servidor. Señala qué código devuelve {proyecto} cuando se reserva algo que no existe.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre PUT y PATCH? ¿Y entre 401 y 403?",
+        "por_que": "Son las dudas de REST más preguntadas.",
+        "como": "Explica sustituir frente a modificar en parte, y no autenticado frente a sin permiso.",
+        "probabilidad": 7,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Qué significa que un método es idempotente? ¿Cuáles lo son?",
+        "por_que": "Es un concepto básico de diseño de APIs.",
+        "como": "Explica que repetirlo deja el mismo resultado: GET, PUT y DELETE sí; POST no.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      },
+      {
+        "texto": "¿Cómo paginarías un listado de {proyecto} con miles de elementos?",
+        "por_que": "Devolver todo de golpe es un fallo típico.",
+        "como": "Explica página y tamaño (o cursor), y qué devuelves para saber si hay más.",
+        "probabilidad": 6,
+        "nivel": "medio"
+      }
+    ],
+    "GraphQL": [
+      {
+        "texto": "¿Qué ventajas e inconvenientes tiene GraphQL frente a REST? ¿Por qué GraphQL en {proyecto}?",
+        "por_que": "Quieren ver criterio, no moda.",
+        "como": "Ventaja: pides solo lo que necesitas. Inconvenientes: más complejidad y caché más difícil. Da tu motivo real.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué ventaja tiene GraphQL frente a REST en {proyecto} y qué problema trae?",
+        "por_que": "Usar GraphQL exige saber justificarlo.",
+        "como": "Habla de pedir solo los campos necesarios y del riesgo de consultas caras o N+1 (DataLoader).",
+        "probabilidad": 5,
+        "nivel": "medio"
+      }
+    ],
+    "CI/CD": [
+      {
+        "texto": "¿Qué ocurre exactamente cada vez que haces push en {proyecto}?",
+        "por_que": "Quieren ver que entiendes tu propio pipeline y no solo que existe.",
+        "como": "Enumera los pasos (instalar, lint, tests, desplegar) y qué pasa si uno falla.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué pasos ejecuta tu pipeline de {proyecto} y qué pasa si un test falla?",
+        "por_que": "Saber explicar tu CI demuestra que no la copiaste.",
+        "como": "Recorre el archivo de tu pipeline paso a paso y explica que un fallo bloquea la fusión.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      }
+    ],
+    "Tailwind": [
+      {
+        "texto": "¿Qué te gusta y qué no de Tailwind frente a escribir CSS propio?",
+        "por_que": "Es una pregunta de criterio: no hay respuesta correcta, hay respuesta razonada.",
+        "como": "Da una ventaja (rapidez, consistencia) y un inconveniente (clases largas) con un ejemplo de {proyecto}.",
+        "probabilidad": 3
+      },
+      {
+        "texto": "¿Cómo evitas que las clases de Tailwind se vuelvan ilegibles en {proyecto}?",
+        "por_que": "Tailwind divide opiniones; quieren ver que lo mantienes ordenado.",
+        "como": "Habla de extraer componentes, del tema configurado y de @apply con moderación.",
+        "probabilidad": 4,
+        "nivel": "basico"
+      }
+    ],
+    "CSS": [
+      {
+        "texto": "¿Qué diferencia hay entre flexbox y grid? ¿Cómo haces que {proyecto} se vea bien en el móvil?",
+        "por_que": "En frontend casi siempre preguntan por el diseño adaptable.",
+        "como": "Flexbox: una dimensión. Grid: dos. Explica qué has hecho para el móvil (media queries, unidades relativas).",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué diferencia hay entre Flexbox y Grid? ¿Dónde usas cada uno en {proyecto}?",
+        "por_que": "Es la pregunta de maquetación más frecuente.",
+        "como": "Explica una dimensión frente a dos y señala un ejemplo de cada uno en tu proyecto.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      },
+      {
+        "texto": "¿Cómo haces que {proyecto} se vea bien en móvil?",
+        "por_que": "El diseño adaptable se da por hecho.",
+        "como": "Explica media queries, unidades relativas y mobile first; enséñalo en el navegador.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      }
+    ],
+    "HTML": [
+      {
+        "texto": "¿Qué es el HTML semántico y por qué importa para la accesibilidad y el SEO?",
+        "por_que": "Distingue a quien maqueta con div de quien conoce la plataforma.",
+        "como": "Usar las etiquetas por lo que significan (header, nav, main, button) ayuda a lectores de pantalla y buscadores. Señala un ejemplo de tu proyecto.",
+        "probabilidad": 4
+      },
+      {
+        "texto": "¿Qué es el HTML semántico y por qué importa para la accesibilidad?",
+        "por_que": "La accesibilidad se pregunta cada vez más.",
+        "como": "Explica etiquetas como header, nav, main y button frente a div, y cómo ayudan a un lector de pantalla.",
+        "probabilidad": 6,
+        "nivel": "basico"
+      }
+    ],
+    "Pandas": [
+      {
+        "texto": "¿Cómo limpiaste los datos en {proyecto}? ¿Qué hiciste con los valores nulos y los duplicados?",
+        "por_que": "Casi todo el trabajo con datos es limpieza, y es lo primero que preguntan para saber si has trabajado con datos reales y no solo con un dataset de ejemplo.",
+        "como": "Cuenta un caso concreto de {proyecto}: qué columna tenía problemas, qué decidiste (rellenar, eliminar, marcar) y por qué esa decisión no sesga el resultado.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué diferencia hay entre loc e iloc, y entre merge y concat en pandas?",
+        "por_que": "Comprueban que sabes moverte por un DataFrame sin copiar código: son las dudas más típicas de un primer análisis.",
+        "como": "Explica cada una con un ejemplo de tu notebook. Si usaste un merge, di de qué tipo (inner, left) y qué pasaba con las filas sin pareja.",
+        "probabilidad": 5
+      }
+    ],
+    "Scikit-learn": [
+      {
+        "texto": "¿Cómo evaluaste el modelo de {proyecto}? ¿Por qué elegiste esa métrica y no la exactitud?",
+        "por_que": "Es la pregunta que separa a quien entrena un modelo de quien entiende si funciona: con clases desbalanceadas la exactitud engaña.",
+        "como": "Di qué métrica usaste (F1, recall, RMSE…), con qué datos la mediste y qué valor tenía un modelo trivial para compararlo.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué es el sobreajuste y cómo lo comprobaste en {proyecto}?",
+        "por_que": "Es la pregunta básica de machine learning: si no la sabes explicar con un ejemplo tuyo, el resto del modelo pierde credibilidad.",
+        "como": "Cuenta cómo separaste entrenamiento y prueba (o usaste validación cruzada) y qué diferencia viste entre las dos puntuaciones.",
+        "probabilidad": 6
+      }
+    ],
+    "Jupyter": [
+      {
+        "texto": "¿Se puede reproducir tu notebook de {proyecto} de principio a fin en otro ordenador?",
+        "por_que": "Un notebook que solo funciona en tu máquina no es un análisis: es una foto. Quieren saber si piensas en que otros lo reproduzcan.",
+        "como": "Explica cómo fijas las versiones (requirements.txt o environment.yml), de dónde salen los datos y si ejecutas el notebook entero antes de subirlo.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Qué haces para que el cuaderno de {proyecto} sea legible para alguien que no lo escribió?",
+        "por_que": "Un cuaderno desordenado, con celdas ejecutadas en cualquier orden, es una de las señales que más se notan en un perfil de datos junior.",
+        "como": "Cuenta cómo lo estructuras (pregunta, datos, método, conclusión), si reinicias y ejecutas todo antes de subirlo y dónde explicas las decisiones.",
+        "probabilidad": 5
+      }
+    ],
+    "Power BI": [
+      {
+        "texto": "¿Qué pregunta de negocio responde el informe de {proyecto} y cómo decidiste qué gráficos poner?",
+        "por_que": "Un cuadro de mando sin una pregunta detrás es decoración; es lo que más miran en un perfil de datos junior.",
+        "como": "Empieza por la pregunta («¿qué producto pierde ventas?»), enseña el gráfico que la responde y explica qué medidas o relaciones del modelo tuviste que crear.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Cómo preparaste los datos antes de llevarlos a Power BI? ¿Qué relaciones o medidas creaste?",
+        "por_que": "El informe es lo que se ve, pero el modelo de datos es lo que decide si las cifras son correctas.",
+        "como": "Explica qué tablas relacionaste y con qué cardinalidad, y pon una medida (DAX) que escribiste y qué calcula.",
+        "probabilidad": 5
+      }
+    ],
+    "Terraform": [
+      {
+        "texto": "¿Qué es el estado de Terraform y por qué no se sube al repositorio?",
+        "por_que": "Es la pregunta de infraestructura más típica: el estado puede contener secretos y es lo que Terraform compara para saber qué cambiar.",
+        "como": "Explica qué guarda (los recursos reales), por qué va en un backend remoto (S3, Terraform Cloud) con bloqueo y qué pasa si dos personas ejecutan apply a la vez.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué haces antes de aplicar un cambio en {proyecto}? ¿Qué te enseña terraform plan?",
+        "por_que": "Quieren ver que no aplicas a ciegas: en infraestructura un cambio mal revisado borra servicios.",
+        "como": "Cuenta cómo lees el plan (qué se crea, cambia y destruye), qué buscas antes de aceptar y si lo revisas en un pull request.",
+        "probabilidad": 6
+      }
+    ],
+    "Ansible": [
+      {
+        "texto": "¿Qué significa que un playbook de Ansible sea idempotente? ¿Cómo lo comprobaste en {proyecto}?",
+        "por_que": "La idempotencia es la idea central de Ansible, y lo primero que comprueban para saber si lo has usado de verdad.",
+        "como": "Explica que ejecutarlo dos veces deja el mismo resultado, enseña un módulo (apt, copy) que ya lo es y cuenta cómo viste en la segunda ejecución «changed=0».",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Cómo gestionas en Ansible las contraseñas y otros secretos de {proyecto}?",
+        "por_que": "Subir una contraseña a un repositorio es el error más grave en automatización, y por eso lo preguntan.",
+        "como": "Explica que usas Ansible Vault (o un gestor de secretos) y que el archivo cifrado es lo único que va al repo.",
+        "probabilidad": 6
+      }
+    ],
+    "Prometheus/Grafana": [
+      {
+        "texto": "¿Qué métricas vigilas en {proyecto} y cuándo te avisaría una alerta?",
+        "por_que": "Monitorizar es tan importante como desplegar: quieren saber si piensas en qué pasa cuando algo falla.",
+        "como": "Nombra dos o tres métricas concretas (latencia, errores, uso de memoria), el umbral que elegiste y por qué ese valor.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Qué diferencia hay entre una métrica, un log y una traza? ¿Cuál usaste en {proyecto}?",
+        "por_que": "Es la pregunta base de observabilidad: comprueba que sabes qué herramienta responde a qué duda.",
+        "como": "Explica una pregunta que contestaste con cada una y qué panel de Grafana mirarías primero si la aplicación va lenta.",
+        "probabilidad": 5
+      }
+    ],
+    "Bash": [
+      {
+        "texto": "¿Qué haces en un script de Bash para que falle pronto si algo va mal? ¿Qué hace set -euo pipefail?",
+        "por_que": "Un script que sigue después de un error puede borrar o desplegar lo que no toca; es una pregunta clásica de sistemas.",
+        "como": "Explica cada opción (-e, -u, pipefail) con un caso en el que te habría salvado, y cómo entrecomillas las variables.",
+        "probabilidad": 5
+      },
+      {
+        "texto": "¿Cómo pasas argumentos a un script de Bash y qué haces si falta uno?",
+        "por_que": "Un script que falla sin explicar por qué es un script que nadie más usa; es lo mínimo de un script mantenible.",
+        "como": "Explica $1 y $@, cómo compruebas que existen y qué mensaje de uso muestras antes de salir con un código distinto de cero.",
+        "probabilidad": 4
+      }
+    ],
+    "WPF": [
+      {
+        "texto": "¿Qué es el patrón MVVM y cómo lo aplicaste en {proyecto}? ¿Qué es el enlace de datos?",
+        "por_que": "MVVM y el binding son la base de WPF: si no los explicas, parecerá que solo arrastraste controles al diseñador.",
+        "como": "Cuenta qué clase hace de ViewModel en {proyecto}, cómo notifica los cambios (INotifyPropertyChanged) y qué no hay en el código de la ventana.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Cómo evitas que la ventana se congele cuando haces una operación larga, como leer de una base de datos?",
+        "por_que": "Es el fallo más común en una app de escritorio y lo que más ve un usuario: una ventana que no responde.",
+        "como": "Explica el uso de async/await para no bloquear el hilo de la interfaz y cómo muestras que está cargando.",
+        "probabilidad": 6
+      }
+    ],
+    "JavaFX": [
+      {
+        "texto": "¿Cómo separas la vista y la lógica en {proyecto}? ¿Qué papel tiene el controlador de un archivo FXML?",
+        "por_que": "Quieren ver que organizas una app de escritorio y no metes todo en un único controlador.",
+        "como": "Describe qué hace el controlador, dónde vive la lógica de negocio y cómo la probaste sin abrir la ventana.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Cómo evitas bloquear la interfaz de JavaFX cuando haces una tarea larga?",
+        "por_que": "Una ventana que se congela es el fallo más visible de una app de escritorio.",
+        "como": "Explica que la tarea va en otro hilo (Task o Service) y que la interfaz solo se toca desde el hilo de JavaFX con Platform.runLater.",
+        "probabilidad": 6
+      }
+    ],
+    "Electron": [
+      {
+        "texto": "¿Qué diferencia hay entre el proceso principal y el de renderizado en Electron? ¿Cómo se comunican?",
+        "por_que": "Es la pregunta de arquitectura de Electron, y además tiene implicaciones de seguridad.",
+        "como": "Explica qué corre en cada uno, cómo usaste IPC (o un preload) y por qué no se activa nodeIntegration en el renderizado.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Qué medidas de seguridad tomaste en {proyecto}? ¿Por qué no se carga contenido remoto con permisos de Node?",
+        "por_que": "Electron combina web y sistema operativo, y una configuración descuidada permite ejecutar código del equipo del usuario.",
+        "como": "Cuenta que activaste contextIsolation, que desactivaste nodeIntegration y que expones al renderizado solo lo necesario desde un preload.",
+        "probabilidad": 6
+      }
+    ],
+    "Unity": [
+      {
+        "texto": "¿Qué diferencia hay entre Update y FixedUpdate en Unity? ¿Cuándo usaste cada una en {proyecto}?",
+        "por_que": "Es la pregunta de Unity más habitual: comprueba que entiendes el bucle del juego y la física.",
+        "como": "Explica que Update va por fotograma y FixedUpdate a intervalos fijos para la física, y pon un ejemplo (movimiento con Rigidbody) de tu juego.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Cómo te aseguras de que tu juego no baja de fotogramas? ¿Qué es el pooling de objetos?",
+        "por_que": "Quieren ver que piensas en rendimiento, no solo en que el juego funcione en tu equipo.",
+        "como": "Cuenta si usaste el Profiler, qué cuello de botella encontraste y si reutilizaste objetos (balas, enemigos) en lugar de crear y destruir.",
+        "probabilidad": 6
+      }
+    ],
+    "Godot": [
+      {
+        "texto": "¿Qué es una escena y qué son las señales en Godot? ¿Cómo las usaste en {proyecto}?",
+        "por_que": "Escenas y señales son la forma de organizar un juego en Godot; si no las explicas, parecerá que sigues un tutorial.",
+        "como": "Cuenta cómo dividiste {proyecto} en escenas reutilizables y pon un ejemplo de una señal que desacople dos nodos.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Cómo guardaste la partida en {proyecto} y cómo organizaste las carpetas del proyecto?",
+        "por_que": "Guardar el estado y mantener el proyecto ordenado son los dos problemas que aparecen en cuanto un juego crece.",
+        "como": "Explica qué guardas (un recurso o un JSON en user://), cuándo lo lees y cómo separaste escenas, scripts y recursos.",
+        "probabilidad": 5
+      }
+    ],
+    "SwiftUI": [
+      {
+        "texto": "¿Qué diferencia hay entre @State, @Binding y @ObservedObject en SwiftUI?",
+        "por_que": "Es la pregunta típica de SwiftUI: el manejo del estado decide si la interfaz se actualiza bien.",
+        "como": "Explica quién es dueño del dato en cada caso con un ejemplo de {proyecto}.",
+        "probabilidad": 7
+      },
+      {
+        "texto": "¿Cómo organizas la navegación y los datos en {proyecto}? ¿Dónde vive la lógica que no es de la vista?",
+        "por_que": "Quieren ver que no metes toda la lógica dentro de las vistas, que es lo que se acaba volviendo imposible de probar.",
+        "como": "Explica qué modelo o ViewModel tienes, cómo lo observa la vista y cómo probaste esa lógica sin abrir la interfaz.",
+        "probabilidad": 6
+      }
+    ],
+    "TensorFlow": [
+      {
+        "texto": "¿Cómo preparaste los datos y qué arquitectura usaste en {proyecto}? ¿Por qué esa y no una más simple?",
+        "por_que": "Quieren saber si probaste un modelo sencillo antes de uno complejo: un junior que empieza por la red más grande suele no entender el problema.",
+        "como": "Cuenta con qué modelo base comparaste, qué resultado dio cada uno y cuánto tardó en entrenar.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Cómo supiste que el modelo de {proyecto} había dejado de mejorar? ¿Qué es una época y un lote?",
+        "por_que": "Son los conceptos mínimos del entrenamiento de redes: si no los explicas, parece que copiaste el código.",
+        "como": "Define época y lote con tus números, y cuenta cómo miraste la curva de pérdida de validación o usaste EarlyStopping.",
+        "probabilidad": 6
+      }
+    ],
+    "PyTorch": [
+      {
+        "texto": "¿Qué hace un bucle de entrenamiento en PyTorch (forward, loss, backward, step)? ¿Cómo evitaste el sobreajuste en {proyecto}?",
+        "por_que": "Es lo mínimo que se espera de quien dice haber usado PyTorch.",
+        "como": "Describe cada paso con tus palabras y cuenta cómo usaste el conjunto de validación o la parada temprana.",
+        "probabilidad": 6
+      },
+      {
+        "texto": "¿Por qué pones el modelo en modo evaluación y desactivas el gradiente al probarlo?",
+        "por_que": "Es un error muy común que da resultados incorrectos sin avisar, y revela si entiendes lo que hace PyTorch por dentro.",
+        "como": "Explica model.eval() (dropout y normalización cambian de comportamiento) y torch.no_grad() (ahorra memoria y no calcula gradientes).",
+        "probabilidad": 5
+      }
+    ]
+  },
+  "decisiones": {
+    "base-de-datos": {
+      "alternativas": {
+        "PostgreSQL": "MongoDB",
+        "MySQL": "PostgreSQL",
+        "MongoDB": "PostgreSQL",
+        "Oracle": "PostgreSQL",
+        "SQL Server": "PostgreSQL",
+        "Redis": "una base de datos relacional"
+      },
+      "texto": "¿Por qué {tecnologia} y no {alternativa} en {proyecto}?",
+      "por_que": "La base de datos es la decisión más difícil de cambiar después; quieren ver si elegiste con criterio.",
+      "como": "Da el motivo real: qué forma tienen tus datos, si necesitabas relaciones o transacciones, qué conocías. «Era lo que conocía» es válido si añades qué mirarías si el proyecto creciera.",
+      "probabilidad": 7
+    },
+    "estructura": {
+      "carpetas": [
+        "controller",
+        "controllers",
+        "service",
+        "services",
+        "repository",
+        "repositories",
+        "domain",
+        "infrastructure",
+        "application",
+        "model",
+        "models",
+        "routes",
+        "handlers",
+        "adapters",
+        "components",
+        "pages",
+        "hooks",
+        "store",
+        "views"
+      ],
+      "texto": "¿Por qué has organizado {proyecto} en estas carpetas ({carpetas})? ¿Qué pondrías dónde si añadieras una función nueva?",
+      "por_que": "La estructura de carpetas muestra si piensas en separar responsabilidades. Suelen pedir que añadas algo «en directo».",
+      "como": "Explica qué responsabilidad tiene cada carpeta y por dónde empezarías una función nueva (de la ruta a la base de datos).",
+      "probabilidad": 6
+    },
+    "autenticacion": {
+      "ruta": "(^|/)(auth|login|jwt|security|passport|session)[^/]*",
+      "contenido": "spring-boot-starter-security|passport|jsonwebtoken|bcrypt|next-auth|authlib|flask-login|flask_jwt|django\\.contrib\\.auth|firebase/auth|oauth|jwt",
+      "texto": "¿Cómo has resuelto el inicio de sesión en {proyecto}? ¿Dónde guardas las contraseñas y qué lleva el token?",
+      "por_que": "La autenticación es el lugar donde más fácil es cometer un fallo grave; quieren ver si lo sabes.",
+      "como": "Explica el flujo (login, comprobación, token o sesión) y que las contraseñas se guardan con hash y nunca en claro. Si usaste una librería, di qué te resuelve y qué no.",
+      "probabilidad": 7
+    },
+    "despliegue": {
+      "texto": "¿Cómo y dónde has desplegado {proyecto}? ¿Qué pasa si se cae?",
+      "por_que": "Llevar un proyecto a producción es lo que separa un ejercicio de un producto, y por eso preguntan.",
+      "como": "Cuenta dónde está o cómo se entrega (una plataforma, una Release, un instalador), cómo llega el código allí y cómo te enteras de que falla. Si es solo local, reconócelo y di qué harías.",
+      "probabilidad": 6
+    },
+    "ci": {
+      "texto": "¿Qué comprueba el CI de {proyecto} en cada cambio? ¿Qué pasa si falla un test?",
+      "por_que": "Quieren saber si el CI es una pieza viva de tu forma de trabajar o un archivo copiado.",
+      "como": "Enumera los pasos de tu pipeline y qué te impide integrar un cambio si algo falla.",
+      "probabilidad": 5
+    }
+  },
+  "debiles": {
+    "repo.tests": {
+      "texto": "No veo tests automáticos en {proyecto}: ¿cómo sabes que no rompes nada cuando cambias algo, por ejemplo en {archivo}?",
+      "por_que": "Sin tests, quien revisa no puede fiarse de que el código funciona ni de que seguirá funcionando. Es el punto débil que más se pregunta.",
+      "como": "Reconócelo sin excusas, di qué parte probarías primero (la lógica que más duele si falla) y cómo. Mejor aún: añade esos tests antes de la entrevista y cuéntalo.",
+      "probabilidad": 9
+    },
+    "repo.tests-comando": {
+      "texto": "¿Cómo se ejecutan los tests de {proyecto}? Si un compañero clona el repo, ¿qué comando lanza?",
+      "por_que": "Unos tests que nadie sabe cómo ejecutar no se ejecutan.",
+      "como": "Di el comando exacto y añádelo al README antes de la entrevista.",
+      "probabilidad": 5
+    },
+    "repo.readme": {
+      "texto": "El README de {proyecto} cuenta muy poco: ¿cómo va a entender un compañero qué hace y cómo arrancarlo?",
+      "por_que": "El README es lo primero que abre quien revisa; sin él, muchos no pasan de ahí.",
+      "como": "Reconoce el fallo, explica el proyecto en dos frases y arréglalo antes de la entrevista: qué es, cómo arrancarlo y tecnologías.",
+      "probabilidad": 7
+    },
+    "repo.readme-que-es": {
+      "texto": "¿Qué problema resuelve {proyecto} y para quién? No lo encuentro en el README.",
+      "por_que": "Quien revisa tiene 30 segundos: si no ve el propósito, pasa al siguiente.",
+      "como": "Contesta en una frase con usuario y problema, y pon esa misma frase al principio del README.",
+      "probabilidad": 7
+    },
+    "repo.readme-arrancar": {
+      "texto": "Intento arrancar {proyecto} y no sé cómo: ¿qué comandos hay que ejecutar y qué necesito instalar?",
+      "por_que": "Si no se puede arrancar en pocos minutos, no se prueba, y lo que no se prueba no suma.",
+      "como": "Dicta los pasos exactos de memoria y añádelos al README: requisitos, instalar, configurar y arrancar.",
+      "probabilidad": 7
+    },
+    "repo.demo": {
+      "texto": "¿Dónde puedo ver {proyecto} funcionando sin instalarlo? No encuentro una demo.",
+      "por_que": "Una demo desplegada deja ver el trabajo en un clic; sin ella, quien revisa tiene que fiarse de ti.",
+      "como": "Si no la hay, di qué plataforma gratuita usarías y cuánto tardarías, o enséñala funcionando en local. Mejor: despliégala antes y llévala preparada.",
+      "probabilidad": 7,
+      "por_clase": {
+        "videojuego": {
+          "texto": "¿Dónde puedo probar {proyecto} sin abrir el editor? No encuentro una build jugable.",
+          "como": "Publica una build de WebGL en itch.io o un ejecutable en las Releases, y pon el enlace y un GIF de 20 s arriba del README.",
+          "por_que": "Una build jugable deja ver el juego en un clic; sin ella, quien revisa tiene que fiarse de ti."
+        },
+        "movil": {
+          "texto": "¿Cómo puedo probar {proyecto} sin compilarlo? No encuentro un APK ni capturas.",
+          "como": "Sube el APK a las Releases de GitHub, añade capturas o un vídeo corto al README y di qué dispositivo o emulador usaste.",
+          "por_que": "Un APK o unas capturas dejan ver la app sin compilarla; sin ellos, quien revisa tiene que fiarse de ti."
+        },
+        "escritorio": {
+          "texto": "¿Cómo instalo {proyecto} sin compilarlo? No encuentro un instalador.",
+          "como": "Adjunta un instalador o ejecutable a una Release y pon un vídeo o GIF corto en el README.",
+          "por_que": "Un instalador o un vídeo dejan ver la app sin compilarla; sin ellos, quien revisa tiene que fiarse de ti."
+        },
+        "infra": {
+          "texto": "¿Cómo demuestras que {proyecto} funciona? No encuentro un diagrama ni una salida de ejemplo.",
+          "como": "Añade al README un diagrama de la arquitectura y la salida de un plan o un apply de ejemplo.",
+          "por_que": "Un diagrama y una salida de ejemplo enseñan que la infraestructura funciona; sin ellos, quien revisa tiene que fiarse de ti."
+        },
+        "datos": {
+          "texto": "¿Dónde puedo ver los resultados de {proyecto}? No encuentro un notebook publicado.",
+          "como": "Publica el notebook (nbviewer, Kaggle o un informe en el README) con las gráficas y las conclusiones.",
+          "por_que": "Un notebook publicado enseña tus resultados sin instalar nada; sin él, quien revisa tiene que fiarse de ti."
+        },
+        "otro": {
+          "texto": "¿Cómo veo {proyecto} funcionando sin instalarlo? No encuentro una demo.",
+          "como": "Graba un GIF o una sesión con asciinema y ponlo arriba del README, junto con el comando para ejecutarlo.",
+          "por_que": "Un GIF o una grabación enseñan el programa funcionando; sin ellos, quien revisa tiene que fiarse de ti."
+        }
+      }
+    },
+    "repo.linter": {
+      "texto": "¿Cómo te aseguras de que el código de {proyecto} sigue un estilo coherente? No veo linter ni formateador.",
+      "por_que": "En un equipo, el estilo no se discute: lo decide una herramienta.",
+      "como": "Reconoce que no lo has configurado, di cuál pondrías ({linter}) y añádelo antes de la entrevista.",
+      "probabilidad": 4,
+      "por_clase": {
+        "videojuego": {
+          "como": "Reconoce que no lo has configurado, di cuál pondrías (dotnet format o un analizador de Roslyn; gdtoolkit en Godot) y añádelo antes de la entrevista."
+        },
+        "movil": {
+          "como": "Reconoce que no lo has configurado, di cuál pondrías (ktlint o detekt en Android; SwiftLint en iOS) y añádelo antes de la entrevista."
+        },
+        "escritorio": {
+          "como": "Reconoce que no lo has configurado, di cuál pondrías (dotnet format, Checkstyle o Spotless, Ruff según tu lenguaje) y añádelo antes de la entrevista."
+        },
+        "infra": {
+          "como": "Reconoce que no lo has configurado, di cuál pondrías (terraform fmt y tflint; ansible-lint) y añádelo antes de la entrevista."
+        },
+        "datos": {
+          "como": "Reconoce que no lo has configurado, di cuál pondrías (Ruff y nbqa para los notebooks) y añádelo antes de la entrevista."
+        }
+      }
+    },
+    "repo.tipado": {
+      "texto": "¿Por qué no usas tipado estricto en {proyecto}? ¿Qué errores crees que se te pueden colar?",
+      "por_que": "El tipado estricto es la red de seguridad más barata contra errores tontos.",
+      "como": "Reconoce el motivo (no lo sabías, era un prototipo) y di cómo lo activarías poco a poco.",
+      "probabilidad": 4
+    },
+    "repo.ci": {
+      "texto": "{proyecto} no tiene integración continua: ¿cómo evitas que un cambio rompa lo que ya funcionaba?",
+      "por_que": "El CI es lo que hace que los tests se ejecuten siempre y no solo cuando uno se acuerda.",
+      "como": "Reconócelo y explica qué pondrías (un workflow de GitHub Actions que lance lint y tests en cada push). Añádelo antes: es un archivo corto.",
+      "probabilidad": 6
+    },
+    "repo.ci-tests": {
+      "texto": "{detalle} ¿Qué comprueba entonces tu CI?",
+      "por_que": "Un CI que no comprueba nada da una falsa tranquilidad.",
+      "como": "Reconócelo y añade los pasos de test y lint al workflow antes de la entrevista.",
+      "probabilidad": 5
+    },
+    "repo.despliegue": {
+      "texto": "¿Cómo llegaría {proyecto} a producción? No veo ninguna configuración de despliegue.",
+      "por_que": "Quieren saber si has pensado en cómo se publica lo que programas.",
+      "como": "Explica los pasos manuales que harías y qué automatizarías después.",
+      "probabilidad": 5,
+      "por_clase": {
+        "videojuego": {
+          "texto": "¿Cómo se publica {proyecto}? No veo ninguna build exportada.",
+          "como": "Explica qué plataforma de exportación usarías (WebGL, escritorio) y cómo la subirías a itch.io o a una Release."
+        },
+        "movil": {
+          "texto": "¿Cómo llegaría {proyecto} a un usuario? No veo ninguna configuración de entrega.",
+          "como": "Explica cómo generas el APK o el bundle firmado y cómo lo distribuirías (Releases, Firebase App Distribution, Play Store)."
+        },
+        "escritorio": {
+          "texto": "¿Cómo se empaqueta {proyecto}? No veo ninguna configuración de instalador.",
+          "como": "Explica cómo generas el instalador (jpackage, dotnet publish, electron-builder, PyInstaller) y cómo lo adjuntas a una Release."
+        },
+        "infra": {
+          "texto": "¿Cómo aplicarías {proyecto} sin hacerlo a mano? No veo ninguna automatización.",
+          "como": "Explica que ejecutarías terraform validate y plan en el CI y el apply solo desde una rama protegida."
+        },
+        "otro": {
+          "texto": "¿Cómo se entrega {proyecto}? No veo ningún paquete ni Release.",
+          "como": "Explica cómo lo empaquetarías (un JAR, un paquete de PyPI, un binario) y publicarías como Release."
+        }
+      }
+    },
+    "repo.secretos": {
+      "texto": "He encontrado una clave o contraseña en el código de {proyecto}: ¿qué haces ahora?",
+      "por_que": "Una credencial expuesta es motivo de descarte inmediato en muchas empresas, y es el punto que más preocupa.",
+      "como": "Primero, revoca la clave y crea otra (borrarla del código no basta). Después muévela a una variable de entorno y limpia el historial si hace falta. Cuéntalo en ese orden.",
+      "probabilidad": 9
+    },
+    "repo.env-versionado": {
+      "texto": "Hay un archivo .env en el repositorio de {proyecto}: ¿qué contiene y por qué está ahí?",
+      "por_que": "Los archivos de entorno suelen llevar secretos y no deben subirse.",
+      "como": "Reconoce el error, di que lo has sacado del repo (con .gitignore) y que has cambiado las claves que contenía. Deja un .env.example sin valores reales.",
+      "probabilidad": 8
+    },
+    "repo.historial-secretos": {
+      "texto": "Veo que una credencial se subió y luego se borró de {proyecto}. ¿Sigue en el historial? ¿Qué has hecho con esa clave?",
+      "por_que": "Borrar un secreto de un commit no lo elimina del historial: sigue siendo público.",
+      "como": "Di que la clave ya está revocada (lo primero) y cómo limpiarías el historial si hiciera falta.",
+      "probabilidad": 8
+    },
+    "repo.git-mensajes": {
+      "texto": "Tus mensajes de commit son del estilo «update» o «fix»: ¿cómo sabría un compañero qué cambió en cada uno?",
+      "por_que": "El historial de Git es la bitácora del equipo: los mensajes vagos hacen perder tiempo.",
+      "como": "Reconócelo y enseña cómo escribirías un mensaje bueno: un verbo, qué cambia y por qué (por ejemplo, «fix: evita el doble envío del formulario»).",
+      "probabilidad": 5
+    },
+    "repo.git-volumen": {
+      "texto": "{proyecto} tiene muy pocos commits: ¿cómo has trabajado, todo de golpe o por partes?",
+      "por_que": "El historial deja ver cómo trabajas: pasos pequeños y seguidos o un volcado final.",
+      "como": "Cuenta tu forma de trabajar con honestidad y di cómo harás commits más pequeños a partir de ahora.",
+      "probabilidad": 5
+    },
+    "repo.decisiones": {
+      "texto": "¿Qué decisiones técnicas importantes tomaste en {proyecto} y por qué? No las veo escritas en ningún sitio.",
+      "por_que": "Las decisiones documentadas muestran que piensas antes de programar y que otros pueden seguir tu criterio.",
+      "como": "Elige dos (la base de datos, la estructura) y explica la alternativa que descartaste. Escríbelas en un archivo docs/decisiones.md antes de la entrevista.",
+      "probabilidad": 6
+    },
+    "repo.gitignore": {
+      "texto": "¿Qué has dejado fuera del repositorio de {proyecto} con el .gitignore, y qué ha acabado dentro sin querer?",
+      "por_que": "Un .gitignore flojo suele traer dependencias, claves o archivos del editor al repositorio.",
+      "como": "Reconoce lo que sobra, quítalo del repo y completa el .gitignore antes de la entrevista.",
+      "probabilidad": 3
+    },
+    "repo.lockfile": {
+      "texto": "¿Cómo te aseguras de que {proyecto} se instala con las mismas versiones en otro ordenador? No veo archivo de versiones fijadas.",
+      "por_que": "Sin versiones fijadas, algo que hoy funciona puede romperse mañana en otra máquina.",
+      "como": "Explica qué es el lockfile y súbelo al repositorio.",
+      "probabilidad": 3
+    },
+    "repo.versiones": {
+      "texto": "Algunas versiones que usa {proyecto} ya no tienen soporte: ¿qué riesgo tiene y cómo las actualizarías?",
+      "por_que": "Las versiones sin soporte dejan de recibir arreglos de seguridad.",
+      "como": "Di cuál es el riesgo y qué pasos seguirías para subir de versión con tests que te avisen si algo se rompe.",
+      "probabilidad": 3
+    },
+    "repo.git-constancia": {
+      "texto": "Casi todo el historial de {proyecto} está en pocos días: ¿cómo lo fuiste construyendo y por qué lo subiste de golpe?",
+      "por_que": "Un historial repartido en semanas enseña que trabajas poco a poco; uno de un solo día hace pensar que es copiado o hecho a la carrera.",
+      "como": "Cuenta cuánto tardaste de verdad y cómo trabajas. Mejor: sube tus cambios en commits pequeños, según los vayas haciendo, y deja que el historial lo cuente.",
+      "probabilidad": 4
+    }
+  },
+  "debil_generico": {
+    "texto": "Quien ha revisado {proyecto} ha visto esto: «{titulo}». ¿Qué le contestarías?",
+    "por_que": "Es uno de los puntos donde el proyecto pierde nota en una revisión técnica, así que es probable que te lo comenten.",
+    "como": "Reconócelo, di qué harías y, mejor aún, arréglalo antes. Pasos concretos: {como}",
+    "probabilidad": 4
+  },
+  "enlace_plan": "Mejor aún, arréglalo antes de la entrevista: es la tarea «{titulo}» de tu plan.",
+  "codigo": {
+    "extensiones": [
+      ".java",
+      ".kt",
+      ".py",
+      ".js",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".go",
+      ".rs",
+      ".php",
+      ".cs",
+      ".swift",
+      ".dart",
+      ".vue",
+      ".rb"
+    ],
+    "excluir": "(^|/)(test|tests|__tests__|spec|node_modules|vendor|dist|build|migrations?|fixtures?|mocks?|generated|\\.next)(/|$)|\\.(test|spec|min)\\.|(^|/)(package-lock|yarn\\.lock|pnpm-lock)|\\.d\\.ts$|(^|/)conftest\\.py$",
+    "max_archivos": 3,
+    "texto": "Te pueden pedir que expliques `{archivo}` línea a línea: ¿qué hace, qué parte lo hace más difícil y qué cambiarías?",
+    "por_que": "Es uno de los archivos más grandes de tu proyecto, y por tanto el sitio más probable donde mirará quien revise tu código. Es la forma de comprobar que lo has escrito y entendido tú.",
+    "como": "Léelo entero antes de la entrevista. Sé capaz de explicar para qué sirve, qué hace cada bloque y una cosa que mejorarías. Si hay partes que generó una herramienta, entiéndelas igual.",
+    "probabilidad": 8
+  },
+  "oferta": {
+    "imprescindible": {
+      "texto": "La oferta pide {tecnologia} como imprescindible y no lo veo en {proyecto}: ¿lo has usado en algún sitio?",
+      "por_que": "Es un requisito imprescindible de la oferta que tu repo no demuestra, así que van a preguntarlo.",
+      "como": "Sé honesto: «No lo he usado en un proyecto». No digas que lo dominas: se descubre en la siguiente pregunta. Para acercarte antes de la entrevista, intenta {accion}: solo si lo haces podrás contarlo, y no digas que lo has hecho si no es verdad. Si te da tiempo, añádelo a {proyecto}.",
+      "acciones": {
+        "Docker": "crear un Dockerfile para {proyecto} y ejecutarlo en local",
+        "Testing": "escribir tests automáticos para la parte más importante de {proyecto}",
+        "CI/CD": "añadir un workflow de GitHub Actions que lance los tests",
+        "Git": "trabajar con ramas y pull requests en tus propios proyectos",
+        "SQL": "practicar consultas SQL con JOIN sobre una base de datos de prueba",
+        "AWS": "hacer el curso básico de AWS y desplegar una aplicación de prueba",
+        "Kubernetes": "montar un clúster local con minikube siguiendo la documentación",
+        "Inglés": "leer la documentación técnica en inglés y escribir tus commits en inglés"
+      },
+      "accion_generica": "hacer un proyecto pequeño con {tecnologia} siguiendo su documentación oficial"
+    },
+    "nombrado": {
+      "texto": "La oferta pide {tecnologia} y en tu CV solo lo nombras: ¿qué has hecho exactamente con ello?",
+      "por_que": "Una tecnología solo nombrada en habilidades es la primera que se comprueba en una entrevista.",
+      "como": "Cuenta un caso concreto: qué hiciste con {tecnologia}, dónde y qué salió mal. Si lo has usado poco, di cuánto con exactitud.",
+      "probabilidad": 6
+    },
+    "haces_tu": {
+      "texto": "Pregunta para hacer tú: «{pregunta}»",
+      "por_que": "La oferta tiene una señal que conviene aclarar: {titulo}. {explicacion}",
+      "como": "Hazla al final de la entrevista, con tranquilidad, y apunta la respuesta: te dice mucho de cómo es trabajar allí.",
+      "probabilidad": 3
+    }
+  },
+  "siempre": [
+    {
+      "id": "proyecto-2-minutos",
+      "texto": "Háblame de tu proyecto en 2 minutos.",
+      "por_que": "Es la primera pregunta de casi todas las entrevistas junior. Si no la cuentas con claridad, el resto de la conversación empieza mal.",
+      "guia": {
+        "situacion": "{proyecto}: {que_es}",
+        "hice": "Lo he hecho con {stack}.",
+        "resultado": "{resultado}"
+      },
+      "probabilidad": 10
+    },
+    {
+      "id": "ia",
+      "texto": "¿Cómo usas la IA al programar?",
+      "por_que": "Todas las empresas lo preguntan ahora: quieren saber si la usas con criterio o si te sustituye el pensamiento.",
+      "guia": {
+        "situacion": "Cuando programo en {proyecto}, la uso para ideas, para tareas repetitivas y para entender errores.",
+        "hice": "Reviso cada cambio que propone, lo ejecuto, {prueba} y no integro nada que no sepa explicar.",
+        "resultado": "Así saco el trabajo antes sin perder el control del código. [Añade un caso concreto donde la IA se equivocó y lo detectaste.]"
+      },
+      "probabilidad": 9
+    },
+    {
+      "id": "mas-tiempo",
+      "texto": "¿Qué harías con más tiempo en {proyecto}?",
+      "por_que": "Es la pregunta para ver si conoces los límites de tu proyecto y si sabes priorizar.",
+      "guia": {
+        "situacion": "{proyecto} cumple lo que me propuse, pero tiene límites que conozco.",
+        "hice": "Lo siguiente que haría es {mejora}, porque es lo que más reduce el riesgo.",
+        "resultado": "Con eso, el proyecto estaría más cerca de poder usarse de verdad."
+      },
+      "probabilidad": 7
+    },
+    {
+      "id": "problema-dificil",
+      "texto": "Cuéntame el problema técnico más difícil que has resuelto.",
+      "por_que": "Muestra cómo piensas cuando algo no sale: si pides ayuda, investigas o te quedas bloqueado.",
+      "guia": {
+        "situacion": "En {proyecto}, {decision}",
+        "hice": "[Explica qué probaste, qué descartaste y quién o qué te ayudó.]",
+        "resultado": "[Cómo quedó resuelto y qué aprendiste.]"
+      },
+      "probabilidad": 8
+    },
+    {
+      "id": "no-se",
+      "texto": "¿Qué haces cuando no sabes cómo resolver algo?",
+      "por_que": "En un primer empleo vas a toparte con cosas nuevas cada semana: buscan a quien sabe avanzar sin hundirse.",
+      "guia": {
+        "situacion": "Me pasa a menudo: en {proyecto} había cosas que no sabía hacer.",
+        "hice": "Primero intento reproducir el problema en pequeño, leo la documentación oficial y, si en un rato no avanzo, pregunto con lo que ya he probado.",
+        "resultado": "Así he resuelto lo que me ha bloqueado sin perder días. [Añade un ejemplo real.]"
+      },
+      "probabilidad": 7
+    },
+    {
+      "id": "trabajo-en-equipo",
+      "texto": "Cuéntame una situación en la que trabajaste con otras personas y algo no salió bien.",
+      "por_que": "Quieren saber cómo te comportas en un equipo: si reconoces errores y si hablas las cosas.",
+      "guia": {
+        "situacion": "[Dónde fue y qué pasó: un proyecto de clase, las prácticas, otro trabajo.]",
+        "hice": "[Qué hiciste tú, no el equipo: hablar, proponer, repartir…]",
+        "resultado": "[Cómo acabó y qué harías diferente.]"
+      },
+      "probabilidad": 6
+    },
+    {
+      "id": "por-que-nosotros",
+      "texto": "¿Por qué quieres trabajar aquí y no en otra empresa?",
+      "por_que": "Quieren ver si has investigado y si tu interés es real o genérico.",
+      "guia": {
+        "situacion": "He mirado a qué se dedica la empresa y qué tecnología usa.",
+        "hice": "[Un dato concreto: un producto, una tecnología de la oferta, algo que hayan publicado.]",
+        "resultado": "Por eso creo que puedo aportar con {stack} y aprender de un equipo que trabaja así."
+      },
+      "probabilidad": 8
+    }
+  ],
+  "pitch": {
+    "titulo": "Tu presentación de 2 minutos",
+    "plantilla": "Mi proyecto se llama {proyecto}: {que_es} Lo he construido con {stack}. {resultado} Una decisión importante fue esta: {decision} Con más tiempo, {mejora}",
+    "sin_dato": "[Completa con tus palabras]"
+  },
+  "mejoras": {
+    "repo.tests": "añadir tests a la parte más importante, para poder cambiarla sin miedo",
+    "repo.demo": "desplegar una demo online para que se pueda probar sin instalar nada",
+    "repo.ci": "montar integración continua para que los tests se ejecuten solos en cada cambio",
+    "repo.ci-tests": "hacer que la integración continua ejecute los tests y el linter",
+    "repo.readme": "escribir un README que explique qué es y cómo arrancarlo",
+    "repo.readme-que-es": "explicar en el README qué problema resuelve y para quién",
+    "repo.readme-arrancar": "documentar cómo instalarlo y ejecutarlo paso a paso",
+    "repo.linter": "añadir un linter y un formateador para mantener un estilo coherente",
+    "repo.tipado": "activar el tipado estricto poco a poco",
+    "repo.secretos": "sacar las claves del código y revocar las expuestas",
+    "repo.env-versionado": "sacar los archivos de entorno del repositorio",
+    "repo.decisiones": "escribir las decisiones técnicas importantes",
+    "repo.git-mensajes": "escribir mensajes de commit más descriptivos",
+    "repo.despliegue": "configurar el despliegue para publicarlo con un comando"
+  },
+  "sin_dato": "[completa con tus palabras]",
+  "enlace_plan_corto": "Es la tarea «{titulo}» de tu plan.",
+  "premisas": [
+    {"pregunta": "@Transactional", "repo": "@Transactional|\\bTransactional\\b"},
+    {"pregunta": "\\bLAZY\\b|LazyInitialization", "repo": "@(?:OneToMany|ManyToOne|ManyToMany|OneToOne)\\b|FetchType"},
+    {"pregunta": "relación entre entidades", "repo": "@(?:OneToMany|ManyToOne|ManyToMany|OneToOne)\\b"},
+    {"pregunta": "\\b(?:INNER|LEFT) JOIN\\b", "repo": "\\bJOIN\\b"},
+    {"pregunta": "Qué es una promesa", "repo": "\\bawait\\b|\\.then\\(|new Promise|\\basync\\b"},
+    {"pregunta": "Flexbox", "repo": "display\\s*:\\s*(?:inline-)?(?:flex|grid)|class(?:Name)?=[\"'{][^\"'}]*\\b(?:flex|grid)\\b"},
+    {"pregunta": "WHERE y HAVING", "repo": "(?i)\\bSELECT\\b[\\s\\S]{0,300}?\\bFROM\\b|\\bWHERE\\b"}
+  ],
+  "debiles_desde": {"repo.git-volumen": 0.6},
+  "contradicen_perfil": {
+    "repo.tests": "tests",
+    "repo.ci": "ci",
+    "repo.ci-tests": "sin_ci",
+    "repo.tests-comando": "sin_tests",
+    "repo.demo": "demo"
+  },
+  "resumen_fuentes": {
+    "puntos-debiles": [
+      "punto débil",
+      "puntos débiles"
+    ],
+    "oferta": [
+      "sobre la oferta",
+      "sobre la oferta"
+    ],
+    "decisiones": [
+      "sobre tus decisiones",
+      "sobre tus decisiones"
+    ],
+    "stack": [
+      "sobre tu tecnología",
+      "sobre tu tecnología"
+    ],
+    "codigo": [
+      "sobre tu código",
+      "sobre tu código"
+    ],
+    "siempre": [
+      "de las de siempre",
+      "de las de siempre"
+    ]
+  },
+  "resumen_corta": "Las {n} preguntas más probables sobre {proyecto}{oferta}, con tu presentación de 2 minutos en la chuleta. Cuando las domines, prepara la entrevista completa."
+}

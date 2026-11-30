@@ -1,0 +1,209 @@
+{
+  "esquema": 1,
+  "sombra": {
+    "codigo": true,
+    "vinetas": true,
+    "bm25": true,
+    "afinidades": true,
+    "clasificador": true,
+    "acerca_regla": true
+  },
+  "puntua": {
+    "codigo": true,
+    "vinetas": true,
+    "afinidades": true,
+    "clasificador": true,
+    "acerca_regla": true
+  },
+  "clasificador": {
+    "peso_en_pruebas": 0.5,
+    "peso_en_titular": 0.5,
+    "nota_activacion": "3.8 de docs/PLAN-INTELIGENCIA.md, aprobada: cv.pruebas y linkedin.titular suman a la regla el modelo entrenado (mitad y mitad). «Acerca de» sigue con su regla validada (A.6 de docs/PLAN-ACERCA.md) y el README se queda sin modelo (F1 real 0,71).",
+    "max_caracteres": 5000,
+    "frases_contexto_palabras": 4
+  },
+  "acerca_regla": {
+    "tecnologias_minimas": 2,
+    "congelada": "2026-11-06",
+    "nota": "Regla de «Acerca de» del plan docs/PLAN-ACERCA.md (A.0): bueno si nombra al menos este número de tecnologías distintas. Congelada antes de medirla en el lote ciego nuevo (A.2): no se cambia sin rehacer ese lote. Sustituida el 7-11-2026 por `vigente` (R.4); se conserva como registro.",
+    "no_cuentan": ["Scrum/Agile", "Inglés"],
+    "solo_si": {
+      "Git": "\\bgit\\b|\\bgitlab\\b|\\bbitbucket\\b|\\bgithub\\s+(?:actions|pages|copilot)\\b",
+      "Testing": "\\b(?:unit|integration|e2e|end-to-end|automated)\\s+tests?\\b|\\btests?\\s+(?:unitarios|de\\s+integraci[oó]n|e2e|automatizados)\\b|\\bpruebas?\\s+(?:unitarias|automatizadas|de\\s+integraci[oó]n)\\b|\\btdd\\b"
+    },
+    "nota_filtro": "R.2 de docs/PLAN-ACERCA.md: en un «Acerca de», «metodologías ágiles» o «learning, testing and breaking» no son tecnologías con nombre. `no_cuentan` nunca cuenta (un idioma no es una tecnología); `solo_si` cuenta solo si el texto casa con la expresión (un método comprobable, RUBRICA.md; «GitHub» a secas es la plataforma del perfil, no saber Git). Solo afecta a la regla en sombra, no al detector general.",
+    "vigente": {
+      "congelada": "2026-11-07",
+      "usadas_minimas": 1,
+      "exige_rol_o_uso": true,
+      "frase": "[!?;|\\n•·]|\\.(?=\\s|$)|\\s[-–—]\\s|[\\U0001F300-\\U0001FAFF☀-➿]",
+      "aprende": "\\b(?:learning|aprendiendo|estudiando|studying|exploring|explorando|interested\\s+in|interesad[oa]\\s+en|me\\s+interesa|passionate\\s+about)\\b",
+      "rol": "\\b(?:developer|desarrollador[a]?|engineer|ingenier[oa]|dev|programador[a]?|programmer|back[\\s-]?end|front[\\s-]?end|full[\\s-]?stack|devops|mobile|móvil|web|qa|tester|analista|sistemas)\\b",
+      "uso": "\\b(?:con|with|using|usando|utilizando|mediante|en\\s+el\\s+ecosistema|trabajo|trabajando|work(?:s|ing)?|build(?:ing|s)?|built|construyo|construyendo|desarroll[oé]|developing|developed|hice|made|cre[oé]|created|experiencia\\s+(?:en|con)|experience\\s+(?:in|with)|especializad[oa]\\s+en|specializ(?:ed|ing)\\s+in|enfocad[oa]\\s+en|focused\\s+on|programo\\s+en|configuro|uso|automatizo|automatizando)\\b",
+      "revisada": "2026-11-10",
+      "nota_revisada": "A-6 de docs/PLAN-PENDIENTES.md (G16, G20), aprobada el 10-11-2026: «me interesa» es aprender; rol con qa, tester, analista y sistemas; uso con configuro, uso y automatizo. La regla ya no es la del lote ciego de R.5 (la fecha `congelada` se conserva como registro): si se vuelve a medir, hay que rehacer el lote.",
+      "nota": "R.4 de docs/PLAN-ACERCA.md, aprobada el 7-11-2026: bueno si nombra al menos `usadas_minimas` tecnologías fuera de una frase de aprender o de interés (`aprende`; las frases se cortan con `frase`) y el texto tiene un rol (`rol`) o un verbo de uso (`uso`). Sustituye a `tecnologias_minimas`. Congelada antes del lote ciego de R.5: no se cambia sin rehacer ese lote."
+    }
+  },
+  "informe_clasificador": {
+    "titular_generico": "se parece a los titulares genéricos que no dicen qué haces ni con qué."
+  },
+  "peso_codigo": {
+    "nota": "1.9 de docs/PLAN-INTELIGENCIA.md: umbrales de las comprobaciones con peso del análisis estático (repo.tests-utiles, repo.funciones, repo.duplicado). Aprobada.",
+    "tests_utiles": {"con_asercion": 0.8, "minimo_de_tests": 3},
+    "funciones": {"proporcion_maxima": 0.2, "minimo_de_funciones": 5},
+    "duplicado": {"bueno": 5, "malo": 25, "minimo_de_lineas": 100}
+  },
+  "codigo": {
+    "funcion_larga": 60,
+    "complejidad_alta": 10,
+    "parametros": 5,
+    "anidamiento": 4,
+    "presupuesto_bytes": 6000000,
+    "binario_max_control": 0.1,
+    "numeros_permitidos": [0, 1, -1, 2, 100, 200, 201, 204, 301, 302, 400, 401, 403, 404, 409, 422, 500, 80, 443, 1000, 3000, 5000, 8000, 8080]
+  },
+  "tests": {
+    "marca_de_test": "@Test\\b|@ParameterizedTest\\b|@RepeatedTest\\b|\\[(?:Fact|Theory|Test|TestMethod|TestCase\\([^\\]]*\\))\\]|@test\\b",
+    "espera_fija": "Thread\\.sleep\\s*\\(|\\btime\\.sleep\\s*\\(|\\bcy\\.wait\\(\\s*\\d|waitForTimeout\\s*\\(|\\bsleep\\s*\\(\\s*\\d",
+    "aserciones": [
+      "\\bassert\\w*\\s*[(\\s]",
+      "\\bself\\.assert\\w+",
+      "\\bAssert\\.",
+      "\\bexpect\\s*\\(",
+      "\\bshould\\b",
+      "\\bverify\\s*\\(",
+      "@Test\\s*\\(\\s*expected",
+      "\\bassertThat\\s*\\(",
+      "\\bassertThrows\\s*\\(",
+      "pytest\\.raises",
+      "\\.toBe\\w*\\(",
+      "\\.to(?:Equal|Have|Contain|Throw|Match)\\w*\\(",
+      "\\bfail\\s*\\(",
+      "\\bcy\\.\\w+\\(.*\\)\\.should",
+      "\\bexpectLater\\s*\\(",
+      "\\bt\\.(?:Error|Fatal|Fail)\\w*\\(",
+      "\\b(?:require|assert)\\.\\w+\\(",
+      "\\.andExpect\\s*\\(",
+      "\\.Should\\w*\\s*[(<]",
+      "\\bShould\\w*\\s*[(<]",
+      "\\bshould[A-Z]\\w*",
+      "\\bexpect\\w*\\s*\\(",
+      "\\bexpects\\s*\\(",
+      "\\bverify\\w*\\s*\\(",
+      "\\bassert\\w*\\s*<",
+      "pytest\\.(?:raises|warns)",
+      "\\.EXPECT\\s*\\(",
+      "\\.Assert\\w*\\s*\\(",
+      "\\.statusCode\\s*\\(",
+      "\\.assertThat\\s*\\("
+    ],
+    "nombres_vacios": [
+      "^test_?\\d+$",
+      "^test_?[A-Za-z]$",
+      "^test_?(?:it|works?|ok|basic|something|method|function|funciona|prueba|test|foo|bar|x)$",
+      "^(?:should_?work|works?|funciona|it_?works|test)$"
+    ],
+    "nombres_vacios_js": [
+      "^(?:it )?(?:works?|ok|test(?: \\d+)?|funciona|should work|basic|prueba(?: \\d+)?)$"
+    ]
+  },
+  "informe_codigo": {
+    "titulo": "Lo que vería un tech lead en tu código",
+    "intro": "No cambia la nota: es lo que se ve al leer el código con calma, con la ruta de cada cosa para que la abras antes de la entrevista.",
+    "aviso_revision": "{titulo} en {donde}. {como}",
+    "duplicado_minimo": 5,
+    "numeros_magicos_minimo": 10,
+    "nombres_de_una_letra_minimo": 3,
+    "funcion": "`{nombre}()` ({donde}) {partes}: te pedirán que la expliques.",
+    "partes": {
+      "larga": "tiene {lineas} líneas",
+      "compleja": "{complejidad} caminos posibles",
+      "parametros": "recibe {parametros} parámetros",
+      "anidada": "se anida {anidamiento} niveles"
+    },
+    "tests_sin_asercion": {
+      "uno": "{n} test no comprueba nada ({ejemplos}): ejecuta el código pero no compara ningún resultado.",
+      "varios": "{n} tests no comprueban nada ({ejemplos}): ejecutan el código pero no comparan ningún resultado."
+    },
+    "tests_con_espera": {
+      "uno": "{n} test espera un tiempo fijo ({ejemplos}): un `sleep` hace el test lento y frágil; espera a que se cumpla la condición.",
+      "varios": "{n} tests esperan un tiempo fijo ({ejemplos}): un `sleep` hace el test lento y frágil; espera a que se cumpla la condición."
+    },
+    "nombres_vacios": {
+      "uno": "{n} test tiene un nombre que no dice qué comprueba ({ejemplos}).",
+      "varios": "{n} tests tienen un nombre que no dice qué comprueban ({ejemplos})."
+    },
+    "duplicado": "El {porcentaje} % de tus líneas de código está repetido (por ejemplo {ejemplo}): unifícalo en una función.",
+    "capa_saltada": "`{controlador}` ({donde}) usa `{acceso}` directamente: un controlador no debería hablar con la base de datos sin pasar por un servicio.",
+    "codigo_comentado": "Hay {lineas} líneas de código comentado en {donde}: bórralas, git ya las guarda.",
+    "numeros_magicos": "{n} números sueltos sin nombre, sobre todo en {donde}: ponles una constante que diga qué significan.",
+    "nombres_de_una_letra": "{n} variables con nombre de una letra (por ejemplo `{nombre}` en {donde}): un nombre largo se lee mejor."
+  },
+  "vinetas": {
+    "pesos": {
+      "verbo": 0.3,
+      "tecnologia": 0.2,
+      "cifra": 0.35,
+      "enlace": 0.15
+    },
+    "min_caracteres": 25,
+    "contexto_tecnico": "program|desarroll|software|aplicaci[oó]n|\bapps?\b|\bweb\b|c[oó]digo|\bapi\b|base de datos|script|backend|frontend|inform[aá]tic|sistemas?\b|servidor|automatiz|\bdevelop|\bcode\b|\bdata\b|pr[aá]cticas de",
+    "cabecera_max_caracteres": 90,
+    "max_lineas_en_resumen": 100,
+    "falta": {
+      "verbo": "Empieza con un verbo de acción (desarrollé, reduje, migré…).",
+      "tecnologia": "Nombra la tecnología con la que lo hiciste.",
+      "cifra": "Añade el resultado: ¿cuántos usuarios, tests o milisegundos?",
+      "enlace": "Enlaza la demo o el repositorio, o cuenta por qué lo decidiste así."
+    }
+  },
+  "informe_vinetas": {
+    "titulo": "Tus líneas, una a una",
+    "intro": "Las líneas que menos prueban lo que hiciste, con qué añadirles. No cuenta para la nota; es para que las reescribas tú, con tus datos reales.",
+    "linea": "«{texto}» ({puntos} de 10). {propuesta}",
+    "minimo_flojas": 0.65,
+    "minimo_modelo": 0.5,
+    "presentacion_max_palabras": 5,
+    "separadores_cabecera": ["·", " | "],
+    "cuantas": 3,
+    "sin_propuesta": "Ya tiene verbo, tecnología y una prueba, pero se lee genérica: di qué problema resolvía y para quién.",
+    "todas_bien": "Tus líneas llevan verbo, tecnología y una prueba. No hay ninguna que reescribir."
+  },
+  "informe_acerca_regla": {
+    "titulo": "Tu «Acerca de», como lo lee quien recluta",
+    "pasa": "Nombras tecnologías que has usado ({tecnologias}) y para qué: es la prueba que busca quien recluta.",
+    "sin_rol_ni_uso": "Nombras {tecnologias}, pero no dices qué haces con ellas: añade tu rol o un uso («Desarrolladora backend con {primera}»).",
+    "solo_aprendiendo": "Solo nombras lo que estás aprendiendo ({aprendiendo}): di con qué has trabajado ya, aunque sea en un proyecto propio.",
+    "sin_tecnologias": "No nombras ninguna tecnología con nombre: di con qué trabajas («Desarrolladora backend con Java y Spring Boot»).",
+    "pie": "Informativo: no cuenta para la nota.",
+    "pie_puntua": "Cuenta en la comprobación «Acerca de» de tu nota de LinkedIn.",
+    "fallo": "no dice con qué tecnologías trabaja (solo las que aprende, una lista sin decir qué hace con ellas, o ninguna)"
+  },
+  "informe_frases": {
+    "titulo": "Frases que restan",
+    "intro": "Frases hechas que un reclutador se salta: no prueban nada. No cuentan para la nota; cámbialas por qué haces y con qué.",
+    "fila": "En tu {donde}: {frases}.",
+    "donde": {
+      "titular": "titular",
+      "acerca": "«Acerca de»"
+    }
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "umbral": 0.5,
+    "titulo": "Qué línea de tu CV responde a cada requisito",
+    "intro": "Para cada requisito de la oferta, la línea de tu CV que mejor lo responde. No cuenta para el encaje; es para que sepas qué enseñar primero.",
+    "fila": "{tecnologia}: «{linea}»",
+    "sin_respuesta": "Ninguna línea de tu CV responde a esto",
+    "en_otra_seccion": "lo tienes en otra parte del CV (Idiomas, Habilidades…), no en una línea de proyecto o experiencia",
+    "max_requisitos": 10,
+    "coleccion_minima": 10
+  },
+  "afinidades": {
+    "titulo": "Lo que cuenta a medias",
+    "intro": "Tecnologías que te piden y no tienes, pero que se parecen a otra que sí tienes. No cuenta para el encaje; es para que lo digas tú.",
+    "fila": "No tienes {requisito}, pero tu {tienes} cuenta a medias ({porcentaje} %): dilo en la entrevista."
+  }
+}

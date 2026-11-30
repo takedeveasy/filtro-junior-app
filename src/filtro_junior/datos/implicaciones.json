@@ -1,0 +1,184 @@
+{
+  "descripcion": "Si el CV demuestra la tecnología de la izquierda, cubre las de la derecha. Se aplican en cadena (Next.js → React → JavaScript).",
+  "reglas": {
+    "Spring Boot": [
+      "Spring",
+      "Java"
+    ],
+    "Spring": [
+      "Java"
+    ],
+    "Hibernate/JPA": [
+      "Java"
+    ],
+    "JUnit": [
+      "Java",
+      "Testing"
+    ],
+    "Next.js": [
+      "React"
+    ],
+    "React": [
+      "JavaScript"
+    ],
+    "React Native": [
+      "React"
+    ],
+    "Vue": [
+      "JavaScript"
+    ],
+    "Angular": [
+      "TypeScript"
+    ],
+    "RxJS": [
+      "JavaScript"
+    ],
+    "TypeScript": [
+      "JavaScript"
+    ],
+    "Node.js": [
+      "JavaScript"
+    ],
+    "Express": [
+      "Node.js"
+    ],
+    "NestJS": [
+      "Node.js",
+      "TypeScript"
+    ],
+    "Jest": [
+      "JavaScript",
+      "Testing"
+    ],
+    "Vitest": [
+      "JavaScript",
+      "Testing"
+    ],
+    "Cypress": [
+      "JavaScript",
+      "Testing"
+    ],
+    "Playwright": [
+      "Testing"
+    ],
+    "Selenium": [
+      "Testing"
+    ],
+    "Tailwind": [
+      "CSS"
+    ],
+    "Django": [
+      "Python"
+    ],
+    "Flask": [
+      "Python"
+    ],
+    "FastAPI": [
+      "Python"
+    ],
+    "Laravel": [
+      "PHP"
+    ],
+    "Symfony": [
+      "PHP"
+    ],
+    "Flutter": [
+      "Dart"
+    ],
+    "Jetpack Compose": [
+      "Kotlin",
+      "Android"
+    ],
+    "PostgreSQL": [
+      "SQL"
+    ],
+    "MySQL": [
+      "SQL"
+    ],
+    "Oracle": [
+      "SQL"
+    ],
+    "SQL Server": [
+      "SQL"
+    ],
+    "Kubernetes": [
+      "Docker"
+    ],
+    ".NET": [
+      "C#"
+    ],
+    "Pandas": [
+      "Python"
+    ],
+    "Scikit-learn": [
+      "Python"
+    ],
+    "PyTorch": [
+      "Python"
+    ],
+    "TensorFlow": [
+      "Python"
+    ],
+    "SwiftUI": [
+      "Swift"
+    ],
+    "WPF": [
+      "C#",
+      ".NET"
+    ],
+    "JavaFX": [
+      "Java"
+    ],
+    "Unity": [
+      "C#"
+    ],
+    "Electron": [
+      "JavaScript"
+    ],
+    "Room": [
+      "SQL",
+      "Android"
+    ],
+    "ASP.NET Core": [
+      ".NET",
+      "C#"
+    ],
+    "Entity Framework Core": [
+      ".NET",
+      "C#",
+      "SQL"
+    ],
+    "xUnit": [
+      ".NET",
+      "C#",
+      "Testing"
+    ],
+    "Katalon": [
+      "Testing"
+    ],
+    "TestRail": [
+      "Testing"
+    ],
+    "Zephyr": [
+      "Testing"
+    ],
+    "Xray": [
+      "Testing"
+    ],
+    "Gherkin": [
+      "Testing"
+    ],
+    "Appium": [
+      "Testing"
+    ],
+    "Postman": [
+      "REST"
+    ],
+    "Zustand": [
+      "React"
+    ],
+    "TanStack Query": [
+      "React"
+    ]
+  }
+}

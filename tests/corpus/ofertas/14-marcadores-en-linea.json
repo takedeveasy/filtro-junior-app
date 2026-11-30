@@ -1,0 +1,17 @@
+{
+  "nota": "marcadores en la misma línea y entre paréntesis",
+  "imprescindibles": [
+    "PHP",
+    "MySQL",
+    "JavaScript"
+  ],
+  "deseables": [
+    "Laravel",
+    "Vue",
+    "Angular",
+    "Docker",
+    "Inglés"
+  ],
+  "sin_clasificar": [],
+  "senales": []
+}

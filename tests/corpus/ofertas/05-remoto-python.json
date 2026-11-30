@@ -1,0 +1,22 @@
+{
+  "nota": "remoto, banda, un año de experiencia no es alerta",
+  "imprescindibles": [
+    "Python",
+    "Django",
+    "FastAPI",
+    "PostgreSQL",
+    "Git"
+  ],
+  "deseables": [
+    "Docker",
+    "AWS",
+    "Redis",
+    "RabbitMQ",
+    "Inglés"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "banda-salarial",
+    "teletrabajo"
+  ]
+}

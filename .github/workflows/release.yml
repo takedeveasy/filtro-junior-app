@@ -1,0 +1,67 @@
+name: release
+
+# Construye el zip de Filtro Junior al crear una etiqueta v* (por ejemplo, v0.5.0).
+# Windows, macOS y Linux: cada uno en su corredor, y los tres se adjuntan a la versión de GitHub.
+on:
+  push:
+    tags: ["v*"]  # solo al subir una etiqueta de versión, no en cada push
+  workflow_dispatch:  # y a mano, por si hay que repetirla
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[build]"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/construir.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FiltroJunior-windows
+          path: dist/FiltroJunior-*-windows.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/FiltroJunior-*-windows.zip
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[build]"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/construir.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FiltroJunior-macos
+          path: dist/FiltroJunior-*-macos.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/FiltroJunior-*-macos.zip
+
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y python3-tk tcl tk
+      - run: pip install -e ".[build]"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/construir.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FiltroJunior-linux
+          path: dist/FiltroJunior-*-linux.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/FiltroJunior-*-linux.zip

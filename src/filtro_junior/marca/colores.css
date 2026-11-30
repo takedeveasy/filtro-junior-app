@@ -1,0 +1,22 @@
+/* takedeveasy · colores de marca */
+:root {
+  /* Paleta «Petróleo & Cobalto» */
+  --tde-petroleo: #14556B;   /* texto, titulares y logo */
+  --tde-cobalto:  #2E5EA8;   /* botones y enlaces */
+  --tde-coral:    #E97551;   /* solo CTA principal y el «dev» del logo */
+  --tde-hielo:    #C4DDE6;   /* fondos suaves, etiquetas */
+  --tde-crema:    #FAF3E7;   /* fondo base */
+
+  /* Derivados (para texto y estados) */
+  --tde-coral-oscuro: #B4482A; /* coral cuando es texto: antetítulos, acentos */
+  --tde-tinta:        #0E3A49; /* fondos oscuros profundos, terminales */
+  --tde-ok:           #1F7A4D;
+  --tde-error:        #B4362F;
+  --tde-claro-fijo:   #FAF3E7; /* texto claro sobre fondos oscuros que no cambian con el tema */
+  --tde-hielo-fijo:   #C4DDE6;
+
+  /* Tipografía */
+  --tde-font-titulos: "Space Grotesk", system-ui, sans-serif;
+  --tde-font-texto:   "Inter", system-ui, sans-serif;
+  --tde-font-mono:    "Space Mono", ui-monospace, monospace;
+}

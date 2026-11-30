@@ -1,0 +1,18 @@
+Junior Backend Engineer — Nimbus Parcel (remote, EU time zones)
+
+Nimbus Parcel builds delivery tracking software used by online shops across Europe.
+
+Requirements
+- Python and FastAPI
+- PostgreSQL
+- Comfortable with Git and pull request reviews
+
+Nice to have
+- Docker
+- Kubernetes
+- AWS
+
+What we offer
+- Competitive salary
+- Fully remote team
+- A mentor from day one and an annual learning budget

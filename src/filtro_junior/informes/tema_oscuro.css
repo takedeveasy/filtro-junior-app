@@ -1,0 +1,5 @@
+/* Tema oscuro de los informes: lo activa el panel con data-tema="oscuro" o "claro"; abierto solo, sigue al sistema. */
+:root[data-tema="oscuro"] { --tde-crema:#0C2530;--tde-petroleo:#D6E8EF;--tde-cobalto:#8DB4EC;--tde-cobalto-hover:#B5CEF2;--tde-hielo:#1F4A5A;--tde-error:#F08A82;--tde-ok:#6FCF9A;color-scheme:dark; }
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) { --tde-crema:#0C2530;--tde-petroleo:#D6E8EF;--tde-cobalto:#8DB4EC;--tde-cobalto-hover:#B5CEF2;--tde-hielo:#1F4A5A;--tde-error:#F08A82;--tde-ok:#6FCF9A;color-scheme:dark; }
+}

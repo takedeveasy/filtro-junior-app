@@ -1,0 +1,19 @@
+{
+  "nota": "obra y servicio",
+  "imprescindibles": [
+    "PHP",
+    "Laravel",
+    "MySQL",
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "deseables": [
+    "Vue",
+    "REST"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "obra-y-servicio"
+  ]
+}

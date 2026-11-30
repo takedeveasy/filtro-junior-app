@@ -1,0 +1,14 @@
+Desarrollador Junior Java — Grupo Marlin Sistemas (Bilbao)
+
+Buscamos un perfil junior para el equipo de integraciones de nuestro cliente principal.
+
+Requisitos:
+- Mínimo 3 años de experiencia desarrollando con Java y Spring Boot
+- Conocimientos de Oracle y SQL
+- Experiencia con Kafka
+
+Se valora:
+- Certificación Java
+- Conocimiento de microservicios
+
+Ofrecemos incorporación inmediata y retribución a convenir.

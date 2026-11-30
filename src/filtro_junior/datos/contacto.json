@@ -1,0 +1,12 @@
+{
+  "_comentario": "Contacto para incidencias: el pie del panel, la portada de la terminal, el LEEME.txt del zip y el README. El texto de la incidencia no lleva el CV, los repos, ni los tokens.",
+  "correo": "contacto@takedeveasy.com",
+  "asunto": "Incidencia en Filtro Junior {version}",
+  "invitacion": "¿Algo falla? Escríbenos a",
+  "boton_copiar": "Copiar datos para la incidencia",
+  "terminal": "¿Algo falla? Escríbenos a {correo}",
+  "leeme": "Si sigue sin funcionar, escríbenos a {correo}. En el programa, el\n    botón \"Copiar datos para la incidencia\" (abajo del todo) copia la\n    versión, tu sistema y el último error, sin tu CV ni tus datos: pégalo\n    en el correo.",
+  "cabecera_incidencia": "Cuéntanos qué hacías y qué ha pasado:\n\n\n--- Datos para ayudarte (sin tu CV, tus proyectos ni tus tokens) ---",
+  "sin_error": "ninguno",
+  "instalacion": {"congelado": "programa del zip", "codigo": "desde el código"}
+}

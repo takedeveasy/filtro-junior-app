@@ -1,0 +1,6 @@
+name: recetas
+environment:
+  sdk: flutter
+dependencies:
+  flutter:
+    sdk: flutter

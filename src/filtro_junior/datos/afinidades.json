@@ -1,0 +1,182 @@
+{
+ "esquema": 1,
+ "descripcion": "Pares de tecnologías parecidas: tener una cuenta «en parte» para la otra, con el factor indicado (0 a 1). Son simétricas salvo que el par diga \"sentido\": \"ida\" (solo vale si el CV tiene `a` y la oferta pide `b`). Distinto de implicaciones.json, que es «cubre del todo».",
+ "pares": [
+  {
+   "a": "React",
+   "b": "Vue",
+   "factor": 0.5
+  },
+  {
+   "a": "Angular",
+   "b": "React",
+   "factor": 0.4
+  },
+  {
+   "a": "Angular",
+   "b": "Vue",
+   "factor": 0.4
+  },
+  {
+   "a": "Spring Boot",
+   "b": "NestJS",
+   "factor": 0.3
+  },
+  {
+   "a": "MySQL",
+   "b": "PostgreSQL",
+   "factor": 0.7
+  },
+  {
+   "a": "MySQL",
+   "b": "SQL Server",
+   "factor": 0.6
+  },
+  {
+   "a": "PostgreSQL",
+   "b": "Oracle",
+   "factor": 0.5
+  },
+  {
+   "a": "SQL Server",
+   "b": "Oracle",
+   "factor": 0.5
+  },
+  {
+   "a": "Jest",
+   "b": "Vitest",
+   "factor": 0.9
+  },
+  {
+   "a": "Cypress",
+   "b": "Playwright",
+   "factor": 0.7
+  },
+  {
+   "a": "Selenium",
+   "b": "Playwright",
+   "factor": 0.6
+  },
+  {
+   "a": "Selenium",
+   "b": "Cypress",
+   "factor": 0.6
+  },
+  {
+   "a": "Kotlin",
+   "b": "Java",
+   "factor": 0.6
+  },
+  {
+   "a": "Express",
+   "b": "NestJS",
+   "factor": 0.6
+  },
+  {
+   "a": "Flask",
+   "b": "FastAPI",
+   "factor": 0.7
+  },
+  {
+   "a": "Django",
+   "b": "Flask",
+   "factor": 0.6
+  },
+  {
+   "a": "Django",
+   "b": "FastAPI",
+   "factor": 0.5
+  },
+  {
+   "a": "Azure",
+   "b": "AWS",
+   "factor": 0.6
+  },
+  {
+   "a": "AWS",
+   "b": "Google Cloud",
+   "factor": 0.6
+  },
+  {
+   "a": "Azure",
+   "b": "Google Cloud",
+   "factor": 0.6
+  },
+  {
+   "a": "Kafka",
+   "b": "RabbitMQ",
+   "factor": 0.5
+  },
+  {
+   "a": "TensorFlow",
+   "b": "PyTorch",
+   "factor": 0.7
+  },
+  {
+   "a": "Flutter",
+   "b": "React Native",
+   "factor": 0.4
+  },
+  {
+   "a": "SwiftUI",
+   "b": "Jetpack Compose",
+   "factor": 0.5
+  },
+  {
+   "a": "C#",
+   "b": "Java",
+   "factor": 0.5
+  },
+  {
+   "a": "Laravel",
+   "b": "Symfony",
+   "factor": 0.6
+  },
+  {
+   "a": "Docker",
+   "b": "Kubernetes",
+   "factor": 0.3,
+   "sentido": "ida"
+  },
+  {
+   "a": "Appium",
+   "b": "Selenium",
+   "factor": 0.5
+  },
+  {
+   "a": "Katalon",
+   "b": "Selenium",
+   "factor": 0.6
+  },
+  {
+   "a": "TestRail",
+   "b": "Zephyr",
+   "factor": 0.7
+  },
+  {
+   "a": "TestRail",
+   "b": "Xray",
+   "factor": 0.7
+  },
+  {
+   "a": "Xray",
+   "b": "Zephyr",
+   "factor": 0.7
+  },
+  {
+   "a": "JUnit",
+   "b": "xUnit",
+   "factor": 0.6
+  },
+  {
+   "a": "Entity Framework Core",
+   "b": "Hibernate/JPA",
+   "factor": 0.5
+  },
+  {
+   "a": "ASP.NET Core",
+   "b": "Spring Boot",
+   "factor": 0.4
+  }
+ ]
+}

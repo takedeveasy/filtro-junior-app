@@ -1,0 +1,16 @@
+{
+  "nota": "todo sin clasificar, banda en euros",
+  "imprescindibles": [],
+  "deseables": [],
+  "sin_clasificar": [
+    "Flutter",
+    "Dart",
+    "Node.js",
+    "MongoDB",
+    "Git",
+    "Docker"
+  ],
+  "senales": [
+    "banda-salarial"
+  ]
+}

@@ -1,0 +1,14 @@
+Analista de datos junior · Cámara Norte
+
+No se requiere experiencia previa: valoramos más la curiosidad que los años de trabajo.
+
+Requisitos
+- SQL (consultas con joins y agregaciones)
+- Python con pandas
+- Excel avanzado
+
+Se valorará
+- Power BI
+- Git
+
+Condiciones: salario según experiencia y disponibilidad para desplazamientos ocasionales a nuestra sede de Gijón.

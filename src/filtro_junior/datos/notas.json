@@ -1,0 +1,58 @@
+{
+  "tope_secretos": 49,
+  "tramos": [
+    {
+      "desde": 90,
+      "letra": "A",
+      "etiqueta": "Listo para enviar",
+      "resumen": "Un tech lead lo abriría con buena impresión. Pule los últimos detalles y úsalo en tus candidaturas."
+    },
+    {
+      "desde": 75,
+      "letra": "B",
+      "etiqueta": "Casi listo",
+      "resumen": "Buena base. Arregla las prioridades de abajo y sube de nivel."
+    },
+    {
+      "desde": 60,
+      "letra": "C",
+      "etiqueta": "Mejorable",
+      "resumen": "Se nota el trabajo, pero hay huecos que un revisor verá enseguida."
+    },
+    {
+      "desde": 40,
+      "letra": "D",
+      "etiqueta": "Todavía no",
+      "resumen": "Antes de enseñarlo, resuelve las prioridades: ahora mismo resta más de lo que suma."
+    },
+    {
+      "desde": 0,
+      "letra": "E",
+      "etiqueta": "No lo enseñes aún",
+      "resumen": "Le faltan las bases. Empieza por las prioridades una a una."
+    }
+  ],
+  "plan": {
+    "A": "Tu candidatura está lista para enviarse. Mantén el ritmo y pule los últimos detalles.",
+    "B": "Buena base. Con las tareas de las próximas semanas llegas a una candidatura redonda.",
+    "C": "Se nota el trabajo, pero hay huecos que un revisor verá enseguida. Empieza por el siguiente paso.",
+    "D": "Todavía no es una candidatura que enviar con confianza. Sigue el plan semana a semana.",
+    "E": "Faltan las bases. No te agobies: el plan te dice por dónde empezar y cuánto tiempo te llevará."
+  },
+  "etiquetas": {
+    "oferta": {
+      "A": "Encaja muy bien",
+      "B": "Encaja bien",
+      "C": "Encaja a medias",
+      "D": "Encaja poco",
+      "E": "Todavía no encaja"
+    },
+    "coherencia": {
+      "A": "Tu CV se sostiene",
+      "B": "Casi todo respaldado",
+      "C": "Hay huecos entre CV y repos",
+      "D": "Dices más de lo que demuestras",
+      "E": "Tu CV no se ve en tus repos"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+FILTRO JUNIOR {version}
+por takedeveasy
+
+Filtro Junior revisa tu CV, tus proyectos, tu GitHub y tu LinkedIn como lo haría
+quien te evalúa, y te dice qué arreglar primero para pasar el filtro de las
+empresas.
+Todo ocurre en tu ordenador: tu CV y tus datos no se envían a ningún sitio.
+No necesitas instalar nada ni crear ninguna cuenta.
+
+
+EMPIEZA EN TRES PASOS
+
+{pasos}
+
+Para salir, cierra la ventana negra.
+
+
+{aviso}
+
+
+QUÉ HAY EN ESTA CARPETA
+
+  {ejecutable}   El programa. Haz doble clic aquí.
+  LEEME.txt          Este archivo.
+  LICENSE.txt        La licencia de Filtro Junior. En "licencias" están las de
+                     las herramientas y letras que van dentro.
+  plantillas         Plantillas de CV (Word, PDF y LaTeX) y textos para
+                     LinkedIn y para tus mensajes. También las puedes abrir
+                     desde la pantalla "Plantillas" del programa.
+  mi-candidatura     Aquí se guardan tus datos: tu CV, tus ofertas, tu plan y
+                     tu historial. Es tuya: cópiala si quieres guardarla.
+  _internal          Archivos que necesita el programa. No los toques, no los
+                     muevas y no los borres.
+
+Si quieres cambiar la carpeta de sitio, muévela entera. No saques
+{ejecutable} de ella: dejaría de funcionar.
+
+
+PARA ACTUALIZAR O DESINSTALAR
+
+  - Para actualizar, descomprime la versión nueva en otra carpeta y copia
+    dentro tu carpeta "mi-candidatura".
+  - Para desinstalar, borra la carpeta. No se instala nada más en tu ordenador.
+
+
+SI ALGO NO FUNCIONA
+
+  - El navegador no se ha abierto: copia la dirección que sale en la ventana
+    negra (empieza por http://127.0.0.1) y pégala en tu navegador.
+  - Dice que no puede escribir en la carpeta: {fallos_escritura}
+  - Quieres revisar un proyecto de GitHub y no tienes "git": no pasa nada, el
+    programa descarga el código por su cuenta. Solo se queda sin revisar el
+    historial de cambios; para tenerlo, instala Git desde git-scm.com.
+  - Para buscar empresas o leer tus proyectos fijados de GitHub hace falta un
+    token de GitHub. Es gratis y sin permisos: se explica en la pantalla
+    GitHub. Se guarda solo en tu ordenador.
+  - {contacto}
+
+
+Filtro Junior es de takedeveasy: gratis y de código abierto, con licencia MIT
+(LICENSE.txt). Se ofrece tal cual; la nota es solo una orientación.

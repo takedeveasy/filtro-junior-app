@@ -1,0 +1,12 @@
+<Window x:Class="Inventario.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Inventario" Height="450" Width="800">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8">
+            <TextBox Width="250" Text="{Binding NuevoNombre, UpdateSourceTrigger=PropertyChanged}" />
+            <Button Content="Añadir" Command="{Binding AñadirCommand}" Margin="8,0,0,0" />
+        </StackPanel>
+        <ListBox ItemsSource="{Binding Productos}" SelectedItem="{Binding Seleccionado}" Margin="8" />
+    </DockPanel>
+</Window>

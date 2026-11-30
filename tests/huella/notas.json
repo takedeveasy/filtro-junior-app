@@ -1,0 +1,751 @@
+{
+ "cv": {
+  "First-Last-CV-english.docx": {
+   "01-producto-java": {
+    "encaje": 100.0,
+    "nota": 99
+   },
+   "02-consultora-fullstack": {
+    "encaje": 86.7,
+    "nota": 99
+   },
+   "03-startup-react-node": {
+    "encaje": 48.0,
+    "nota": 97
+   },
+   "04-practicas-daw": {
+    "encaje": 67.5,
+    "nota": 98
+   },
+   "05-remoto-python": {
+    "encaje": 66.7,
+    "nota": 98
+   },
+   "06-junior-con-experiencia": {
+    "encaje": 63.6,
+    "nota": 98
+   },
+   "07-obra-y-servicio": {
+    "encaje": 45.7,
+    "nota": 97
+   },
+   "08-english-backend": {
+    "encaje": 66.4,
+    "nota": 98
+   },
+   "09-prosa-sin-encabezados": {
+    "encaje": 33.3,
+    "nota": 96
+   },
+   "10-qa-testing": {
+    "encaje": 27.3,
+    "nota": 96
+   },
+   "11-android-kotlin": {
+    "encaje": 30.0,
+    "nota": 96
+   },
+   "12-english-internship": {
+    "encaje": 80.0,
+    "nota": 98
+   },
+   "13-datos-sql": {
+    "encaje": 50.0,
+    "nota": 97
+   },
+   "14-marcadores-en-linea": {
+    "encaje": 58.2,
+    "nota": 97
+   },
+   "15-falsos-positivos": {
+    "encaje": 63.3,
+    "nota": 98
+   },
+   "16-outsourcing-banquillo": {
+    "encaje": 50.0,
+    "nota": 97
+   },
+   "sin_oferta": 99
+  },
+  "Nombre-Apellido-CV-FP.docx": {
+   "01-producto-java": {
+    "encaje": 100.0,
+    "nota": 99
+   },
+   "02-consultora-fullstack": {
+    "encaje": 86.7,
+    "nota": 99
+   },
+   "03-startup-react-node": {
+    "encaje": 48.0,
+    "nota": 97
+   },
+   "04-practicas-daw": {
+    "encaje": 67.5,
+    "nota": 98
+   },
+   "05-remoto-python": {
+    "encaje": 50.0,
+    "nota": 97
+   },
+   "06-junior-con-experiencia": {
+    "encaje": 63.6,
+    "nota": 98
+   },
+   "07-obra-y-servicio": {
+    "encaje": 45.7,
+    "nota": 97
+   },
+   "08-english-backend": {
+    "encaje": 48.2,
+    "nota": 97
+   },
+   "09-prosa-sin-encabezados": {
+    "encaje": 33.3,
+    "nota": 96
+   },
+   "10-qa-testing": {
+    "encaje": 27.3,
+    "nota": 96
+   },
+   "11-android-kotlin": {
+    "encaje": 30.0,
+    "nota": 96
+   },
+   "12-english-internship": {
+    "encaje": 80.0,
+    "nota": 98
+   },
+   "13-datos-sql": {
+    "encaje": 30.0,
+    "nota": 96
+   },
+   "14-marcadores-en-linea": {
+    "encaje": 58.2,
+    "nota": 97
+   },
+   "15-falsos-positivos": {
+    "encaje": 63.3,
+    "nota": 98
+   },
+   "16-outsourcing-banquillo": {
+    "encaje": 50.0,
+    "nota": 97
+   },
+   "sin_oferta": 99
+  },
+  "Nombre-Apellido-CV-bootcamp.docx": {
+   "01-producto-java": {
+    "encaje": 56.9,
+    "nota": 97
+   },
+   "02-consultora-fullstack": {
+    "encaje": 55.3,
+    "nota": 97
+   },
+   "03-startup-react-node": {
+    "encaje": 80.0,
+    "nota": 98
+   },
+   "04-practicas-daw": {
+    "encaje": 75.0,
+    "nota": 98
+   },
+   "05-remoto-python": {
+    "encaje": 41.7,
+    "nota": 97
+   },
+   "06-junior-con-experiencia": {
+    "encaje": 27.3,
+    "nota": 96
+   },
+   "07-obra-y-servicio": {
+    "encaje": 42.9,
+    "nota": 97
+   },
+   "08-english-backend": {
+    "encaje": 36.4,
+    "nota": 96
+   },
+   "09-prosa-sin-encabezados": {
+    "encaje": 50.0,
+    "nota": 97
+   },
+   "10-qa-testing": {
+    "encaje": 63.6,
+    "nota": 98
+   },
+   "11-android-kotlin": {
+    "encaje": 20.0,
+    "nota": 96
+   },
+   "12-english-internship": {
+    "encaje": 75.0,
+    "nota": 98
+   },
+   "13-datos-sql": {
+    "encaje": 30.0,
+    "nota": 96
+   },
+   "14-marcadores-en-linea": {
+    "encaje": 44.5,
+    "nota": 97
+   },
+   "15-falsos-positivos": {
+    "encaje": 83.3,
+    "nota": 98
+   },
+   "16-outsourcing-banquillo": {
+    "encaje": 28.3,
+    "nota": 96
+   },
+   "sin_oferta": 99
+  },
+  "Nombre-Apellido-CV-grado.docx": {
+   "01-producto-java": {
+    "encaje": 69.2,
+    "nota": 98
+   },
+   "02-consultora-fullstack": {
+    "encaje": 40.0,
+    "nota": 97
+   },
+   "03-startup-react-node": {
+    "encaje": 25.0,
+    "nota": 96
+   },
+   "04-practicas-daw": {
+    "encaje": 25.0,
+    "nota": 96
+   },
+   "05-remoto-python": {
+    "encaje": 87.5,
+    "nota": 99
+   },
+   "06-junior-con-experiencia": {
+    "encaje": 36.4,
+    "nota": 96
+   },
+   "07-obra-y-servicio": {
+    "encaje": 17.9,
+    "nota": 96
+   },
+   "08-english-backend": {
+    "encaje": 80.0,
+    "nota": 98
+   },
+   "09-prosa-sin-encabezados": {
+    "encaje": 33.3,
+    "nota": 96
+   },
+   "10-qa-testing": {
+    "encaje": 27.3,
+    "nota": 96
+   },
+   "11-android-kotlin": {
+    "encaje": 30.0,
+    "nota": 96
+   },
+   "12-english-internship": {
+    "encaje": 75.0,
+    "nota": 98
+   },
+   "13-datos-sql": {
+    "encaje": 60.0,
+    "nota": 98
+   },
+   "14-marcadores-en-linea": {
+    "encaje": 36.4,
+    "nota": 96
+   },
+   "15-falsos-positivos": {
+    "encaje": 16.7,
+    "nota": 96
+   },
+   "16-outsourcing-banquillo": {
+    "encaje": 41.7,
+    "nota": 97
+   },
+   "sin_oferta": 99
+  }
+ },
+ "linkedin": {
+  "nota": 100,
+  "nota_sin_tope": 100
+ },
+ "oferta_vs_cv_fp": {
+  "01-producto-java": {
+   "encaje": 100.0,
+   "nota": 100
+  },
+  "02-consultora-fullstack": {
+   "encaje": 86.7,
+   "nota": 87
+  },
+  "03-startup-react-node": {
+   "encaje": 48.0,
+   "nota": 48
+  },
+  "04-practicas-daw": {
+   "encaje": 67.5,
+   "nota": 68
+  },
+  "05-remoto-python": {
+   "encaje": 50.0,
+   "nota": 50
+  },
+  "06-junior-con-experiencia": {
+   "encaje": 60.0,
+   "nota": 60
+  },
+  "07-obra-y-servicio": {
+   "encaje": 45.7,
+   "nota": 46
+  },
+  "08-english-backend": {
+   "encaje": 48.2,
+   "nota": 48
+  },
+  "09-prosa-sin-encabezados": {
+   "encaje": 33.3,
+   "nota": 33
+  },
+  "10-qa-testing": {
+   "encaje": 27.3,
+   "nota": 27
+  },
+  "11-android-kotlin": {
+   "encaje": 30.0,
+   "nota": 30
+  },
+  "12-english-internship": {
+   "encaje": 80.0,
+   "nota": 80
+  },
+  "13-datos-sql": {
+   "encaje": 30.0,
+   "nota": 30
+  },
+  "14-marcadores-en-linea": {
+   "encaje": 58.2,
+   "nota": 58
+  },
+  "15-falsos-positivos": {
+   "encaje": 63.3,
+   "nota": 63
+  },
+  "16-outsourcing-banquillo": {
+   "encaje": 50.0,
+   "nota": 50
+  }
+ },
+ "repos": {
+  "e2e2__agente-01__kotlin-utils": {
+   "nota": 29,
+   "nota_sin_tope": 29,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-01__tareas-android": {
+   "nota": 32,
+   "nota_sin_tope": 32,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-02__godot-run": {
+   "nota": 24,
+   "nota_sin_tope": 24,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-02__unity-run": {
+   "nota": 29,
+   "nota_sin_tope": 29,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.readme-arrancar",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-03__infra": {
+   "nota": 49,
+   "nota_sin_tope": 49,
+   "prioridades": [
+    "repo.tests",
+    "repo.readme",
+    "repo.readme-arrancar",
+    "repo.readme-que-es",
+    "repo.git-mensajes"
+   ]
+  },
+  "e2e2__agente-04__next-tienda": {
+   "nota": 40,
+   "nota_sin_tope": 40,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.readme-arrancar",
+    "repo.ci"
+   ]
+  },
+  "e2e2__agente-04__vite-tareas": {
+   "nota": 25,
+   "nota_sin_tope": 25,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e2__agente-05__tienda-spring": {
+   "nota": 29,
+   "nota_sin_tope": 29,
+   "prioridades": [
+    "repo.secretos",
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme"
+   ]
+  },
+  "e2e2__agente-06__repo-analisis": {
+   "nota": 39,
+   "nota_sin_tope": 39,
+   "prioridades": [
+    "repo.demo",
+    "repo.readme",
+    "repo.tests",
+    "repo.readme-arrancar",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-07__gestor-taller": {
+   "nota": 32,
+   "nota_sin_tope": 32,
+   "prioridades": [
+    "repo.tests",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.demo",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-08__gastos-cli": {
+   "nota": 23,
+   "nota_sin_tope": 23,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-08__tienda-flask": {
+   "nota": 27,
+   "nota_sin_tope": 27,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-09__repo-api": {
+   "nota": 31,
+   "nota_sin_tope": 31,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-10__appflutter": {
+   "nota": 27,
+   "nota_sin_tope": 27,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e2__agente-10__tiendalaravel": {
+   "nota": 32,
+   "nota_sin_tope": 32,
+   "prioridades": [
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.tests",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e3__agente-01__repo-android": {
+   "nota": 34,
+   "nota_sin_tope": 34,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.readme-arrancar",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e3__agente-02__godot-plat": {
+   "nota": 24,
+   "nota_sin_tope": 24,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e3__agente-02__unity-runner": {
+   "nota": 33,
+   "nota_sin_tope": 33,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.readme-arrancar",
+    "repo.ci"
+   ]
+  },
+  "e2e3__agente-07__gestor-taller": {
+   "nota": 37,
+   "nota_sin_tope": 37,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e3__agente-08__api-notas": {
+   "nota": 27,
+   "nota_sin_tope": 27,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e3__agente-08__tienda-flask": {
+   "nota": 27,
+   "nota_sin_tope": 27,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e3__agente-10__app-flutter": {
+   "nota": 27,
+   "nota_sin_tope": 27,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e3__agente-10__tienda-laravel": {
+   "nota": 36,
+   "nota_sin_tope": 36,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e__agente-01__todolista": {
+   "nota": 43,
+   "nota_sin_tope": 43,
+   "prioridades": [
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.tests",
+    "repo.ci",
+    "repo.git-mensajes"
+   ]
+  },
+  "e2e__agente-02__pedidos-java-prueba": {
+   "nota": 25,
+   "nota_sin_tope": 25,
+   "prioridades": [
+    "repo.secretos",
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme"
+   ]
+  },
+  "e2e__agente-02__reservas-api": {
+   "nota": 52,
+   "nota_sin_tope": 52,
+   "prioridades": [
+    "repo.demo",
+    "repo.readme",
+    "repo.tests",
+    "repo.readme-que-es",
+    "repo.git-mensajes"
+   ]
+  },
+  "e2e__agente-03__lista-compra-android": {
+   "nota": 44,
+   "nota_sin_tope": 44,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e__agente-04__prediccion-ventas": {
+   "nota": 27,
+   "nota_sin_tope": 27,
+   "prioridades": [
+    "repo.tests",
+    "repo.readme-arrancar",
+    "repo.demo",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e__agente-05__infra-s3-ec2": {
+   "nota": 54,
+   "nota_sin_tope": 54,
+   "prioridades": [
+    "repo.tests",
+    "repo.readme",
+    "repo.git-mensajes",
+    "repo.linter",
+    "repo.git-constancia"
+   ]
+  },
+  "e2e__agente-05__lab-compose": {
+   "nota": 25,
+   "nota_sin_tope": 25,
+   "prioridades": [
+    "repo.secretos",
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme"
+   ]
+  },
+  "e2e__agente-06__inventario-wpf": {
+   "nota": 49,
+   "nota_sin_tope": 49,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.ci",
+    "repo.git-mensajes"
+   ]
+  },
+  "e2e__agente-06__seguridad-prueba": {
+   "nota": 23,
+   "nota_sin_tope": 23,
+   "prioridades": [
+    "repo.secretos",
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme"
+   ]
+  },
+  "e2e__agente-07__api-biblioteca": {
+   "nota": 41,
+   "nota_sin_tope": 41,
+   "prioridades": [
+    "repo.secretos",
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e__agente-08__calculadora": {
+   "nota": 23,
+   "nota_sin_tope": 23,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.readme-que-es"
+   ]
+  },
+  "e2e__agente-09__plataformas-godot": {
+   "nota": 25,
+   "nota_sin_tope": 25,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme-arrancar",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e__agente-09__plataformas-unity": {
+   "nota": 35,
+   "nota_sin_tope": 35,
+   "prioridades": [
+    "repo.tests",
+    "repo.readme-arrancar",
+    "repo.demo",
+    "repo.readme",
+    "repo.ci"
+   ]
+  },
+  "e2e__agente-10__booking-app": {
+   "nota": 51,
+   "nota_sin_tope": 51,
+   "prioridades": [
+    "repo.tests",
+    "repo.demo",
+    "repo.readme",
+    "repo.ci",
+    "repo.git-mensajes"
+   ]
+  }
+ }
+}

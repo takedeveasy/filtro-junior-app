@@ -1,0 +1,17 @@
+{
+  "nota": "prácticas",
+  "imprescindibles": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "deseables": [
+    "React",
+    "Git"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "practicas",
+    "titulacion"
+  ]
+}

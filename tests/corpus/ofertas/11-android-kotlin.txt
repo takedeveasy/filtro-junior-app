@@ -1,0 +1,15 @@
+Android Developer Junior — Mareas Mobile (A Coruña)
+
+Desarrollamos la app de movilidad de una empresa de transporte público.
+
+Requisitos
+- Kotlin
+- Android (ciclo de vida, Room, navegación)
+- Git
+
+Deseable
+- Jetpack Compose
+- Firebase
+- Haber publicado una app en Google Play
+
+Horario: jornada intensiva todo el año, de 8:00 a 15:00. Retribución: 27.000 – 31.000 € brutos anuales.

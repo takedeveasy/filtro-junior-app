@@ -1,0 +1,4 @@
+name: tareas
+dependencies:
+  flutter:
+    sdk: flutter

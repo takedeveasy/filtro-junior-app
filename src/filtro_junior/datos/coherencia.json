@@ -1,0 +1,313 @@
+{
+  "descripcion": "Qué afirma un CV y cómo se comprueba en los repos. Las tecnologías verificables son las que un repo puede demostrar con sus archivos y manifiestos.",
+  "tecnologias_verificables": [
+    "Java",
+    "Kotlin",
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "C#",
+    ".NET",
+    "PHP",
+    "Go",
+    "Rust",
+    "Swift",
+    "Dart",
+    "SQL",
+    "HTML",
+    "CSS",
+    "Spring Boot",
+    "Hibernate/JPA",
+    "Angular",
+    "React",
+    "React Native",
+    "Vue",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "NestJS",
+    "Django",
+    "Flask",
+    "FastAPI",
+    "Laravel",
+    "Symfony",
+    "Flutter",
+    "Android",
+    "Jetpack Compose",
+    "Tailwind",
+    "RxJS",
+    "PostgreSQL",
+    "MySQL",
+    "Oracle",
+    "SQL Server",
+    "MongoDB",
+    "Redis",
+    "Kafka",
+    "RabbitMQ",
+    "JUnit",
+    "Jest",
+    "Vitest",
+    "Cypress",
+    "Playwright",
+    "Selenium",
+    "Docker",
+    "Kubernetes",
+    "GraphQL",
+    "Maven",
+    "Gradle",
+    "Pandas",
+    "Scikit-learn",
+    "PyTorch",
+    "TensorFlow",
+    "Terraform",
+    "Ansible",
+    "Electron",
+    "JavaFX",
+    "WPF",
+    "Jupyter",
+    "Unity",
+    "Godot"
+  ],
+  "no_se_proponen": [
+    "HTML",
+    "CSS",
+    "SQL",
+    "Maven",
+    "Gradle",
+    "JavaScript",
+    "JUnit",
+    "Jest",
+    "Vitest",
+    "Cypress",
+    "Playwright",
+    "Selenium"
+  ],
+  "flutter_plataformas": ["android", "ios", "macos", "linux", "windows", "web"],
+  "extensiones": {
+    ".java": "Java",
+    ".kt": "Kotlin",
+    ".ts": "TypeScript",
+    ".tsx": "TypeScript",
+    ".js": "JavaScript",
+    ".jsx": "JavaScript",
+    ".mjs": "JavaScript",
+    ".py": "Python",
+    ".go": "Go",
+    ".rs": "Rust",
+    ".php": "PHP",
+    ".cs": "C#",
+    ".swift": "Swift",
+    ".dart": "Dart",
+    ".sql": "SQL",
+    ".html": "HTML",
+    ".css": "CSS",
+    ".scss": "CSS",
+    ".vue": "Vue",
+    ".tf": "Terraform",
+    ".ipynb": "Jupyter",
+    ".unity": "Unity",
+    ".gd": "Godot"
+  },
+  "plantillas_html": "\\.(blade\\.php|twig|jinja2?|html\\.erb|erb|ejs|hbs|njk|cshtml)$",
+  "stacks": {
+    "typescript": "TypeScript",
+    "javascript": "JavaScript",
+    "python": "Python",
+    "java": "Java",
+    "kotlin": "Kotlin",
+    "go": "Go",
+    "rust": "Rust",
+    "php": "PHP",
+    "dotnet": ".NET"
+  },
+  "manifiestos": "(^|/)(package\\.json|pom\\.xml|build\\.gradle(\\.kts)?|libs\\.versions\\.toml|requirements[\\w.-]*\\.txt|pyproject\\.toml|Pipfile|composer\\.json|Gemfile|go\\.mod|Cargo\\.toml|pubspec\\.yaml|[^/]+\\.csproj|docker-compose[\\w.-]*\\.ya?ml|compose\\.ya?ml|application[\\w-]*\\.(properties|ya?ml))$",
+  "docker": "(^|/)(Dockerfile[^/]*|docker-compose[\\w.-]*\\.ya?ml|compose\\.ya?ml)$",
+  "ci": {
+    "GitHub Actions": "^\\.github/workflows/.+\\.ya?ml$",
+    "GitLab CI": "^\\.gitlab-ci\\.yml$",
+    "CircleCI": "^\\.circleci/config\\.yml$",
+    "Azure Pipelines": "^azure-pipelines\\.yml$",
+    "Jenkins": "^Jenkinsfile$",
+    "Travis CI": "^\\.travis\\.yml$"
+  },
+  "frameworks_backend": [
+    "Spring Boot",
+    "Express",
+    "NestJS",
+    "FastAPI",
+    "Flask",
+    "Django",
+    "Laravel",
+    "Symfony"
+  ],
+  "frameworks_web": [
+    "React",
+    "Angular",
+    "Vue",
+    "Next.js"
+  ],
+  "frameworks_movil": [
+    "Flutter",
+    "Android",
+    "React Native",
+    "Jetpack Compose"
+  ],
+  "enlace_github": "github\\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/([A-Za-z0-9._-]+)",
+  "afirmaciones": {
+    "tests": {
+      "cv": "\\btests?\\b|\\btesting\\b|pruebas\\s+(?:unitarias|automatizadas|de\\s+integraci[oó]n)|\\btdd\\b",
+      "nombre": "tests",
+      "esfuerzo": "medio",
+      "titulo": "Dices que haces tests y ningún repo los tiene",
+      "por_que": "Quien revisa tus repos busca la carpeta de tests antes que nada. Si el CV dice «tests» y no los encuentra, deja de creerse el resto.",
+      "como": "Añade tests de tu lógica (no solo los que crea la plantilla) al repo que enseñas, o quita la mención del CV.",
+      "ejemplo": "En el repo: una carpeta tests/ con 10 o 15 casos de la lógica principal.\nEn el CV: «[Tu proyecto]: [N] tests de las reglas de reserva»."
+    },
+    "ci": {
+      "cv": "\\bci\\b|ci\\s*/\\s*cd|integraci[oó]n\\s+continua|github\\s+actions|jenkins|gitlab\\s+ci|circleci|travis",
+      "nombre": "CI",
+      "esfuerzo": "rapido",
+      "titulo": "Dices que usas CI y ningún repo lo tiene",
+      "por_que": "El CI se ve en un segundo: una carpeta .github/workflows o un check verde en el repo. Si el CV lo dice y no está, parece que lo has copiado de una oferta.",
+      "como": "Añade un workflow de GitHub Actions que ejecute los tests en cada push al repo que enseñas, o quita la mención del CV.",
+      "ejemplo": "Crea .github/workflows/ci.yml con un job que haga checkout, instale dependencias y ejecute los tests.\nEn el CV: «CI en GitHub Actions: tests y lint en cada PR»."
+    },
+    "despliegue": {
+      "cv": "\\bdespl(?:eg|ieg)\\w*|\\bdeploy\\w*|(?<![\\w@./-])(?:(?-i:demo)|(?-i:Demo)(?=\\s*:)|(?-i:DEMO))(?![\\w@/-]|\\.\\w)|en\\s+producci[oó]n|github\\s+pages|vercel|netlify|render\\.com|onrender|heroku|railway|fly\\.io",
+      "nombre": "demo desplegada",
+      "esfuerzo": "medio",
+      "titulo": "Dices que has desplegado o tienes una demo y ningún repo la enlaza",
+      "por_que": "Una demo que se abre en un clic es lo que más convence a quien revisa. Si el CV la menciona y el repo no la enlaza, no hay forma de comprobarla.",
+      "como": "Enlaza la demo en la primera pantalla del README del repo, o quita la mención del CV.",
+      "ejemplo": "En el README: «Demo: [enlace a tu demo]».\nEn el CV: «[Tu proyecto] · [enlace a tu demo]»."
+    },
+    "tecnologia": {
+      "esfuerzo": "medio",
+      "titulo": "Dices {tecnologia} y ningún repo lo usa",
+      "por_que": "Quien revisa tus repos contrasta lo que dice el CV con el código. Si pones {tecnologia} y no aparece en ninguno, la primera pregunta técnica será sobre eso.",
+      "como": "Usa {tecnologia} en el repo que enseñas, aunque sea en una parte pequeña, o quítalo del CV. Si lo usaste en las prácticas o en otro proyecto, añade ese repo a tu candidatura.",
+      "ejemplo": "En el CV, solo lo que está en tus repos: «[Tu proyecto] · [qué hace] con {tecnologia}: [N] tests y CI en cada PR»."
+    },
+    "cifra_tests": {
+      "cv": "(\\d{1,4})\\s*\\+?\\s*(?:tests?|pruebas(?:\\s+(?:unitarias|automatizadas))?|casos\\s+de\\s+prueba)\\b",
+      "nombre": "cifra de tests",
+      "esfuerzo": "medio",
+      "titulo": "Tu CV dice {cv} tests y tus repos tienen {repos}",
+      "por_que": "Quien revisa cuenta los tests del repo. Si la cifra del CV es mucho mayor que la real, deja de creerse el resto.",
+      "como": "Pon en el CV la cifra que cuenta el repo (la que sale al ejecutar los tests), o añade los tests que faltan.",
+      "ejemplo": "Ejecuta los tests, mira cuántos pasan y escribe esa cifra: «[Tu proyecto]: {repos} tests»."
+    }
+  },
+  "tope_cv": "Tu CV dice cosas que ningún repo tuyo demuestra, así que no pasa de «Casi listo» (89) hasta que las demuestres o las quites.",
+  "sin_afirmaciones": {
+    "etiqueta": "Nada que comprobar",
+    "resumen": "Tu CV no afirma nada que un repo pueda demostrar (tests, CI, despliegue o tecnologías del stack), así que no le pongo nota: un 100 sería regalado. Nombra tus tecnologías y tus proyectos con algo comprobable (por ejemplo «[Tu proyecto] · API con Spring Boot y [N] tests») y vuelve a comprobarlo.",
+    "arreglo": "Nombra tecnologías y proyectos concretos en tu CV, con algo que se pueda comprobar (tests, CI, una demo)."
+  },
+  "textos": {
+    "ok": {
+      "titulo": "{nombre}: respaldado por tus repos",
+      "detalle": "Tu CV lo dice y lo demuestran: {repos}.",
+      "por_que": "Lo que dices está en tus repos.",
+      "como": "Nada que hacer."
+    },
+    "no_dices": {
+      "titulo": "{repo} demuestra cosas que tu CV no dice",
+      "detalle": "{repo} tiene {cosas}, y tu CV no lo nombra.",
+      "por_que": "Quien lee el CV decide si abre tus repos. Lo que tu repo demuestra y el CV calla es una razón menos para abrirlo.",
+      "como": "Añade a la línea de {repo} en tu CV lo que demuestra. Usa esta línea como punto de partida: «{linea}»."
+    },
+    "no_dices_ok": {
+      "titulo": "{repo}: tu CV cuenta lo que demuestra",
+      "detalle": "Todo lo destacable de {repo} aparece en tu CV.",
+      "por_que": "Lo que demuestras está en el CV.",
+      "como": "Nada que hacer."
+    },
+    "enlace_propuesto": {
+      "titulo": "Tu CV enlaza {repo} y no está en tu candidatura",
+      "detalle": "El CV enlaza github.com/{ruta} y no lo he revisado.",
+      "por_que": "Si tu CV enseña un repo, es el primero que va a abrir quien te evalúa: tiene que estar a la altura.",
+      "como": "Añádelo a tus proyectos (pantalla Mis proyectos, o «repos» en candidatura.json) para que lo revise: https://github.com/{ruta}",
+      "ejemplo": "\"repos\": [\"https://github.com/{ruta}\"]"
+    },
+    "enlace_sin_poner": {
+      "titulo": "Tu CV no enlaza {repo}",
+      "detalle": "{repo} está en tu candidatura, pero tu CV no lleva su enlace.",
+      "por_que": "Quien lee el CV no va a buscar tus repos: si el enlace no está en la línea del proyecto, no lo abre.",
+      "como": "Pon el enlace al repo (o a su demo) en la misma línea del proyecto en tu CV.",
+      "ejemplo": "{repo} · github.com/{usuario}/{repo}"
+    },
+    "enlace_sin_poner_resto": {
+      "titulo": "Tu CV no enlaza otros {n} repos",
+      "detalle": "Además, tu CV no lleva el enlace de: {lista}.",
+      "por_que": "Un CV no necesita enlazarlo todo: quien lo lee abre dos o tres repos como mucho.",
+      "como": "Enlaza solo los mejores, en la línea de cada proyecto. El resto no hace falta que aparezca en el CV.",
+      "ejemplo": ""
+    }
+  },
+  "firmas_repo": {
+    "Gradle": {
+      "archivos": "(^|/)(build\\.gradle(\\.kts)?|settings\\.gradle(\\.kts)?|gradlew)$"
+    },
+    "Maven": {
+      "archivos": "(^|/)pom\\.xml$"
+    },
+    "Tailwind": {
+      "archivos": "(^|/)tailwind\\.config\\.",
+      "dependencias": "[\\\"'](tailwindcss|@tailwindcss/[a-z-]+)[\\\"']"
+    },
+    "Next.js": {
+      "archivos": "(^|/)next\\.config\\.",
+      "dependencias": "[\\\"']next[\\\"']\\s*:"
+    },
+    "Jetpack Compose": {
+      "dependencias": "androidx\\.compose|plugin\\.compose|compose\\s*=\\s*true"
+    },
+    "Android": {
+      "archivos": "(^|/)AndroidManifest\\.xml$"
+    },
+    "JUnit": {
+      "dependencias": "junit"
+    },
+    "Ansible": {
+      "archivos": "(^|/)ansible\\.cfg$|(^|/)playbooks?[^/]*\\.ya?ml$|(^|/)roles/[^/]+/tasks/"
+    },
+    "Terraform": {
+      "archivos": "\\.tf$"
+    },
+    "Unity": {
+      "archivos": "(^|/)ProjectSettings/ProjectVersion\\.txt$|(^|/)Assets/.*\\.(unity|cs)$"
+    },
+    "Godot": {
+      "archivos": "(^|/)project\\.godot$"
+    },
+    "Flutter": {
+      "dependencias": "sdk:\\s*flutter"
+    },
+    "Laravel": {
+      "archivos": "(^|/)artisan$",
+      "dependencias": "laravel/framework"
+    },
+    "SQL": {
+      "dependencias": "sqlalchemy|psycopg|pymysql|sqlite3|jdbc|mysql-connector|SqlClient|Npgsql|mysql2|knex|sequelize|typeorm|prisma|Dapper|EntityFramework|mssql|spring-boot-starter-data-jpa|hibernate|androidx\\.room|room-runtime|room-ktx",
+      "codigo": "@Query\\s*\\(|@Dao\\b|DATABASES\\s*=|django\\.db\\.backends"
+    },
+    "SQL Server": {
+      "dependencias": "SqlClient|mssql|sqlserver|Microsoft\\.EntityFrameworkCore\\.SqlServer"
+    },
+    "PostgreSQL": {
+      "dependencias": "psycopg|asyncpg|Npgsql|org\\.postgresql|postgresql|\\\"pg\\\"\\s*:"
+    },
+    "MySQL": {
+      "dependencias": "mysql|pymysql|mysqli",
+      "codigo": "mysqli_|new\\s+mysqli|PDO\\(\\s*['\\\"]mysql|django\\.db\\.backends\\.mysql",
+      "entorno": "DB_CONNECTION\\s*=\\s*mysql|DB_CONNECTION['\\\"]\\s*,\\s*['\\\"]mysql"
+    },
+    "MongoDB": {
+      "dependencias": "mongoose|pymongo|mongodb"
+    },
+    "Node.js": {
+      "codigo": "require\\(\\s*['\\\"](?:fs|path|http|os|child_process|readline|node:[a-z:_/]+)['\\\"]\\s*\\)|process\\.(?:argv|env|exit)|from\\s+['\\\"]node:"
+    }
+  }
+}

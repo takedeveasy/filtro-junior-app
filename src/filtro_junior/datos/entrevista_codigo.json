@@ -1,0 +1,663 @@
+{
+  "descripcion": "Preguntas de entrevista que salen de leer el código del repo (endpoints, errores, tests, librerías, historial). Sin IA: cada una se activa con un hallazgo concreto y cita dónde está.",
+  "funcion_larga_lineas": 60,
+  "commit_grande_lineas": 1500,
+  "max_librerias": 3,
+  "por_stack": {
+    "descripcion": "Herramientas propias de cada tecnología para los marcadores {validacion} y {linter}. Gana la primera que el repo usa, en este orden; sin ninguna, sin_stack.",
+    "validacion": {
+      "flutter": "los validadores de los formularios y comprobar cada dato antes de guardarlo",
+      "laravel": "las Form Requests de Laravel o validate()",
+      "kotlin": "Bean Validation y @Valid",
+      "java": "Bean Validation y @Valid",
+      "typescript": "zod o class-validator",
+      "javascript": "express-validator o zod",
+      "python": "Pydantic o los serializers de tu framework",
+      "php": "la validación de tu framework (Form Requests en Laravel)",
+      "go": "un validador como go-playground/validator",
+      "rust": "el crate validator o tipos que no admitan datos inválidos",
+      "dotnet": "DataAnnotations o FluentValidation",
+      ".net": "DataAnnotations o FluentValidation",
+      "ruby": "las validaciones de ActiveModel"
+    },
+    "linter": {
+      "flutter": "dart format y flutter_lints con dart analyze",
+      "dart": "dart format y el paquete lints con dart analyze",
+      "swift": "SwiftLint y swift-format",
+      "kotlin": "ktlint o detekt",
+      "rust": "rustfmt y clippy",
+      "go": "gofmt y golangci-lint",
+      "laravel": "Laravel Pint",
+      "php": "PHP-CS-Fixer o Laravel Pint",
+      "typescript": "ESLint y Prettier",
+      "javascript": "ESLint y Prettier",
+      "python": "Ruff",
+      "java": "Checkstyle o Spotless",
+      "dotnet": "dotnet format",
+      ".net": "dotnet format",
+      "ruby": "RuboCop"
+    },
+    "sin_stack": {
+      "validacion": "lo que da tu framework",
+      "linter": "el linter de tu lenguaje"
+    }
+  },
+  "hechos": {
+    "endpoint": {
+      "max": 2,
+      "probabilidad": 8,
+      "nivel": "medio",
+      "por_que": "Quien revisa tu código abre los endpoints primero: ahí se ve si piensas en qué entra, qué sale y qué pasa cuando algo va mal.",
+      "como": "Abre {donde} antes de la entrevista. Ten clara la respuesta feliz (código HTTP y cuerpo) y al menos dos casos de error con su código (400, 404, 409…). Si hoy no los controlas, dilo y explica cómo lo harías.",
+      "variantes": [
+        {
+          "texto": "En {donde} defines `{metodo} {ruta}`. ¿Qué devuelve si el cuerpo llega vacío o con un dato imposible? ¿Con qué código HTTP?",
+          "repregunta": "¿Y si dos personas llaman a `{metodo} {ruta}` a la vez con los mismos datos?",
+          "metodos": [
+            "POST",
+            "PUT",
+            "PATCH"
+          ]
+        },
+        {
+          "texto": "¿Qué código HTTP y qué cuerpo devuelve `{metodo} {ruta}` ({donde}) cuando lo que se pide no existe o un parámetro no es válido?",
+          "repregunta": "Si la respuesta creciera a miles de elementos, ¿cómo la paginarías?",
+          "metodos": [
+            "GET"
+          ]
+        },
+        {
+          "texto": "`{metodo} {ruta}` ({donde}): ¿qué pasa si lo llamo dos veces seguidas con lo mismo? ¿Y si lo que borro tiene datos que dependen de ello?",
+          "repregunta": "¿Borrarías de verdad o marcarías como borrado? ¿Por qué?",
+          "metodos": [
+            "DELETE"
+          ]
+        },
+        {
+          "texto": "Recorre conmigo `{metodo} {ruta}` ({donde}): desde que llega la petición hasta que se guarda o se responde, ¿por qué capas pasa?",
+          "repregunta": "¿Qué parte de ese recorrido probarías con un test y cuál dejarías sin probar?"
+        },
+        {
+          "texto": "¿Quién puede llamar a `{metodo} {ruta}` ({donde})? ¿Qué impide que lo use alguien sin permiso?",
+          "repregunta": "Si mañana hubiera que limitar las llamadas por usuario, ¿dónde lo pondrías?"
+        }
+      ]
+    },
+    "sin-validacion": {
+      "probabilidad": 8,
+      "nivel": "medio",
+      "texto": "No veo validación de entrada en tu código: ¿qué pasa si alguien envía a `{metodo} {ruta}` un campo vacío, un texto de 10 MB o una fecha en el pasado?",
+      "por_que": "Validar lo que entra es lo primero que mira un revisor en un backend: sin ello, cualquier dato raro acaba en la base de datos o en un error 500.",
+      "como": "Reconócelo sin rodeos y di cómo lo añadirías con {validacion} y qué respuesta 400 devolverías. Mejor aún: añádelo antes de la entrevista.",
+      "repregunta": "¿Validarías también en el frontend? ¿Por qué no basta solo con eso?"
+    },
+    "validacion": {
+      "probabilidad": 6,
+      "nivel": "medio",
+      "texto": "Validas la entrada de `{metodo} {ruta}`. ¿Qué ve exactamente quien llama cuando un dato no es válido? ¿El mensaje sirve para corregirlo?",
+      "por_que": "Validar es lo básico; devolver errores útiles y coherentes en toda la API es lo que distingue un proyecto cuidado.",
+      "como": "Enseña un ejemplo de respuesta de error real de tu API y explica dónde se construye (un manejador global, por ejemplo).",
+      "repregunta": "¿Dónde validas las reglas que dependen de la base de datos, como que un correo no esté ya registrado?"
+    },
+    "transaccion": {
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "En {donde} usas `{codigo}`. ¿Qué pasaría en ese método sin la transacción, y qué pasa si falla a mitad?",
+      "por_que": "Las transacciones son lo que evita datos a medias; si las usas, te preguntarán si sabes por qué.",
+      "como": "Explica el «todo o nada» con el ejemplo de tu método: qué dos escrituras deben ir juntas y qué quedaría roto si solo se hiciera una.",
+      "repregunta": "¿Qué pasa si dentro de ese método llamas a otro método de la misma clase que también es transaccional?"
+    },
+    "captura-vacia": {
+      "probabilidad": 8,
+      "nivel": "basico",
+      "texto": "En {donde} capturas una excepción y no haces nada con ella (`{codigo}`). Si eso falla en producción, ¿cómo te enterarías?",
+      "por_que": "Tragarse errores es de lo primero que se marca en una revisión de código: el fallo desaparece y nadie sabe por qué los datos están mal.",
+      "como": "Reconócelo y di qué harías: dejar que el error suba hasta un manejador común, registrarlo con contexto o devolver un error claro al usuario. Si lo arreglas antes de la entrevista, cuéntalo.",
+      "repregunta": "¿Qué diferencia hay entre una excepción que debes capturar y una que debes dejar subir?"
+    },
+    "todo": {
+      "max": 2,
+      "probabilidad": 6,
+      "nivel": "basico",
+      "texto": "Tienes un {marca} en {donde}: «{texto}». ¿Por qué lo dejaste así y cómo lo resolverías?",
+      "por_que": "Los comentarios pendientes son pistas de lo que no terminaste; el revisor los lee y te pregunta por ellos.",
+      "como": "Explica el motivo (prioridad, tiempo, no sabías cómo) y la solución concreta. Si lo has resuelto, borra el comentario.",
+      "repregunta": "¿Qué otras cosas dejarías anotadas como deuda técnica en este proyecto?"
+    },
+    "localhost": {
+      "probabilidad": 6,
+      "nivel": "basico",
+      "texto": "En {donde} está escrita la dirección `{url}`. ¿Qué pasa con eso cuando despliegas el proyecto?",
+      "por_que": "Las direcciones escritas en el código delatan que la configuración no está separada por entorno.",
+      "como": "Explica cómo lo moverías a una variable de entorno o a un archivo de configuración por entorno (y cómo lo leería tu framework).",
+      "repregunta": "¿Qué más cambiarías entre desarrollo y producción además de esa dirección?"
+    },
+    "sql-concatenado": {
+      "probabilidad": 9,
+      "nivel": "medio",
+      "texto": "En {donde} construyes una consulta SQL juntando texto (`{codigo}`). ¿Qué es una inyección SQL y cómo afectaría aquí?",
+      "por_que": "Es un fallo de seguridad clásico y se ve en segundos: si aparece en tu código, te preguntarán por él seguro.",
+      "como": "Explícalo con un ejemplo de entrada maliciosa y di cómo lo arreglas: consultas parametrizadas o el ORM. Arréglalo antes de la entrevista.",
+      "repregunta": "¿El ORM te protege siempre? ¿En qué caso no?"
+    },
+    "consulta-en-bucle": {
+      "probabilidad": 7,
+      "nivel": "reto",
+      "texto": "En {donde} haces una consulta (`{codigo}`) dentro de un bucle. ¿Cuántas consultas salen con 1.000 elementos y cómo lo reducirías?",
+      "por_que": "Es el problema N+1: funciona con 5 datos de prueba y se hunde con datos reales. Es una pregunta de rendimiento muy habitual.",
+      "como": "Explica el problema con números y la solución en tu stack: traer todo en una consulta (IN, JOIN, fetch join), cargar por lotes o cachear.",
+      "repregunta": "¿Cómo detectarías este problema si no lo hubieras visto leyendo el código?"
+    },
+    "efecto-sin-limpieza": {
+      "probabilidad": 7,
+      "nivel": "reto",
+      "texto": "En {donde} pides datos dentro de un useEffect (dependencias: {deps}) sin cancelar la petición. ¿Qué pasa si el usuario cambia de pantalla antes de que llegue la respuesta?",
+      "por_que": "Las condiciones de carrera en efectos son un fallo típico de React que un revisor con experiencia detecta enseguida.",
+      "como": "Explica el problema (respuesta tardía que pisa el estado o un componente desmontado) y la solución: función de limpieza con AbortController o una bandera, o una librería como TanStack Query.",
+      "repregunta": "¿Por qué el efecto se ejecuta dos veces en desarrollo con StrictMode?"
+    },
+    "token-en-localstorage": {
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "En {donde} guardas el token en localStorage. ¿Qué riesgo tiene y qué alternativa conoces?",
+      "por_que": "Dónde se guarda la sesión es una pregunta de seguridad frecuente en frontend.",
+      "como": "Habla de XSS (cualquier script de la página puede leerlo) y de la alternativa: cookie httpOnly y Secure, con su protección CSRF. Di qué elegiste y por qué.",
+      "repregunta": "¿Cómo renuevas el token cuando caduca sin que el usuario tenga que volver a entrar?"
+    },
+    "funcion-larga": {
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "`{funcion}` ({donde}) tiene {lineas} líneas. Explícame qué hace y cómo la dividirías.",
+      "por_que": "Una función larga es donde se esconden los fallos y donde el revisor comprueba si sabes explicar tu propio código.",
+      "como": "Léela antes. Di qué responsabilidades mezcla y en qué funciones con nombre la partirías; si tienes tiempo, hazlo y cuéntalo.",
+      "repregunta": "¿Qué test escribirías antes de tocarla para no romper nada?"
+    },
+    "contrasenas-con-hash": {
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "Guardas contraseñas en {proyecto}. ¿Por qué un hash y no cifrarlas? ¿Qué es la sal?",
+      "por_que": "Si tu proyecto tiene usuarios, la gestión de contraseñas es pregunta segura.",
+      "como": "Explica que el hash no se puede deshacer, que la sal evita tablas precalculadas y por qué se usan algoritmos lentos (bcrypt, Argon2).",
+      "repregunta": "¿Cómo implementarías «he olvidado mi contraseña» de forma segura?"
+    },
+    "contrasenas-sin-hash": {
+      "probabilidad": 9,
+      "nivel": "basico",
+      "texto": "Tu código maneja contraseñas pero no veo bcrypt, Argon2 ni similar. ¿Cómo se guardan en la base de datos?",
+      "por_que": "Guardar contraseñas en claro es motivo de descarte; si es un falso aviso, tienes que saber explicarlo.",
+      "como": "Si se guardan en claro, reconócelo y arréglalo antes de la entrevista con el codificador de contraseñas de tu framework. Si las gestiona un servicio externo, explica cuál.",
+      "repregunta": "¿Qué harías si descubres que en producción ya hay contraseñas guardadas en claro?"
+    },
+    "jwt": {
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "Usas JWT en {proyecto}. ¿Qué lleva dentro el token, quién lo firma y cómo lo invalidas si un usuario cierra sesión?",
+      "por_que": "JWT es muy común en proyectos junior y muy fácil de usar mal: la pregunta comprueba si sabes lo que hace.",
+      "como": "Explica cabecera, carga y firma; que el contenido no está cifrado, solo firmado; la caducidad; y que invalidarlo antes de tiempo exige una lista de revocados o tokens cortos con renovación.",
+      "repregunta": "¿Qué cambia si usas sesiones en el servidor en vez de JWT?"
+    },
+    "test": {
+      "max": 2,
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "Tu test «{test}» ({donde}): ¿qué comprueba exactamente y qué caso límite se queda fuera?",
+      "por_que": "Preguntar por un test concreto es la forma rápida de saber si los escribiste tú y si piensas en los bordes.",
+      "como": "Explica qué prepara, qué ejecuta y qué afirma. Ten pensado un caso que no cubre (vacío, duplicado, fecha límite, error de red) y cómo lo añadirías.",
+      "repregunta": "¿Ese test es unitario o de integración? ¿Qué depende de algo externo?"
+    },
+    "commit-arreglo": {
+      "max": 1,
+      "probabilidad": 6,
+      "nivel": "basico",
+      "texto": "En tu historial está el commit {sha} «{commit}». ¿Qué fallaba, cómo lo encontraste y cómo evitas que vuelva?",
+      "por_que": "Contar un fallo real que arreglaste demuestra más que cualquier lista de tecnologías.",
+      "como": "Usa el formato situación, qué hice y resultado: el síntoma, cómo diste con la causa (logs, depurador, test) y el test o la comprobación que añadiste.",
+      "repregunta": "¿Cuál es el fallo más difícil que has depurado en este proyecto?"
+    },
+    "commit-grande": {
+      "probabilidad": 5,
+      "nivel": "basico",
+      "texto": "El commit {sha} «{commit}» cambia {lineas} líneas de golpe. ¿Por qué tan grande? ¿Cómo lo habrías partido?",
+      "por_que": "Los commits enormes dificultan revisar y deshacer; en un equipo te pedirán cambios pequeños.",
+      "como": "Explícalo con honestidad (una importación inicial, un generador, prisas) y cómo trabajas ahora: cambios pequeños con un propósito cada uno.",
+      "repregunta": "¿Cómo revisarías tú un pull request de ese tamaño?"
+    },
+    "funcion-compleja": {
+      "probabilidad": 6,
+      "nivel": "medio",
+      "texto": "`{funcion}` ({donde}) tiene {codigo}. ¿Qué casos distintos maneja y cómo sabes que los has probado todos?",
+      "por_que": "Cuantos más caminos tiene una función, más combinaciones quedan sin probar; el revisor lo ve a simple vista por la cantidad de if y bucles.",
+      "como": "Cuenta los casos que cubre (el normal, los límites y los errores) y cuáles tienen test. Si puedes, extrae cada decisión a una función con nombre.",
+      "repregunta": "¿Cuál de esos caminos te da más miedo y por qué?"
+    },
+    "test-sin-asercion": {
+      "probabilidad": 6,
+      "nivel": "medio",
+      "texto": "El test `{test}` ({donde}) no comprueba nada: ejecuta el código pero no compara ningún resultado. ¿Qué debería verificar?",
+      "por_que": "Un test sin comprobación da la sensación de estar cubierto y no protege de nada; quien revisa los tests lo detecta pronto.",
+      "como": "Abre {donde} y decide qué resultado esperas para esa entrada. Añade la comprobación (assert, expect, assertEquals…) o bórralo si no aporta.",
+      "repregunta": "¿Cómo te das cuenta de que un test pasa por la razón correcta?"
+    },
+    "bloque-duplicado": {
+      "probabilidad": 5,
+      "nivel": "basico",
+      "texto": "Hay un bloque de {lineas} líneas en {donde} que se repite casi igual en {texto}. ¿Por qué no está en una sola función?",
+      "por_que": "El código copiado hay que arreglarlo en cada sitio y siempre se olvida alguno; en un equipo se pide quitarlo en la revisión.",
+      "como": "Compara los dos sitios, detecta qué cambia (los nombres, un valor) y conviértelo en una función con parámetros que llamen ambos.",
+      "repregunta": "¿Cuándo sí dejarías código parecido sin unificar?"
+    },
+    "capa-saltada": {
+      "probabilidad": 7,
+      "nivel": "medio",
+      "texto": "`{funcion}` ({donde}) usa `{codigo}` directamente en vez de pasar por un servicio. ¿Por qué ahí y no en otra capa?",
+      "por_que": "Separar controlador, servicio y repositorio es lo primero que se mira en un proyecto de back; saltarse una capa suele significar lógica de negocio en el sitio equivocado.",
+      "como": "Explica qué hace ese acceso a datos y, si hay lógica, cómo la moverías a un servicio para poder probarla sin la web.",
+      "repregunta": "¿Dónde pondrías una transacción que afecte a dos repositorios?"
+    },
+    "codigo-comentado": {
+      "probabilidad": 4,
+      "nivel": "basico",
+      "texto": "En {donde} hay {lineas} líneas de código comentado. ¿Por qué lo dejaste ahí en vez de borrarlo?",
+      "por_que": "El código comentado confunde y git ya guarda el historial; en una revisión se pide borrarlo.",
+      "como": "Reconoce que git conserva lo borrado, quita el bloque y, si era una idea para más adelante, apúntala como tarea.",
+      "repregunta": "¿Cómo recuperarías una versión anterior de ese fragmento?"
+    }
+  },
+  "librerias": {
+    "lombok": {
+      "nombre": "Lombok",
+      "texto": "Usas Lombok en {proyecto}. ¿Qué genera exactamente @Data y qué problema puede dar en una entidad JPA?",
+      "por_que": "Lombok ahorra código pero esconde lo que genera; quieren saber si lo entiendes.",
+      "como": "Explica getters, setters, equals/hashCode y toString generados, y el riesgo de equals/hashCode o toString con relaciones perezosas (bucles o consultas inesperadas).",
+      "repregunta": "¿Usarías records de Java en lugar de Lombok? ¿Dónde sí y dónde no?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "mapstruct": {
+      "nombre": "MapStruct",
+      "texto": "¿Por qué separas entidades y DTO con MapStruct en {proyecto} en vez de devolver la entidad directamente?",
+      "por_que": "Separar el modelo de la API es una decisión de diseño que se pregunta mucho en Spring.",
+      "como": "Habla de no exponer campos internos, evitar bucles al serializar y poder cambiar la base de datos sin romper la API.",
+      "repregunta": "¿Qué pasa si añades un campo a la entidad y te olvidas del DTO?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "spring-boot-starter-security": {
+      "nombre": "Spring Security",
+      "texto": "¿Cómo funciona la cadena de filtros de Spring Security en {proyecto}? ¿Dónde decides qué rutas son públicas?",
+      "por_que": "La seguridad es donde más se nota si has copiado la configuración de un tutorial.",
+      "como": "Señala tu clase de configuración, explica qué rutas abres y por qué, y cómo se autentica una petición.",
+      "repregunta": "¿Qué es CSRF y por qué lo desactivan tantos tutoriales en APIs REST?",
+      "probabilidad": 8,
+      "nivel": "medio"
+    },
+    "spring-boot-starter-data-jpa": {
+      "nombre": "Spring Data JPA",
+      "texto": "Con Spring Data JPA, ¿qué consulta SQL sale de un método como findByEmail? ¿Cómo lo comprobarías?",
+      "por_que": "Saber qué SQL genera el ORM es lo que separa usarlo de entenderlo.",
+      "como": "Explica la derivación de consultas por el nombre del método y cómo ver el SQL (show-sql o el log de Hibernate).",
+      "repregunta": "¿Qué diferencia hay entre carga LAZY y EAGER y cuál usas por defecto?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "flyway-core|liquibase-core|flyway": {
+      "nombre": "migraciones de base de datos",
+      "texto": "Usas {libreria} en {proyecto}. ¿Por qué migraciones versionadas en lugar de dejar que Hibernate cree las tablas?",
+      "por_que": "Las migraciones son práctica habitual en empresa; tenerlas en un proyecto junior llama la atención.",
+      "como": "Explica que el esquema queda versionado con el código, se aplica igual en todos los entornos y nunca se edita una migración ya aplicada.",
+      "repregunta": "¿Cómo renombrarías una columna sin perder datos en producción?",
+      "probabilidad": 7,
+      "nivel": "medio"
+    },
+    "springdoc-openapi.*|springfox.*|swagger-ui-express|drf-spectacular|flasgger": {
+      "nombre": "OpenAPI/Swagger",
+      "texto": "Documentas la API de {proyecto} con {libreria}. ¿Quién la usa y cómo la mantienes al día?",
+      "por_que": "La documentación de la API es lo que permite que otro equipo la use sin preguntarte.",
+      "como": "Explica que se genera desde el código (anotaciones o esquemas) y cómo la enseñarías en la entrevista.",
+      "repregunta": "¿Cómo versionarías la API si tienes que cambiar un endpoint que ya usa alguien?",
+      "probabilidad": 5,
+      "nivel": "basico"
+    },
+    "testcontainers|testcontainers-.*|junit-jupiter-testcontainers|postgresql-testcontainers": {
+      "nombre": "Testcontainers",
+      "texto": "¿Por qué usas Testcontainers en lugar de H2 o una base de datos en memoria?",
+      "por_que": "Es una decisión de testing madura; te preguntarán si sabes lo que ganas y lo que cuesta.",
+      "como": "Explica que pruebas contra el mismo motor que en producción (mismas restricciones y SQL) a cambio de tests más lentos y de necesitar Docker.",
+      "repregunta": "¿Cómo harías para que esos tests no tarden demasiado en CI?",
+      "probabilidad": 7,
+      "nivel": "reto"
+    },
+    "mockito-core|mockito-junit-jupiter|mockito": {
+      "nombre": "Mockito",
+      "texto": "¿Qué estás simulando con Mockito en tus tests y por qué no usas el objeto real?",
+      "por_que": "Los mocks mal usados hacen tests que pasan aunque el código esté roto.",
+      "como": "Pon un ejemplo de tu código: qué dependencia simulas, qué comportamiento le das y qué verificas.",
+      "repregunta": "¿Cuándo un test con demasiados mocks deja de ser útil?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "axios": {
+      "nombre": "axios",
+      "texto": "¿Por qué axios y no fetch en {proyecto}? ¿Dónde gestionas los errores de red?",
+      "por_que": "La elección de cliente HTTP lleva a la pregunta importante: el manejo de errores.",
+      "como": "Habla de interceptores, conversión automática de JSON y errores con códigos HTTP; enseña dónde centralizas los errores.",
+      "repregunta": "¿Cómo cancelarías una petición en curso?",
+      "probabilidad": 5,
+      "nivel": "basico"
+    },
+    "redux|@reduxjs/toolkit|react-redux": {
+      "nombre": "Redux",
+      "texto": "¿Qué estado de {proyecto} vive en Redux y por qué no en el estado local de los componentes?",
+      "por_que": "Redux en un proyecto pequeño suele ser una elección de tutorial; te preguntarán si la justificas.",
+      "como": "Di qué estado comparte la aplicación de verdad y qué alternativa más simple habrías usado (Context, Zustand, TanStack Query para datos del servidor).",
+      "repregunta": "¿Qué es un reducer y por qué debe ser puro?",
+      "probabilidad": 7,
+      "nivel": "medio"
+    },
+    "zustand": {
+      "nombre": "Zustand",
+      "texto": "¿Por qué Zustand para el estado global de {proyecto}? ¿Qué guardas ahí?",
+      "por_que": "Elegir una librería de estado es una decisión de arquitectura del frontend.",
+      "como": "Explica qué estado es global y cuál no, y por qué Zustand frente a Context o Redux.",
+      "repregunta": "¿Cómo evitas renderizados innecesarios al leer del store?",
+      "probabilidad": 5,
+      "nivel": "medio"
+    },
+    "@tanstack/react-query|react-query|swr": {
+      "nombre": "TanStack Query/SWR",
+      "texto": "Usas {libreria}. ¿Qué te resuelve frente a hacer fetch en un useEffect?",
+      "por_que": "Gestionar datos del servidor es uno de los temas más preguntados en React moderno.",
+      "como": "Habla de caché, reintentos, estados de carga y error, invalidación tras una mutación y peticiones duplicadas.",
+      "repregunta": "¿Cómo invalidas la lista después de crear un elemento?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "react-router|react-router-dom": {
+      "nombre": "React Router",
+      "texto": "¿Cómo proteges en {proyecto} las rutas que necesitan sesión?",
+      "por_que": "El enrutado con rutas privadas es un ejercicio típico de prueba técnica.",
+      "como": "Enseña tu componente o loader de ruta protegida y explica que la protección real está en el backend.",
+      "repregunta": "¿Qué pasa si el usuario recarga la página en una ruta privada?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "next": {
+      "nombre": "Next.js",
+      "texto": "En {proyecto}, ¿qué páginas renderizas en el servidor y cuáles en el cliente? ¿Por qué?",
+      "por_que": "Saber cuándo usar cada modo es la pregunta clave de Next.js.",
+      "como": "Explica SSR, SSG y CSR con ejemplos de tus páginas y el motivo (SEO, datos que cambian, interactividad).",
+      "repregunta": "¿Qué es la hidratación y qué error típico da?",
+      "probabilidad": 7,
+      "nivel": "medio"
+    },
+    "prisma|@prisma/client": {
+      "nombre": "Prisma",
+      "texto": "Usas Prisma. ¿Cómo cambias el esquema de la base de datos sin perder datos?",
+      "por_que": "Las migraciones y el ORM son terreno habitual de preguntas de backend en Node.",
+      "como": "Explica schema.prisma, prisma migrate y por qué no se edita una migración ya aplicada.",
+      "repregunta": "¿Cómo evitarías el problema N+1 con Prisma?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "mongoose": {
+      "nombre": "Mongoose",
+      "texto": "¿Por qué MongoDB con Mongoose en {proyecto}? ¿Qué relaciones tienes y cómo las modelas?",
+      "por_que": "Elegir documental frente a relacional es una decisión que tienes que saber defender.",
+      "como": "Explica tus esquemas, si embebes o referencias documentos y por qué, y qué perderías frente a SQL.",
+      "repregunta": "¿Cómo garantizas que un correo no se repita?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "sequelize|typeorm": {
+      "nombre": "ORM de Node",
+      "texto": "Usas {libreria}. ¿Qué SQL genera una de tus consultas con relaciones y cómo lo verías?",
+      "por_que": "Entender el SQL que hay debajo del ORM es lo que se evalúa.",
+      "como": "Activa el log de consultas y enseña un ejemplo; explica eager y lazy loading.",
+      "repregunta": "¿Cuándo escribirías SQL a mano en vez de usar el ORM?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "jsonwebtoken|pyjwt|jjwt.*": {
+      "nombre": "JWT",
+      "texto": "¿Qué firma tus JWT en {proyecto} y dónde guardas el secreto?",
+      "por_que": "El secreto de firma mal guardado anula toda la seguridad.",
+      "como": "Explica la firma (HS256 o RS256), que el secreto va en variables de entorno y la caducidad.",
+      "repregunta": "¿Qué pasa si se filtra el secreto?",
+      "probabilidad": 7,
+      "nivel": "medio"
+    },
+    "bcrypt|bcryptjs|passlib|argon2.*": {
+      "nombre": "hash de contraseñas",
+      "texto": "Usas {libreria}. ¿Qué es el factor de coste y qué valor usas?",
+      "por_que": "Saber configurar el hash de contraseñas demuestra que no lo has copiado sin más.",
+      "como": "Explica que el coste hace el hash lento a propósito para frenar ataques de fuerza bruta, y el equilibrio con el tiempo de inicio de sesión.",
+      "repregunta": "¿Por qué no MD5 o SHA-256 a secas?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "express-validator|zod|joi|yup|class-validator": {
+      "nombre": "validación",
+      "texto": "Validas con {libreria}. ¿Dónde están tus esquemas y qué responde la API cuando algo no es válido?",
+      "por_que": "La validación consistente es señal de una API cuidada.",
+      "como": "Enseña un esquema y la respuesta de error; explica si compartes esquemas entre frontend y backend.",
+      "repregunta": "¿Qué validarías también en la base de datos?",
+      "probabilidad": 5,
+      "nivel": "basico"
+    },
+    "cors": {
+      "nombre": "CORS",
+      "texto": "¿Qué es CORS y qué orígenes permites en {proyecto}?",
+      "por_que": "CORS es el error que todo el mundo encuentra al unir frontend y backend; te preguntarán si lo entiendes o solo lo «desactivaste».",
+      "como": "Explica la política del mismo origen, la petición previa (preflight) y por qué no conviene permitir «*» con credenciales.",
+      "repregunta": "¿CORS protege tu API de un script en otro servidor?",
+      "probabilidad": 6,
+      "nivel": "basico"
+    },
+    "helmet": {
+      "nombre": "Helmet",
+      "texto": "¿Qué cabeceras pone Helmet en {proyecto} y contra qué protegen?",
+      "por_que": "Conocer las cabeceras de seguridad es un plus en un perfil junior.",
+      "como": "Nombra dos o tres (Content-Security-Policy, X-Frame-Options, HSTS) y el ataque que frenan.",
+      "repregunta": "",
+      "probabilidad": 4,
+      "nivel": "basico"
+    },
+    "socket\\.io|socket\\.io-client|ws": {
+      "nombre": "WebSockets",
+      "texto": "Usas {libreria}. ¿Por qué tiempo real con sockets y no consultar cada pocos segundos?",
+      "por_que": "El tiempo real añade complejidad; quieren ver que lo justificas.",
+      "como": "Explica el caso de uso, cómo identificas al usuario en el socket y qué pasa si se cae la conexión.",
+      "repregunta": "¿Cómo escalarías con dos instancias del servidor?",
+      "probabilidad": 6,
+      "nivel": "reto"
+    },
+    "jest|vitest": {
+      "nombre": "tests de JavaScript",
+      "texto": "¿Qué tipo de tests haces con {libreria} en {proyecto} y qué dejas sin probar?",
+      "por_que": "La estrategia de tests importa más que el número.",
+      "como": "Distingue unitarios, de componentes y de extremo a extremo con ejemplos tuyos; di qué no pruebas y por qué.",
+      "repregunta": "¿Cómo pruebas un componente que llama a una API?",
+      "probabilidad": 6,
+      "nivel": "basico"
+    },
+    "@testing-library/react": {
+      "nombre": "Testing Library",
+      "texto": "Con Testing Library, ¿por qué buscas elementos por su rol o su texto y no por clases CSS?",
+      "por_que": "Es la filosofía de la librería y se pregunta en entrevistas de React.",
+      "como": "Explica que pruebas lo que ve el usuario y que así los tests no se rompen al cambiar estilos; además ayuda a la accesibilidad.",
+      "repregunta": "",
+      "probabilidad": 5,
+      "nivel": "medio"
+    },
+    "cypress|@playwright/test|playwright": {
+      "nombre": "tests de extremo a extremo",
+      "texto": "Tienes tests de extremo a extremo con {libreria}. ¿Qué flujo cubren y cómo evitas que fallen de forma intermitente?",
+      "por_que": "Los tests E2E son caros y frágiles; quieren ver que sabes usarlos con cabeza.",
+      "como": "Explica el flujo crítico que pruebas, los datos de prueba y las esperas por elementos en lugar de esperas fijas.",
+      "repregunta": "¿Los ejecutas en CI? ¿Cuánto tardan?",
+      "probabilidad": 6,
+      "nivel": "reto"
+    },
+    "eslint|prettier": {
+      "nombre": "calidad de código",
+      "texto": "Usas {libreria}. ¿Qué reglas te han hecho cambiar algo y cuándo se ejecutan?",
+      "por_que": "Las herramientas de calidad solo sirven si están en el flujo de trabajo.",
+      "como": "Di si se ejecutan al guardar, en un hook antes del commit o en CI, y alguna regla que te haya evitado un fallo.",
+      "repregunta": "",
+      "probabilidad": 4,
+      "nivel": "basico"
+    },
+    "tailwindcss": {
+      "nombre": "Tailwind CSS",
+      "texto": "¿Por qué Tailwind en {proyecto}? ¿Cómo evitas repetir las mismas clases en muchos sitios?",
+      "por_que": "Tailwind divide opiniones; te preguntarán si sabes mantenerlo ordenado.",
+      "como": "Habla de componentes reutilizables, @apply con moderación y el tema configurado.",
+      "repregunta": "¿Qué harías para que la interfaz sea accesible además de bonita?",
+      "probabilidad": 4,
+      "nivel": "basico"
+    },
+    "djangorestframework": {
+      "nombre": "Django REST Framework",
+      "texto": "¿Qué hace un serializer en tu API de Django REST Framework y dónde validas?",
+      "por_que": "Los serializers son el centro de DRF.",
+      "como": "Explica la conversión entre modelo y JSON y la validación por campo y de objeto.",
+      "repregunta": "¿Qué son los ViewSets y cuándo no los usarías?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "celery": {
+      "nombre": "Celery",
+      "texto": "¿Qué tareas mandas a Celery en {proyecto} y qué pasa si una falla?",
+      "por_que": "El trabajo en segundo plano trae reintentos e idempotencia.",
+      "como": "Explica el broker, los reintentos y por qué la tarea debe poder repetirse sin efectos dobles.",
+      "repregunta": "¿Cómo sabrías que una tarea lleva horas atascada?",
+      "probabilidad": 6,
+      "nivel": "reto"
+    },
+    "sqlalchemy": {
+      "nombre": "SQLAlchemy",
+      "texto": "Usas SQLAlchemy. ¿Cómo gestionas la sesión y cuándo haces commit?",
+      "por_que": "La gestión de la sesión es la fuente más común de fallos con SQLAlchemy.",
+      "como": "Explica el ciclo de vida de la sesión por petición y el rollback si algo falla.",
+      "repregunta": "¿Cómo ves el SQL que genera?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "pydantic": {
+      "nombre": "Pydantic",
+      "texto": "¿Qué te da Pydantic en {proyecto} además de validar tipos?",
+      "por_que": "Pydantic es central en FastAPI; preguntan por él para ver si entiendes el flujo de datos.",
+      "como": "Habla de conversión de tipos, validadores propios, esquemas de entrada y salida separados y la documentación automática.",
+      "repregunta": "",
+      "probabilidad": 5,
+      "nivel": "medio"
+    },
+    "pandas": {
+      "nombre": "pandas",
+      "texto": "En {proyecto} usas pandas. ¿Cómo tratas los datos que faltan o están mal?",
+      "por_que": "La limpieza de datos es el trabajo real de cualquier puesto de datos.",
+      "como": "Explica cómo los detectas, qué decides (eliminar, rellenar, marcar) y por qué.",
+      "repregunta": "¿Qué harías si el archivo no cabe en memoria?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "retrofit|okhttp": {
+      "nombre": "Retrofit",
+      "texto": "¿Cómo llamas a la API desde la app con {libreria} y qué pasa si no hay conexión?",
+      "por_que": "El manejo de red y errores es la pregunta clave en Android.",
+      "como": "Explica las corrutinas o callbacks, el manejo de errores y qué ve el usuario sin conexión.",
+      "repregunta": "¿Dónde guardarías los datos para que la app funcione sin red?",
+      "probabilidad": 6,
+      "nivel": "medio"
+    },
+    "room-runtime|room-ktx": {
+      "nombre": "Room",
+      "texto": "Usas Room. ¿Cómo cambias el esquema de la base de datos local sin borrar los datos del usuario?",
+      "por_que": "Las migraciones locales son un clásico en entrevistas Android.",
+      "como": "Explica las migraciones de Room y qué pasa si falta una.",
+      "repregunta": "",
+      "probabilidad": 5,
+      "nivel": "medio"
+    },
+    "hilt-android|dagger": {
+      "nombre": "inyección de dependencias",
+      "texto": "¿Qué te aporta {libreria} en {proyecto} frente a crear los objetos a mano?",
+      "por_que": "La inyección de dependencias es pregunta habitual en Android y backend.",
+      "como": "Habla de pruebas (cambiar implementaciones), ciclo de vida de los objetos y desacoplamiento.",
+      "repregunta": "",
+      "probabilidad": 5,
+      "nivel": "reto"
+    },
+    "@angular/forms": {
+      "nombre": "formularios de Angular",
+      "texto": "¿Usas formularios reactivos o de plantilla en {proyecto}? ¿Por qué?",
+      "por_que": "Es una de las preguntas de Angular más frecuentes.",
+      "como": "Explica la diferencia, cuál usaste y cómo validas un campo que depende de otro.",
+      "repregunta": "",
+      "probabilidad": 5,
+      "nivel": "medio"
+    },
+    "rxjs": {
+      "nombre": "RxJS",
+      "texto": "¿Qué diferencia hay entre switchMap, mergeMap y concatMap? ¿Cuál usas en {proyecto} y dónde?",
+      "por_que": "RxJS es lo que más cuesta de Angular; esta pregunta es casi fija.",
+      "como": "Pon un ejemplo de tu código (una búsqueda que cancela la anterior es switchMap) y cómo te desuscribes.",
+      "repregunta": "¿Cómo evitas fugas de memoria con las suscripciones?",
+      "probabilidad": 7,
+      "nivel": "reto"
+    }
+  },
+  "revision": {
+    "sql-concatenado": {
+      "gravedad": "alta",
+      "titulo": "Consulta SQL hecha juntando texto",
+      "como": "Usa consultas con parámetros (? o :nombre) o el ORM. Juntar texto con datos de fuera permite inyección SQL."
+    },
+    "contrasenas-sin-hash": {
+      "gravedad": "alta",
+      "titulo": "Contraseñas sin hash",
+      "como": "Guárdalas con bcrypt o Argon2 (en Spring, BCryptPasswordEncoder; en Node, bcrypt; en Django, ya lo hace make_password)."
+    },
+    "captura-vacia": {
+      "gravedad": "media",
+      "titulo": "Excepción capturada que no hace nada",
+      "como": "Deja que el error suba a un manejador común, regístralo con contexto o devuelve un error claro. Un catch vacío esconde fallos."
+    },
+    "consulta-en-bucle": {
+      "gravedad": "media",
+      "titulo": "Consulta dentro de un bucle (N+1)",
+      "como": "Trae todo en una consulta (IN, JOIN o fetch join) antes del bucle. Con 1.000 elementos son 1.000 consultas."
+    },
+    "efecto-sin-limpieza": {
+      "gravedad": "media",
+      "titulo": "Petición en un useEffect sin cancelar",
+      "como": "Devuelve una función de limpieza con AbortController (o una bandera) para que una respuesta tardía no pise el estado."
+    },
+    "token-en-localstorage": {
+      "gravedad": "media",
+      "titulo": "Token de sesión en localStorage",
+      "como": "Cualquier script de la página puede leerlo. Si puedes, usa una cookie httpOnly y Secure; si no, explica por qué en el README."
+    },
+    "sin-validacion": {
+      "gravedad": "media",
+      "titulo": "La API no valida lo que recibe",
+      "como": "Valida cada entrada con {validacion} y responde 400 con un mensaje útil."
+    },
+    "localhost": {
+      "gravedad": "baja",
+      "titulo": "Dirección local escrita en el código",
+      "como": "Llévala a una variable de entorno o a la configuración de cada entorno: en producción no hay localhost."
+    },
+    "funcion-larga": {
+      "gravedad": "baja",
+      "titulo": "Función demasiado larga",
+      "como": "Pártela en funciones con nombre que digan qué hacen. Escribe antes un test que la cubra para no romper nada."
+    },
+    "todo": {
+      "gravedad": "baja",
+      "titulo": "Comentario pendiente (TODO/FIXME)",
+      "como": "Resuélvelo o conviértelo en una issue de GitHub y borra el comentario: el revisor lo lee como trabajo a medias."
+    }
+  },
+  "max_revision": 8
+}

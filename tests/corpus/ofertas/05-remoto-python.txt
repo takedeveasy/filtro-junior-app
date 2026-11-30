@@ -1,0 +1,19 @@
+Backend Developer Python (Junior/Mid) — Aurora Datos, 100% remoto
+
+Aurora Datos desarrolla herramientas de análisis para logística. Equipo distribuido por toda España.
+
+Requisitos mínimos:
+- 1 año de experiencia con Python
+- Django o FastAPI
+- PostgreSQL
+- Control de versiones con Git
+
+Se valorará:
+- Docker y despliegue en AWS
+- Redis o RabbitMQ
+- Inglés (B1 o superior)
+
+Ofrecemos:
+- Salario entre 30.000 y 36.000 € brutos/año según experiencia
+- Trabajo 100% remoto, con horario flexible
+- Presupuesto anual de formación

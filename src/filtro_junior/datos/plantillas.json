@@ -1,0 +1,70 @@
+{
+  "descripcion": "Lo que enseña la pantalla Plantillas de cada archivo de plantillas/. Los CV se generan con scripts/plantillas.py.",
+  "archivos": {
+    "Nombre-Apellido-CV-FP.pdf": {
+      "titulo": "CV de FP (DAW o DAM)",
+      "orden": 1,
+      "descripcion": "Para ver cómo queda un CV que pasa el filtro: perfil, dos proyectos con cifras, habilidades agrupadas, prácticas y formación en una página."
+    },
+    "Nombre-Apellido-CV-grado.pdf": {
+      "titulo": "CV de grado universitario",
+      "orden": 2,
+      "descripcion": "Con el TFG como proyecto principal, una mejora medida y la experiencia de investigación o docencia."
+    },
+    "Nombre-Apellido-CV-bootcamp.pdf": {
+      "titulo": "CV de bootcamp o reconversión",
+      "orden": 3,
+      "descripcion": "Convierte la experiencia anterior en un punto fuerte: logros con cifras y un proyecto nacido de un problema real."
+    },
+    "First-Last-CV-english.pdf": {
+      "titulo": "CV en inglés",
+      "orden": 4,
+      "descripcion": "Para empresas internacionales o remotas: los mismos apartados con los títulos que esperan los ATS en inglés."
+    },
+    "Nombre-Apellido-CV-FP.docx": {
+      "titulo": "CV de FP (DAW o DAM)",
+      "orden": 11,
+      "descripcion": "Edítalo en Word, LibreOffice o Google Docs: estilos de título reales, viñetas de verdad y enlaces que funcionan."
+    },
+    "Nombre-Apellido-CV-grado.docx": {
+      "titulo": "CV de grado universitario",
+      "orden": 12,
+      "descripcion": "El TFG arriba, con su enlace y sus cifras; después experiencia, formación, certificaciones e idiomas."
+    },
+    "Nombre-Apellido-CV-bootcamp.docx": {
+      "titulo": "CV de bootcamp o reconversión",
+      "orden": 13,
+      "descripcion": "La versión editable para quien viene de otro sector: tus años anteriores cuentan, escritos como logros."
+    },
+    "First-Last-CV-english.docx": {
+      "titulo": "CV en inglés",
+      "orden": 14,
+      "descripcion": "La versión editable en inglés. Guárdalo como First-Last-CV.pdf con tu nombre."
+    },
+    "carta-presentacion.md": {
+      "titulo": "Carta de presentación",
+      "orden": 21,
+      "descripcion": "Estructura de 4 párrafos y tres ejemplos (oferta, candidatura espontánea y cambio de sector), con la lista de comprobación antes de enviarla."
+    },
+    "linkedin.md": {
+      "titulo": "Textos para LinkedIn",
+      "orden": 22,
+      "descripcion": "Titular, «Acerca de» y experiencia con fórmulas y ejemplos por perfil, listos para adaptar y copiar."
+    },
+    "README-por-tipo-de-proyecto.md": {
+      "titulo": "README según tu tipo de proyecto",
+      "orden": 25,
+      "descripcion": "Esqueleto de README para web, app móvil, datos, infraestructura, escritorio y videojuegos: qué prueba enseñar en cada uno."
+    },
+    "mensajes.md": {
+      "titulo": "Mensajes de seguimiento",
+      "orden": 23,
+      "descripcion": "Mensajes, en español y en inglés, para enviar y seguir tu candidatura: cuando te escriben, no te contestan, te rechazan o llega una oferta."
+    },
+    "Nombre-Apellido-CV.tex": {
+      "titulo": "CV en LaTeX",
+      "orden": 24,
+      "descripcion": "La plantilla de FP para Overleaf o pdflatex, si prefieres LaTeX a Word."
+    }
+  }
+}

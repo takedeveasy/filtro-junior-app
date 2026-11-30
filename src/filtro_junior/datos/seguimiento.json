@@ -1,0 +1,211 @@
+{
+  "descripcion": "Estados de una candidatura, plazos de «Esta semana» y qué mensaje toca. Los plazos se cuentan en días desde la fecha de «actualizado» (o de «fecha» si está vacía).",
+  "estados": {
+    "por-enviar": "Por enviar",
+    "enviada": "Enviada",
+    "respuesta": "Con respuesta",
+    "entrevista": "Entrevista",
+    "prueba": "Prueba técnica",
+    "oferta": "Oferta",
+    "rechazada": "Rechazada",
+    "descartada": "Descartada"
+  },
+  "sinonimos": {
+    "por enviar": "por-enviar",
+    "pendiente": "por-enviar",
+    "enviado": "enviada",
+    "enviada": "enviada",
+    "respondida": "respuesta",
+    "con respuesta": "respuesta",
+    "respuesta": "respuesta",
+    "entrevista": "entrevista",
+    "prueba": "prueba",
+    "prueba tecnica": "prueba",
+    "oferta": "oferta",
+    "rechazado": "rechazada",
+    "rechazada": "rechazada",
+    "descartado": "descartada",
+    "descartada": "descartada"
+  },
+  "cuentan_como_enviadas": [
+    "enviada",
+    "respuesta",
+    "entrevista",
+    "prueba",
+    "oferta",
+    "rechazada"
+  ],
+  "cuentan_como_respuesta": [
+    "respuesta",
+    "entrevista",
+    "prueba",
+    "oferta",
+    "rechazada"
+  ],
+  "minimo_embudo": 10,
+  "frase_sin_embudo": "Con 10 candidaturas ya podrás ver qué canal te responde más.",
+  "reglas": [
+    {
+      "id": "seguimiento",
+      "estado": "enviada",
+      "dias_minimo": 7,
+      "accion": "Haz un seguimiento",
+      "mensajes": [
+        11
+      ],
+      "explicacion": "Llevas {dias} días sin noticias. Un mensaje corto y educado suele desatascar la candidatura.",
+      "vencida": true
+    },
+    {
+      "id": "seguimiento-final",
+      "estado": "enviada",
+      "requiere_hecho": "seguimiento",
+      "dias_desde_hecho": 7,
+      "accion": "Haz el último seguimiento",
+      "mensajes": [
+        13
+      ],
+      "explicacion": "Hace {dias} días que la enviaste y ya hiciste un primer seguimiento. Un último mensaje, más breve y sin presión, cierra el asunto.",
+      "vencida": true
+    },
+    {
+      "id": "cerrar",
+      "estado": "enviada",
+      "requiere_hecho": "seguimiento-final",
+      "dias_desde_hecho": 7,
+      "accion": "Dala por cerrada",
+      "mensajes": [],
+      "pasa_a": "descartada",
+      "boton": "Pasarla a descartada",
+      "explicacion": "Han pasado dos seguimientos sin respuesta ({dias} días en total): pásala a «descartada» y dedica el tiempo a otras candidaturas.",
+      "vencida": false
+    },
+    {
+      "id": "agradecer",
+      "estado": "entrevista",
+      "dias_maximo": 1,
+      "accion": "Agradece la entrevista",
+      "mensajes": [
+        6
+      ],
+      "explicacion": "Escribe hoy: agradece y completa en una frase lo que te hubiera gustado responder mejor.",
+      "vencida": false
+    },
+    {
+      "id": "prueba",
+      "estado": "prueba",
+      "dias_minimo": 5,
+      "accion": "Pregunta por la prueba",
+      "mensajes": [
+        5
+      ],
+      "explicacion": "Hace {dias} días de la prueba técnica: confirma que la han recibido y ofrécete a repasarla.",
+      "vencida": true
+    },
+    {
+      "id": "feedback",
+      "estado": "rechazada",
+      "dias_maximo": 3,
+      "accion": "Pide feedback",
+      "mensajes": [
+        7
+      ],
+      "explicacion": "Un rechazo reciente es el mejor momento para pedir en qué mejorar, sin cerrar la puerta.",
+      "vencida": false
+    },
+    {
+      "id": "oferta",
+      "estado": "oferta",
+      "accion": "Decide o pide plazo",
+      "mensajes": [
+        9,
+        10
+      ],
+      "explicacion": "Tienes una oferta: pide las condiciones por escrito y un plazo razonable, o recházala sin cerrar la puerta.",
+      "vencida": false
+    },
+    {
+      "id": "enviar",
+      "estado": "por-enviar",
+      "accion": "Envíala o descártala",
+      "mensajes": [],
+      "explicacion": "Tienes esta candidatura sin enviar. Envíala esta semana o descártala para no acumular pendientes.",
+      "vencida": false,
+      "pasa_a": "enviada",
+      "boton": "Ya la he enviado",
+      "mensaje_de_envio": true
+    }
+  ],
+  "mensajes_por_estado": {
+    "por-enviar": [
+      3
+    ],
+    "enviada": [
+      11
+    ],
+    "respuesta": [
+      1,
+      2
+    ],
+    "entrevista": [
+      6
+    ],
+    "prueba": [
+      5
+    ],
+    "oferta": [
+      9,
+      10
+    ],
+    "rechazada": [
+      7
+    ],
+    "descartada": []
+  },
+  "mensaje_por_estado_nota": {
+    "por-enviar": "Si escribes sin oferta publicada, toca la candidatura espontánea; si es a una oferta, la nota que la acompaña.",
+    "descartada": "Una candidatura descartada no necesita mensaje."
+  },
+  "canal_espontanea": "espontánea",
+  "canales_sugeridos": [
+    "espontánea",
+    "LinkedIn",
+    "portal de empleo",
+    "correo",
+    "web de la empresa",
+    "recomendación",
+    "GitHub"
+  ],
+  "mensaje_oferta": 12,
+  "boton_hecho": {
+    "con_mensaje": "Ya lo he enviado",
+    "sin_mensaje": "Ya está hecho"
+  },
+  "diagnostico": {
+    "min_respuestas_sin_entrevista": 3,
+    "estados_de_avance": [
+      "entrevista",
+      "prueba",
+      "oferta"
+    ],
+    "min_por_canal": 3,
+    "diferencia_canal": 20,
+    "encaje_bajo": 50,
+    "textos": {
+      "sin-respuestas": {
+        "titulo": "Nadie te ha respondido todavía",
+        "texto": "Has enviado {enviadas} candidaturas y ninguna ha tenido respuesta. Con tantas, rara vez es mala suerte: lo más probable es que falle el CV o que te presentes a puestos más exigentes de lo que demuestras. Revisa tu CV en la pantalla Mi CV.",
+        "encaje_bajo": " El encaje medio de las ofertas que has guardado es del {encaje} %: busca ofertas que se parezcan más a lo que ya demuestras, o demuestra primero lo que piden.",
+        "encaje_alto": " El encaje medio de las ofertas que has guardado es del {encaje} %, así que no parece un problema de a qué te presentas: mira el CV (que se lea bien y enseñe proyectos con cifras) y el mensaje con el que lo envías."
+      },
+      "sin-entrevistas": {
+        "titulo": "Te contestan, pero no llegas a entrevista",
+        "texto": "{respuestas} empresas te han respondido y ninguna te ha llamado a entrevista o prueba. Prepara la primera llamada: ten a mano tu presentación de dos minutos, las preguntas que más te harán sobre tu proyecto (pantalla Entrevista) y un par de preguntas tuyas."
+      },
+      "canal": {
+        "titulo": "Un canal te funciona mejor",
+        "texto": "Por {mejor} responde el {tasa_mejor} % de tus candidaturas, frente al {tasa_peor} % por {peor}. Dedica más tiempo a {mejor} y menos a {peor}."
+      }
+    }
+  }
+}

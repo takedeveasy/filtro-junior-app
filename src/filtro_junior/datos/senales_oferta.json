@@ -1,0 +1,213 @@
+{
+  "descripcion": "Señales de la radiografía de una oferta. Cada una tiene tipo (alerta, info o positiva), una explicación de dos líneas como máximo y una pregunta para hacer en la entrevista.",
+  "tipos": {
+    "alerta": "Alerta",
+    "info": "Para tener en cuenta",
+    "positiva": "Buena señal"
+  },
+  "cifra_euros": "\\d[\\d.,]*\\s*(?:k\\s*)?(?:€|euros?\\b|eur\\b)|€\\s*\\d|\\b\\d{2,3}\\s?k\\b",
+  "rango_euros": "(?:entre\\s+)?\\d[\\d.,]*\\s*(?:k\\s*)?(?:€|euros?|eur)?\\s*(?:-|–|—|a|y|hasta)\\s*\\d[\\d.,]*\\s*(?:k\\s*)?(?:€|euros?\\b|eur\\b)|\\b\\d{2,3}\\s?k\\s*(?:-|–|—|a|y)\\s*\\d{2,3}\\s?k\\b",
+  "experiencia_minima": 2,
+  "senales": [
+    {
+      "id": "consultora",
+      "tipo": "info",
+      "titulo": "Consultora u outsourcing",
+      "detector": "patrones",
+      "patrones": [
+        "proyectos?\\s+en\\s+cliente",
+        "cliente\\s+final",
+        "incorporaci[oó]n\\s+a\\s+proyectos?",
+        "banquillo",
+        "\\boutsourcing\\b",
+        "consultora\\s+tecnol[oó]gica",
+        "en\\s+las\\s+instalaciones\\s+del\\s+cliente",
+        "proyectos?\\s+para\\s+(?:nuestros\\s+)?clientes",
+        "\\bit\\s+consulting\\b",
+        "client\\s+projects?"
+      ],
+      "explicacion": "Trabajarías en proyectos de los clientes de la empresa y, a menudo, cambiarías de proyecto y de stack. Es una buena escuela, pero el día a día depende del cliente que te toque.",
+      "pregunta": "¿En qué proyecto y con qué stack empezaría, y cada cuánto se cambia de proyecto? ¿Hay periodo en el banquillo y qué hago en ese tiempo?"
+    },
+    {
+      "id": "junior-experiencia",
+      "tipo": "alerta",
+      "titulo": "Junior que pide experiencia",
+      "detector": "junior-experiencia",
+      "explicacion": "La oferta dice junior pero pide 2 años o más de experiencia. Suele ser un puesto mal definido o un semi-senior con sueldo de junior.",
+      "pregunta": "Si me incorporo sin esa experiencia, ¿quién me acompaña los primeros meses y qué se espera de mí al cabo de seis?"
+    },
+    {
+      "id": "experiencia-alta",
+      "tipo": "alerta",
+      "titulo": "Pide experiencia que un junior no tiene",
+      "detector": "experiencia-alta",
+      "explicacion": "La oferta exige 3 años o más de experiencia. Para un junior sin experiencia laboral es un puesto de otro nivel: solo merece la pena si te interesa de verdad y lo cuentas.",
+      "pregunta": "¿Se valora experiencia en proyectos propios o prácticas, o hace falta experiencia laboral? ¿Hay opción de entrar como junior?"
+    },
+    {
+      "id": "salario-sin-banda",
+      "tipo": "alerta",
+      "titulo": "Salario sin banda",
+      "detector": "salario-sin-banda",
+      "patrones": [
+        "salario\\s*:?\\s*competitivo",
+        "seg[uú]n\\s+val[ií]a",
+        "a\\s+convenir",
+        "salario\\s+a\\s+negociar",
+        "seg[uú]n\\s+(?:tu\\s+)?experiencia",
+        "dependiendo\\s+de\\s+(?:tu\\s+|la\\s+)?experiencia",
+        "retribuci[oó]n\\s+(?:competitiva|a\\s+convenir)",
+        "competitive\\s+(?:salary|pay)",
+        "salary\\s+(?:negotiable|depending)",
+        "sueldo\\s*:?\\s*(?:a\\s+(?:negociar|convenir)|competitivo|seg[uú]n)",
+        "depending\\s+on\\s+experience",
+        "(?-i:\\bDOE\\b)"
+      ],
+      "explicacion": "No hay ninguna cifra en euros. Sin banda publicada no puedes saber si el puesto encaja con lo que necesitas antes de dedicarle tiempo.",
+      "pregunta": "¿Cuál es la banda salarial del puesto para mi nivel? ¿Me la puedes indicar antes de seguir con el proceso?"
+    },
+    {
+      "id": "obra-y-servicio",
+      "tipo": "alerta",
+      "titulo": "Contrato por obra y servicio",
+      "detector": "patrones",
+      "patrones": [
+        "obra\\s+(?:y|o)\\s+servicio"
+      ],
+      "explicacion": "Esa modalidad se eliminó con la reforma laboral de 2022. La oferta es antigua o está poco cuidada: confirma qué contrato te ofrecen realmente.",
+      "pregunta": "¿Qué tipo de contrato es exactamente (indefinido, fijo discontinuo, temporal por circunstancias de la producción) y cuál es su duración?"
+    },
+    {
+      "id": "practicas",
+      "tipo": "info",
+      "titulo": "Prácticas o beca",
+      "detector": "patrones",
+      "patrones": [
+        "pr[aá]cticas\\s+(?:curriculares|extracurriculares|remuneradas|no\\s+laborales|formativas|profesionales|en\\s+empresa)",
+        "(?:oferta|plazas?|programa|convenio)\\s+de\\s+pr[aá]cticas",
+        "\\bbeca(?:s|rio|ria|rios|rias)?\\b",
+        "\\binternship\\b",
+        "\\bfct\\b",
+        "\\bfp\\s+dual\\b",
+        "pr[aá]cticas\\s*\\(\\s*(?:fct|fp|dual)"
+      ],
+      "excluir": [
+        "matr[ií]cula",
+        "empleo\\s+garantizado",
+        "curso\\s+de\\s+pago",
+        "precio\\s+del\\s+curso"
+      ],
+      "explicacion": "Es una plaza de prácticas o beca, no un empleo. Comprueba el convenio con tu centro, la duración y la ayuda económica.",
+      "pregunta": "¿Hay ayuda económica y de cuánto? ¿Existe la posibilidad real de contratación al terminar las prácticas y con qué porcentaje de casos?"
+    },
+    {
+      "id": "viajar",
+      "tipo": "info",
+      "titulo": "Disponibilidad para viajar",
+      "detector": "patrones",
+      "patrones": [
+        "disponibilidad\\s+(?:total\\s+)?para\\s+(?:viajar|desplazarse)",
+        "desplazamientos?(?!\\s+(?:al|a\\s+la|hasta)\\s+(?:trabajo|oficina|puesto))",
+        "\\bviajes\\s+(?:frecuentes|puntuales|ocasionales)",
+        "willing\\s+to\\s+travel",
+        "travel\\s+(?:required|availability)"
+      ],
+      "explicacion": "El puesto implica desplazarte, quizá a las oficinas del cliente. Pregunta cuánto y con qué compensación.",
+      "pregunta": "¿Con qué frecuencia habría que viajar o desplazarse y quién paga los gastos y el tiempo del desplazamiento?"
+    },
+    {
+      "id": "idioma-exigido",
+      "tipo": "info",
+      "titulo": "Pide un nivel de inglés",
+      "detector": "patrones",
+      "patrones": [
+        "ingl[eé]s\\s+(?:nivel\\s+)?(?:b2|c1|c2|avanzado|fluido)",
+        "\b(?:b2|c1|c2)\\s+(?:de\\s+)?ingl[eé]s",
+        "english\\s+(?:level\\s+)?(?:b2|c1|c2)",
+        "fluent\\s+english",
+        "ingl[eé]s\\s+fluid[oa]"
+      ],
+      "explicacion": "La oferta fija un nivel de inglés. Compáralo con el que puedes acreditar (certificado o prueba) antes de descartarla.",
+      "pregunta": "¿Qué parte del trabajo es en inglés (reuniones, documentación, clientes) y cómo evaluáis el nivel?"
+    },
+    {
+      "id": "titulacion",
+      "tipo": "info",
+      "titulo": "Pide una titulación",
+      "detector": "patrones",
+      "patrones": [
+        "\b(?:grado|ingenier[ií]a|licenciatura|m[aá]ster)\\s+en\b",
+        "ciclo\\s+(?:formativo\\s+)?(?:de\\s+)?grado\\s+superior",
+        "titulaci[oó]n\\s+(?:en|de|universitaria)",
+        "bachelor(?:'s)?\\s+degree|degree\\s+in"
+      ],
+      "explicacion": "La oferta menciona una titulación. Mira si es imprescindible o «o similar»: muchas aceptan un ciclo, un bootcamp o proyectos propios.",
+      "pregunta": "¿La titulación es imprescindible o se valora igual la formación equivalente y los proyectos?"
+    },
+    {
+      "id": "banda-salarial",
+      "tipo": "positiva",
+      "titulo": "Banda salarial publicada",
+      "detector": "banda-salarial",
+      "explicacion": "La oferta publica una banda salarial en euros. Es señal de una empresa transparente y te permite decidir con datos.",
+      "pregunta": "¿Dónde dentro de esa banda se sitúa el puesto para mi perfil y cómo se revisa el sueldo después?"
+    },
+    {
+      "id": "teletrabajo",
+      "tipo": "positiva",
+      "titulo": "Teletrabajo o híbrido",
+      "detector": "patrones",
+      "patrones": [
+        "\\bteletrabajo\\b",
+        "\\bremot[oa]\\b",
+        "h[ií]brid[oa]",
+        "\\bremote\\b",
+        "\\bhybrid\\b",
+        "trabajo\\s+a\\s+distancia"
+      ],
+      "excluir": [
+        "sin\\s+teletrabajo",
+        "no\\s+(?:hay|ofrecemos|se\\s+ofrece)\\s+teletrabajo",
+        "100\\s*%\\s*presencial",
+        "presencial\\s+100\\s*%",
+        "no\\s+remot[oa]"
+      ],
+      "explicacion": "La oferta permite trabajar en remoto o en modo híbrido. Confirma cuántos días de oficina y si hay que vivir cerca.",
+      "pregunta": "¿Cuántos días a la semana hay que ir a la oficina y se exige vivir cerca de ella?",
+      "explicacion_remoto": "La oferta es en remoto. Confirma si hay que desplazarse alguna vez (onboarding, reuniones) y en qué zona horaria o país hay que residir.",
+      "pregunta_remoto": "¿Hay que ir a la oficina alguna vez (por ejemplo al empezar) y se exige residir en un país o zona horaria concreta?",
+      "remoto_total": "100\\s*%\\s*remot|totalmente\\s+remot|full[\\s-]?remote|fully\\s+remote|remote[\\s-]first|trabajo\\s+remoto\\b(?!.*h[ií]brid)|\\bremoto\\b(?!.*h[ií]brid)",
+      "titulo_remoto": "Trabajo en remoto"
+    },
+    {
+      "id": "formacion",
+      "tipo": "positiva",
+      "titulo": "Formación o mentoring",
+      "detector": "patrones",
+      "patrones": [
+        "\\bmentor\\w*",
+        "formaci[oó]n\\s+(?:a\\s+cargo|pagada|financiada|continua|interna|incluida)",
+        "plan\\s+de\\s+(?:carrera|formaci[oó]n)",
+        "\\bonboarding\\b",
+        "learning\\s+budget",
+        "paid\\s+training"
+      ],
+      "explicacion": "Hablan de formación o de acompañamiento. Para un primer empleo es de lo más valioso: pregunta cómo se concreta.",
+      "pregunta": "¿Cómo es el acompañamiento los primeros meses: quién es mi mentor, cuánto tiempo dedica y qué presupuesto o tiempo de formación hay al año?"
+    },
+    {
+      "id": "jornada-intensiva",
+      "tipo": "positiva",
+      "titulo": "Jornada intensiva",
+      "detector": "patrones",
+      "patrones": [
+        "jornada\\s+intensiva",
+        "horario\\s+intensivo",
+        "intensive\\s+(?:hours|schedule|working\\s+day)"
+      ],
+      "explicacion": "Hay jornada intensiva. Pregunta en qué épocas del año y si se mantiene todo el año.",
+      "pregunta": "¿La jornada intensiva es todo el año o solo en verano, y a qué hora empieza y acaba la jornada normal?"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "portfolio": {
+    "descripcion": "Proyecto de portafolio: lo que mira un tech lead al revisar tu candidatura.",
+    "no_cuentan": {}
+  },
+  "empresa": {
+    "descripcion": "Repositorio de trabajo: no se piden demo pública, capturas ni licencia.",
+    "no_cuentan": {
+      "repo.demo": "la demo pública",
+      "repo.capturas": "las capturas",
+      "repo.licencia": "la licencia"
+    }
+  },
+  "libreria": {
+    "descripcion": "Librería o herramienta: se valora el paquete publicado en lugar de una web desplegada.",
+    "no_cuentan": {
+      "repo.capturas": "las capturas",
+      "repo.env-ejemplo": "el .env.example"
+    }
+  }
+}

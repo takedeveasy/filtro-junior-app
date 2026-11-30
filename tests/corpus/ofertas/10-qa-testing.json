@@ -1,0 +1,20 @@
+{
+  "nota": "QA, una sola cifra no es banda",
+  "imprescindibles": [
+    "Testing",
+    "Selenium",
+    "Cypress",
+    "Jira",
+    "Scrum/Agile"
+  ],
+  "deseables": [
+    "ISTQB",
+    "Playwright",
+    "SQL"
+  ],
+  "sin_clasificar": [],
+  "senales": [
+    "consultora",
+    "teletrabajo"
+  ]
+}

@@ -1,0 +1,22 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.env
+# Los repos de prueba del corpus llevan su .env a propósito: el filtro tiene que detectarlo (repo.env-versionado).
+!tests/corpus_agentes/**/.env
+filtro-*.html
+empresas.csv
+*.zip
+mi-candidatura/
+*.spec
+.ruff_cache/
+.pytest_cache/
+tests_e2e/salida/
+
+# Conjunto de oro: textos reales, no se suben (entrenamiento/oro/README.md)
+entrenamiento/oro/*.jsonl
+entrenamiento/oro/FUENTES*.md
+entrenamiento/oro/*.md
+!entrenamiento/oro/README.md

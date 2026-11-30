@@ -1,0 +1,754 @@
+{
+  "categorias_repo": [
+    {
+      "id": "impresion",
+      "nombre": "Primera impresión"
+    },
+    {
+      "id": "calidad",
+      "nombre": "Calidad del código"
+    },
+    {
+      "id": "ci",
+      "nombre": "CI y despliegue"
+    },
+    {
+      "id": "seguridad",
+      "nombre": "Seguridad"
+    },
+    {
+      "id": "git",
+      "nombre": "Historial de git"
+    },
+    {
+      "id": "docs",
+      "nombre": "Documentación técnica"
+    }
+  ],
+  "comprobaciones": {
+    "repo.readme": {
+      "categoria": "impresion",
+      "titulo": "Hay un README con contenido",
+      "peso": 4,
+      "por_que": "Es lo primero que abre un tech lead. Sin README, el repo parece un ejercicio abandonado.",
+      "como": "Completa (o crea) el README.md de la raíz: qué es el proyecto, cómo arrancarlo, stack y demo.",
+      "ejemplo": "Un README mínimo: «# [Tu proyecto]», dos frases de qué hace, «## Cómo ejecutarlo» con los comandos y «## Tecnologías» con tu stack.",
+      "gravedad": "alta",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.readme-que-es": {
+      "categoria": "impresion",
+      "titulo": "El README explica qué es y para qué sirve",
+      "peso": 3,
+      "por_que": "Quien revisa tiene 30 segundos. Si el primer párrafo no dice qué problema resuelve, pasa al siguiente candidato.",
+      "como": "Abre el README con un título y 2-3 frases: qué hace, para quién y qué lo hace interesante.",
+      "ejemplo": "«[Tu proyecto] permite a [quién lo usa] hacer [qué] y evita [qué problema]. Pensada para [usuarios] que hoy lo hacen [cómo].»",
+      "gravedad": "alta",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.readme-arrancar": {
+      "categoria": "impresion",
+      "titulo": "Explica cómo instalarlo y ejecutarlo",
+      "peso": 4,
+      "por_que": "Si no puede arrancarlo en 5 minutos, no lo va a probar. Y lo que no se prueba no suma.",
+      "como": "Añade una sección \"Cómo ejecutarlo\" con requisitos y los comandos exactos en un bloque de código.",
+      "ejemplo": "## Cómo ejecutarlo\n\n```bash\n<instalar las dependencias>\n<ejecutar el proyecto>\n```\n\nPon los comandos reales de tu stack.",
+      "gravedad": "alta",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.readme-stack": {
+      "categoria": "impresion",
+      "titulo": "Indica el stack y las tecnologías",
+      "peso": 2,
+      "por_que": "Filtra en segundos si encajas con la oferta. Si tiene que abrir los archivos del proyecto para saberlo, pierdes puntos.",
+      "como": "Añade una sección \"Tecnologías\" o \"Stack\" con lenguaje, framework, base de datos y despliegue.",
+      "ejemplo": "## Tecnologías\n\nLenguaje, framework, base de datos, herramienta de tests y dónde se despliega o se descarga.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.demo": {
+      "categoria": "impresion",
+      "titulo": "Tiene una demo desplegada enlazada",
+      "peso": 5,
+      "por_que": "Un enlace que funciona demuestra que sabes llevar algo a producción. Es de lo que más diferencia a un junior.",
+      "como": "Publica algo que se pueda probar sin instalar nada (una versión desplegada, una Release descargable, un GIF o un vídeo corto) y pon el enlace arriba del README.",
+      "ejemplo": "Arriba del README: «**Demo:** <enlace a la versión desplegada, a la Release o al vídeo>».",
+      "gravedad": "alta",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.capturas": {
+      "categoria": "impresion",
+      "titulo": "Muestra capturas o un GIF",
+      "peso": 2,
+      "por_que": "Una imagen le ahorra arrancar el proyecto para ver qué hace. Aumenta mucho la probabilidad de que siga leyendo.",
+      "como": "Añade 1-2 capturas o un GIF corto en el README (carpeta docs/ o assets/).",
+      "ejemplo": "Guarda una captura en docs/panel.png y enlázala en el README: «![Pantalla principal](docs/panel.png)».",
+      "gravedad": "baja",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.readme-plantilla": {
+      "categoria": "impresion",
+      "titulo": "El README no es el de la plantilla",
+      "peso": 2,
+      "por_que": "El README que genera Vite, Angular CLI o Spring Initializr grita «no he tocado nada». Es de los descartes más rápidos.",
+      "como": "Sustituye el texto de la plantilla por el tuyo: qué hace el proyecto, cómo arrancarlo, stack y demo. Borra HELP.md si lo generó Spring.",
+      "ejemplo": "Sustituye «This project was bootstrapped with Create React App» por un párrafo propio: qué hace tu proyecto y por qué lo construiste.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.tests": {
+      "categoria": "calidad",
+      "titulo": "Tiene tests automatizados",
+      "peso": 8,
+      "por_que": "Es la señal más clara de que verificas lo que haces, sobre todo si usas IA para escribir código.",
+      "como": "Añade tests de lo importante (lógica de negocio y casos límite) con el framework de tu stack.",
+      "ejemplo": "Empieza por la lógica que más duele si falla: un test que compruebe tu regla más importante (por ejemplo, que una operación no válida se rechaza).",
+      "gravedad": "alta",
+      "esfuerzo": "largo",
+      "critico": false
+    },
+    "repo.tests-comando": {
+      "categoria": "calidad",
+      "titulo": "Los tests se ejecutan con un comando estándar",
+      "peso": 3,
+      "por_que": "Quien revisa espera poder lanzar los tests con un solo comando, sin adivinar nada.",
+      "como": "Haz que los tests se ejecuten con un único comando estándar de tu stack.",
+      "ejemplo": "Anota en el README el comando exacto de tests de tu stack y comprueba que funciona en un clon limpio.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.linter": {
+      "categoria": "calidad",
+      "titulo": "Usa linter o formateador",
+      "peso": 4,
+      "por_que": "Un estilo consistente dice que trabajas como en un equipo. Diffs limpios, revisiones rápidas.",
+      "como": "Añade el linter y el formateador habituales de tu lenguaje y ejecútalos con un único comando.",
+      "ejemplo": "Elige el linter de tu stack, añade su configuración al repo y anota en el README cómo se ejecuta.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.tipado": {
+      "categoria": "calidad",
+      "titulo": "Tipado estricto",
+      "peso": 4,
+      "por_que": "Los tipos atrapan errores antes de ejecutar y hacen el código legible. En TypeScript sin strict, el tipado es de adorno.",
+      "como": "TypeScript: \"strict\": true en tsconfig.json. Python: type hints y mypy o pyright configurado.",
+      "ejemplo": "En tsconfig.json: \"compilerOptions\": { \"strict\": true }. En Python: anota las firmas, «def calcular_total(lineas: list[Linea]) -> Decimal:», y añade mypy.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.lockfile": {
+      "categoria": "calidad",
+      "titulo": "Dependencias fijadas con lockfile",
+      "peso": 2,
+      "por_que": "Sin lockfile, lo que funciona hoy puede romperse mañana. Es una señal básica de profesionalidad.",
+      "como": "Fija las versiones de las dependencias con el mecanismo de tu stack: un lockfile o versiones exactas en el archivo de dependencias.",
+      "ejemplo": "Genera el lockfile con el comando de tu gestor de dependencias y súbelo al repo.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.versiones": {
+      "categoria": "calidad",
+      "titulo": "Versiones con soporte",
+      "peso": 3,
+      "por_que": "Java 8, Python 3.8 o Angular 15 en un proyecto de 2026 dicen que copiaste un tutorial antiguo. Y sin parches de seguridad.",
+      "como": "Sube a una versión con soporte de tu lenguaje y de tu framework, y comprueba que los tests pasan.",
+      "ejemplo": "Cambia <java.version>1.8</java.version> por <java.version>21</java.version> (o el equivalente de tu stack); después ejecuta los tests.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.tests-utiles": {
+      "categoria": "calidad",
+      "titulo": "Tus tests comprueban algo",
+      "peso": 4,
+      "por_que": "Un test sin aserción pasa siempre: no demuestra que nada funcione, y en una entrevista es lo primero que se nota.",
+      "como": "Añade al menos una aserción a cada test: el resultado esperado, no solo que no falle.",
+      "ejemplo": "En `test_crear_pedido`, termina con `assert pedido.estado == \"confirmado\"` en vez de dejar solo la llamada.",
+      "gravedad": "alta",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.funciones": {
+      "categoria": "calidad",
+      "titulo": "Funciones de tamaño razonable",
+      "peso": 3,
+      "por_que": "Una función de más de 60 líneas o con muchos caminos es difícil de leer y de probar; es lo que un tech lead te pedirá que expliques.",
+      "como": "Divide las funciones largas en pasos con nombre propio y saca los `if` anidados a funciones pequeñas.",
+      "ejemplo": "Convierte `crear()` de 140 líneas en `validar()`, `calcular_precio()` y `guardar()`.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.duplicado": {
+      "categoria": "calidad",
+      "titulo": "Poco código repetido",
+      "peso": 2,
+      "por_que": "Copiar y pegar bloques multiplica los sitios donde arreglar un fallo y delata código que no se ha revisado.",
+      "como": "Extrae el bloque repetido a una función o clase común y llámala desde cada sitio.",
+      "ejemplo": "Los dos controladores que validan igual el formulario comparten una función `validar_formulario()`.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.capas": {
+      "categoria": "calidad",
+      "titulo": "El controlador no habla con la base de datos",
+      "peso": 2,
+      "por_que": "Que el controlador use el repositorio directamente mezcla la web con los datos y complica los tests y los cambios.",
+      "como": "Pon un servicio entre el controlador y el repositorio: el controlador llama al servicio y el servicio al repositorio.",
+      "ejemplo": "`PedidoController` llama a `PedidoService.crear()` y es el servicio quien usa `PedidoRepository`.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.ci": {
+      "categoria": "ci",
+      "titulo": "Integración continua configurada",
+      "peso": 5,
+      "por_que": "Que cada push se compruebe solo es cómo se trabaja en cualquier empresa. Tenerlo en un proyecto personal destaca.",
+      "como": "Crea .github/workflows/ci.yml que instale dependencias y ejecute lint y tests en cada push.",
+      "ejemplo": "Crea .github/workflows/ci.yml con «on: [push, pull_request]» y los pasos checkout, instalar, lint y test. «filtro repo --arreglar» te genera uno.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.ci-tests": {
+      "categoria": "ci",
+      "titulo": "El CI ejecuta tests o lint",
+      "peso": 4,
+      "por_que": "Un CI que solo compila no protege de nada. Tiene que fallar si rompes algo.",
+      "como": "Añade al workflow los pasos de lint y tests con los comandos de tu stack.",
+      "ejemplo": "Añade al workflow dos pasos: uno que ejecute el linter y otro que ejecute los tests, con los mismos comandos que usas en local.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.despliegue": {
+      "categoria": "ci",
+      "titulo": "Despliegue configurado",
+      "peso": 4,
+      "por_que": "Saber empaquetar y desplegar es lo que separa un ejercicio de un producto.",
+      "como": "Añade un Dockerfile, la configuración de tu plataforma de despliegue o un job de deploy o de release en el CI.",
+      "ejemplo": "Un Dockerfile de cuatro líneas (FROM, COPY, RUN, CMD) o un workflow que publique una Release.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.env-versionado": {
+      "categoria": "seguridad",
+      "titulo": "Archivos de secretos fuera del repo",
+      "peso": 4,
+      "por_que": "Un .env o una clave privada en el repo es motivo de descarte inmediato: demuestra que no sabes proteger credenciales.",
+      "como": "Borra esos archivos del repo (git rm --cached), añádelos a .gitignore y rota las credenciales que contuvieran.",
+      "ejemplo": "git rm --cached .env && echo \".env\" >> .gitignore && git commit -m \"fix: saca el .env del repositorio\"",
+      "gravedad": "critica",
+      "esfuerzo": "rapido",
+      "critico": true
+    },
+    "repo.secretos": {
+      "categoria": "seguridad",
+      "titulo": "Claves y contraseñas fuera del código",
+      "peso": 5,
+      "por_que": "Los escáneres automáticos encuentran claves en GitHub en minutos. Un tech lead que ve una clave en tu código deja de leer.",
+      "como": "Mueve cada clave a variables de entorno, bórrala del código y del historial, y rótala en el proveedor.",
+      "ejemplo": "Sustituye la clave escrita en el código por una variable de entorno o por un archivo de configuración local que no se sube, y rota la clave en el panel del proveedor.",
+      "gravedad": "critica",
+      "esfuerzo": "medio",
+      "critico": true
+    },
+    "repo.historial-secretos": {
+      "categoria": "seguridad",
+      "titulo": "Sin secretos borrados que sigan en el historial",
+      "peso": 3,
+      "por_que": "Borrar una clave en un commit nuevo no la oculta: sigue en el historial y cualquiera puede verla en GitHub. Los bots la encuentran igual.",
+      "como": "Rota cada credencial (sigue siendo pública aunque la borraras). Después limpia el historial con git filter-repo o BFG y haz push forzado.",
+      "ejemplo": "Rota la credencial en el proveedor y limpia el historial: «git filter-repo --path .env --invert-paths» y después «git push --force».",
+      "gravedad": "critica",
+      "esfuerzo": "medio",
+      "critico": true
+    },
+    "repo.gitignore": {
+      "categoria": "seguridad",
+      "titulo": ".gitignore adecuado",
+      "peso": 2,
+      "por_que": "Sin .gitignore acabas subiendo dependencias, builds y secretos por accidente.",
+      "como": "Crea .gitignore con la plantilla de tu stack (gitignore.io) e incluye .env y las carpetas de dependencias y build.",
+      "ejemplo": "Un .gitignore para tu stack con las carpetas de dependencias y de build, .env y los archivos del sistema (.DS_Store).",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.peso": {
+      "categoria": "seguridad",
+      "titulo": "Dependencias y binarios pesados fuera del repo",
+      "peso": 2,
+      "por_que": "Las carpetas de dependencias, los entornos virtuales o los binarios en el repo lo hacen lento de clonar y delatan que no controlas git.",
+      "como": "Elimínalos con git rm -r --cached, añádelos a .gitignore y usa Git LFS si de verdad necesitas binarios.",
+      "ejemplo": "git rm -r --cached <carpeta> && echo \"<carpeta>/\" >> .gitignore && git commit -m \"chore: deja de versionar <carpeta>\"",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.dependencias-auto": {
+      "categoria": "seguridad",
+      "titulo": "Actualización automática de dependencias",
+      "peso": 2,
+      "por_que": "Las dependencias envejecen solas y acumulan vulnerabilidades. Tener Dependabot o Renovate dice que mantienes el proyecto, no que lo abandonaste.",
+      "como": "Añade .github/dependabot.yml con los ecosistemas de tu stack (o renovate.json si usas GitLab). filtro repo --arreglar lo genera.",
+      "ejemplo": "Crea .github/dependabot.yml con «package-ecosystem» del gestor de tu stack (maven, gradle, nuget, pip, cargo…), «directory: \"/\"» y «interval: weekly».",
+      "gravedad": "baja",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.git-volumen": {
+      "categoria": "git",
+      "titulo": "Suficientes commits para ver cómo trabajas",
+      "peso": 3,
+      "por_que": "Un repo con 2 commits parece copiado o hecho en una tarde. El historial cuenta cómo construyes.",
+      "como": "Haz commits pequeños y frecuentes: uno por cambio con sentido, no uno al final.",
+      "ejemplo": "En vez de un commit «subo todo», haz uno por paso: «feat: crea el modelo de usuario», «test: cubre el registro duplicado», «docs: explica cómo arrancar».",
+      "gravedad": "media",
+      "esfuerzo": "largo",
+      "critico": false
+    },
+    "repo.git-mensajes": {
+      "categoria": "git",
+      "titulo": "Mensajes de commit descriptivos",
+      "peso": 5,
+      "por_que": "\"fix\" o \"update\" no dicen nada. Mensajes claros demuestran que piensas en quien revisará tu código.",
+      "como": "Usa mensajes en imperativo y con contexto, por ejemplo con Conventional Commits: \"feat(auth): añade login con Google\".",
+      "ejemplo": "En lugar de «update» o «fix», escribe «fix(auth): evita el doble envío del formulario» o «feat(auth): añade login con Google».",
+      "gravedad": "media",
+      "esfuerzo": "largo",
+      "critico": false
+    },
+    "repo.git-constancia": {
+      "categoria": "git",
+      "titulo": "Trabajo repartido en el tiempo",
+      "peso": 3,
+      "por_que": "Todo el trabajo en un solo día parece un ejercicio express o una subida de golpe. Varios días muestran un proyecto de verdad.",
+      "como": "Sigue iterando el proyecto en días distintos: mejoras, tests, despliegue, documentación.",
+      "ejemplo": "Reparte el trabajo: un día el modelo, otro los tests, otro el despliegue, otro la documentación.",
+      "gravedad": "media",
+      "esfuerzo": "largo",
+      "critico": false
+    },
+    "repo.git-tamano": {
+      "categoria": "git",
+      "titulo": "Commits de tamaño razonable",
+      "peso": 2,
+      "por_que": "Commits gigantes son imposibles de revisar y suelen esconder código generado sin revisar.",
+      "como": "Divide el trabajo en commits más pequeños, cada uno con un solo propósito.",
+      "ejemplo": "Si un cambio toca 30 archivos, sepáralo: primero el refactor, después la funcionalidad nueva, cada uno en su commit.",
+      "gravedad": "baja",
+      "esfuerzo": "largo",
+      "critico": false
+    },
+    "repo.licencia": {
+      "categoria": "docs",
+      "titulo": "Tiene licencia",
+      "peso": 2,
+      "por_que": "Sin licencia, legalmente nadie puede usar tu código. Es un detalle que los perfiles senior miran.",
+      "como": "Añade un archivo LICENSE (MIT es lo habitual en portafolio: choosealicense.com).",
+      "ejemplo": "Crea LICENSE con el texto de la licencia MIT (choosealicense.com/licenses/mit) y tu nombre y año.",
+      "gravedad": "baja",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "repo.decisiones": {
+      "categoria": "docs",
+      "titulo": "Decisiones técnicas documentadas (ADR o arquitectura)",
+      "peso": 4,
+      "por_que": "Explicar por qué elegiste algo es lo que te preguntarán en la entrevista. Tenerlo escrito demuestra criterio.",
+      "como": "Crea docs/adr/ con 2-3 ADR (contexto, decisión, alternativas, consecuencias) o un ARCHITECTURE.md.",
+      "ejemplo": "docs/adr/0001-postgres.md con cuatro apartados: contexto («necesito transacciones»), decisión («PostgreSQL»), alternativas («MongoDB») y consecuencias.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.spec": {
+      "categoria": "docs",
+      "titulo": "Especificación del proyecto",
+      "peso": 2,
+      "por_que": "Una spec demuestra que piensas antes de programar, y que diriges a la IA en lugar de dejarte llevar.",
+      "como": "Añade la spec del proyecto (carpeta specs/ de spec-kit o un SPEC.md con objetivo, alcance y criterios de aceptación).",
+      "ejemplo": "SPEC.md con tres apartados: objetivo («[qué hace tu proyecto]»), alcance («no incluye pagos») y criterios de aceptación («[una regla que se pueda comprobar]»).",
+      "gravedad": "baja",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "repo.env-ejemplo": {
+      "categoria": "docs",
+      "titulo": "Plantilla de variables de entorno",
+      "peso": 2,
+      "por_que": "Si el proyecto necesita variables y no hay .env.example, nadie más puede arrancarlo.",
+      "como": "Crea .env.example con cada variable necesaria y un valor de ejemplo (nunca el real).",
+      "ejemplo": "Crea .env.example con una línea por variable y valores falsos: «DATABASE_URL=postgres://usuario:clave@localhost/db».",
+      "gravedad": "baja",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.texto-plano": {
+      "categoria": "cv",
+      "titulo": "Supera la prueba del texto plano",
+      "peso": 15,
+      "por_que": "Muchas empresas pasan el CV por un sistema de selección (ATS) que lo convierte en texto antes de que lo lea una persona. Si el texto sale vacío, con símbolos raros o con las columnas mezcladas, tu CV se descarta o se lee mal sin que nadie lo vea.",
+      "como": "Exporta el CV como PDF con texto (no como imagen ni escaneado), en una sola columna y sin tablas, y comprueba que el texto se extrae en orden.",
+      "ejemplo": "Comprueba tu PDF: ábrelo, selecciona todo (Ctrl+A), pégalo en el Bloc de notas y mira si se lee en orden.",
+      "gravedad": "alta",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "cv.texto-oculto": {
+      "categoria": "cv",
+      "titulo": "Sin texto oculto ni relleno de palabras clave",
+      "peso": 25,
+      "por_que": "El texto en blanco, oculto o diminuto y las listas de palabras clave se descubren en cuanto alguien copia el texto del CV o lo lee. Quien revisa lo interpreta como un intento de engañar al filtro y descarta el CV sin leer el resto.",
+      "como": "Borra el texto oculto y las listas interminables de tecnologías. Escribe solo lo que has usado, una vez, en la línea del proyecto donde lo demuestras.",
+      "ejemplo": "Antes: «Java, Java, Spring, Spring, Docker, Kubernetes, AWS, Azure… (30 términos seguidos, o en letra blanca)».\nDespués: «[Tu proyecto] · API en Spring Boot con [N] tests y CI en GitHub Actions».",
+      "gravedad": "critica",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.una-pagina": {
+      "categoria": "cv",
+      "titulo": "Una página",
+      "peso": 10,
+      "por_que": "Quien revisa un CV de junior le dedica menos de un minuto. Con poca experiencia, la segunda página casi nunca se lee y diluye lo importante.",
+      "como": "Con menos de dos años de experiencia, una página. Quita lo que no apoye el puesto que buscas.",
+      "ejemplo": "Quita asignaturas sueltas, cursos de hace años y herramientas ofimáticas; deja el proyecto, la formación y 2-3 líneas por puesto.",
+      "gravedad": "alta",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.rol": {
+      "categoria": "cv",
+      "titulo": "El rol y el stack bajo tu nombre",
+      "peso": 15,
+      "por_que": "Quien filtra decide en segundos si encajas. Si bajo tu nombre no pone qué buscas y con qué tecnologías, tiene que deducirlo, y no lo hará.",
+      "como": "Bajo el nombre, una línea como «Desarrollador/a [tu especialidad] junior · [tus dos tecnologías principales]».",
+      "ejemplo": "Desarrollador/a [tu especialidad] junior · [tus dos tecnologías principales]",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.proyecto": {
+      "categoria": "cv",
+      "titulo": "Tu proyecto, antes que la experiencia y con enlace",
+      "peso": 20,
+      "por_que": "Con poca experiencia, tu mejor prueba es un proyecto que se pueda abrir. Si queda enterrado al final o sin enlace, quien revisa no lo ve ni puede comprobarlo.",
+      "como": "Añade «Proyecto destacado» bajo el perfil, con el nombre, una línea de qué hace y el enlace a la demo.",
+      "ejemplo": "Proyecto destacado\n[Tu proyecto] · [qué hace, en una frase] · [enlace a la demo] · github.com/tu-usuario/tu-proyecto",
+      "gravedad": "alta",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "cv.pruebas": {
+      "categoria": "cv",
+      "titulo": "Cada línea con una prueba",
+      "peso": 25,
+      "por_que": "«Hice una API» lo escribe cualquiera. Una cifra, un enlace o una decisión concreta demuestra que lo hiciste tú y que entiendes lo que hiciste; es de lo que se tira en la entrevista técnica.",
+      "como": "Reescribe cada línea con la fórmula qué hiciste + cómo + una prueba. Sin inventar cifras: usa las de tu proyecto.",
+      "ejemplo": "Antes: «Hice un proyecto de [tema]».\nDespués: «[Qué es] con [tu stack]: [N] tests y CI en cada PR; [una decisión técnica que se pueda comprobar]».",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "cv.niveles": {
+      "categoria": "cv",
+      "titulo": "Ninguna barra, porcentaje ni estrella de nivel",
+      "peso": 5,
+      "por_que": "Un «JavaScript 80 %» no significa nada: no hay una escala común e invita a preguntar por el 20 % que falta. Además, las barras no se leen en un ATS.",
+      "como": "Cambia «JavaScript 80 %» por dónde lo has usado: «TypeScript: [Tu proyecto], con [N] tests».",
+      "ejemplo": "Antes: JavaScript ★★★★☆\nDespués: JavaScript: portfolio y [Tu proyecto], con [N] tests",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.sobra": {
+      "categoria": "cv",
+      "titulo": "Nada de lo que sobra en un CV en España",
+      "peso": 5,
+      "por_que": "El DNI, la fecha de nacimiento, el estado civil y la dirección completa no ayudan a que te elijan y son datos personales que no hace falta repartir. Las herramientas ofimáticas se dan por hechas y gastan espacio.",
+      "como": "Quita DNI, fecha de nacimiento, estado civil y la dirección completa (la ciudad basta), y las herramientas ofimáticas.",
+      "ejemplo": "[tu ciudad] · [tu correo] · linkedin.com/in/[tu-usuario] · github.com/[tu-usuario]",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.adjetivos": {
+      "categoria": "cv",
+      "titulo": "Pruebas, no adjetivos",
+      "peso": 10,
+      "por_que": "«Proactivo» y «apasionado» los pone todo el mundo, así que no distinguen a nadie. Un hecho concreto, sí.",
+      "como": "Sustituye cada adjetivo por un hecho: «Formé a 3 compañeros nuevos» en lugar de «capacidad de trabajo en equipo».",
+      "ejemplo": "Antes: «Persona proactiva con capacidad de trabajo en equipo».\nDespués: «Formé a 3 compañeros nuevos en el proyecto de prácticas».",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.contacto": {
+      "categoria": "cv",
+      "titulo": "Correo, LinkedIn y GitHub",
+      "peso": 5,
+      "por_que": "Si quien te evalúa no puede escribirte o mirar tu código en un clic, pasa al siguiente candidato.",
+      "como": "Ponlos en la línea de contacto, bajo el rol.",
+      "ejemplo": "[tu ciudad] · [tu correo] · linkedin.com/in/[tu-usuario] · github.com/[tu-usuario]",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.ingles": {
+      "categoria": "cv",
+      "titulo": "Nivel de inglés",
+      "peso": 3,
+      "por_que": "Casi toda oferta de desarrollo pide leer documentación en inglés. Si no aparece, se asume que no lo tienes; si aparece sin nivel, no se sabe qué significa.",
+      "como": "Aunque sea básico, ponlo con su nivel (por ejemplo «Inglés B1, lectura técnica fluida»).",
+      "ejemplo": "Inglés B1 · lectura técnica fluida",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.archivo": {
+      "categoria": "cv",
+      "titulo": "El archivo se llama Nombre-Apellido-CV",
+      "peso": 2,
+      "por_que": "Es lo que ve quien lo descarga entre decenas de archivos: «cv final2.pdf» no dice de quién es ni se encuentra después.",
+      "como": "Renómbralo a Nombre-Apellido-CV (con su extensión; vale un sufijo como -v2 o -final): es lo que ve quien lo descarga.",
+      "ejemplo": "Lucia-Ramos-CV.pdf",
+      "gravedad": "baja",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.enlaces": {
+      "categoria": "cv",
+      "titulo": "Los enlaces responden",
+      "peso": 5,
+      "por_que": "Un enlace que no abre es peor que no ponerlo: quien revisa lo prueba y concluye que el proyecto no funciona.",
+      "como": "Arregla o quita los enlaces rotos: un enlace que no abre resta más que no ponerlo.",
+      "ejemplo": "Antes de enviar el CV, abre cada enlace en una ventana privada del navegador.",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "cv.oferta": {
+      "categoria": "cv",
+      "titulo": "El CV demuestra lo que pide la oferta",
+      "peso": 5,
+      "por_que": "Los filtros automáticos y quien lee buscan en tu CV las tecnologías que pide la oferta, y pesan más las que ven en una línea de proyecto que las de una lista de habilidades. Las imprescindibles valen el doble.",
+      "como": "Si de verdad tienes alguna de las que faltan, nómbrala en la línea del proyecto donde la demuestras. Si no la tienes, no la pongas.",
+      "ejemplo": "La oferta pide [tecnología]. Si la usaste de verdad en tu proyecto: «[Tu proyecto] · [tecnología] para [lo que haces con ella]».",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "github.readme": {
+      "categoria": "perfil",
+      "titulo": "README de perfil",
+      "peso": 3,
+      "por_que": "El README de perfil es lo primero que se ve al entrar en tu GitHub: es tu tarjeta de presentación y la única parte que controlas por completo.",
+      "como": "Crea el repositorio con el mismo nombre que tu usuario y un README: quién eres, qué stack usas, tus 2-3 proyectos y cómo contactarte.",
+      "ejemplo": "# Hola, soy Ana\nBackend junior con Java y Spring, en Valencia.\n- tu-proyecto: [qué es] con tests y demo\n- Contacto: linkedin.com/in/ana",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "github.bio": {
+      "categoria": "perfil",
+      "titulo": "Nombre, bio y contacto",
+      "peso": 2,
+      "por_que": "Quien llega a tu perfil quiere saber en una línea quién eres y cómo localizarte; sin bio ni contacto, no puede escribirte.",
+      "como": "Pon tu nombre real, una bio de una línea con tu rol y stack y un enlace a LinkedIn.",
+      "ejemplo": "Backend junior · Java y Spring · Valencia",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "github.fijados": {
+      "categoria": "perfil",
+      "titulo": "Repositorios fijados",
+      "peso": 2,
+      "por_que": "Sin repositorios fijados, GitHub enseña los más populares, que no tienen por qué ser los que mejor te representan. Los fijados son tu escaparate.",
+      "como": "Fija tus 3-4 mejores proyectos (Customize your pins) para que sean lo primero que se vea.",
+      "ejemplo": "En tu perfil: Customize your pins, y elige 3 o 4 repositorios con README, demo y tests.",
+      "gravedad": "alta",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "github.descripciones": {
+      "categoria": "perfil",
+      "titulo": "Descripción en cada repo",
+      "peso": 1,
+      "por_que": "La descripción sale en las listas de repositorios y en las búsquedas: sin ella, tu proyecto es solo un nombre.",
+      "como": "Añade una descripción de una línea a cada repo (About, rueda dentada) con qué hace y el stack.",
+      "ejemplo": "tu-proyecto · [qué es] con [tu stack]",
+      "gravedad": "baja",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "github.tutoriales": {
+      "categoria": "perfil",
+      "titulo": "Proyectos propios, no de tutorial",
+      "peso": 2,
+      "por_que": "Un clon de curso o una lista de tareas lo han hecho cientos de candidatos y no demuestra criterio propio. Quien revisa busca un problema real resuelto por ti.",
+      "como": "Sustituye las apps de tareas, clones y ejercicios de curso por proyectos con un dominio real.",
+      "ejemplo": "En lugar de «todo-app»: [qué hace] para [quién], con tests, CI y demo.",
+      "gravedad": "media",
+      "esfuerzo": "largo",
+      "critico": false
+    },
+    "linkedin.titular": {
+      "categoria": "linkedin",
+      "titulo": "Titular con rol, stack y una prueba",
+      "peso": 20,
+      "por_que": "Es lo único que se ve en las búsquedas de los reclutadores y en cada mensaje que envías. Si no dice qué eres ni con qué trabajas, no te encuentran con los filtros que usan.",
+      "como": "Usa la fórmula rol · stack · una prueba, en 120 caracteres como máximo y sin frases vacías como «en busca de nuevos retos» o «apasionado».",
+      "ejemplo": "Desarrollador backend junior · Java y Spring Boot · Proyecto con [N] tests y demo online",
+      "gravedad": "alta",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "linkedin.acerca-de": {
+      "categoria": "linkedin",
+      "titulo": "«Acerca de» con tus tecnologías, un proyecto y una cifra comprobable",
+      "peso": 20,
+      "por_que": "Quien abre tu perfil lee estas líneas antes que nada. Una cifra que se pueda comprobar (tests, usuarios, una demo) pesa más que cualquier adjetivo.",
+      "como": "Escribe entre 300 y 2.000 caracteres: quién eres, con qué tecnologías trabajas, qué has hecho que se pueda comprobar y qué buscas. Nombra tus tecnologías, tu proyecto y una cifra.",
+      "ejemplo": "Desarrollador recién titulado en DAW. Trabajo con [tus tecnologías, p. ej. Java y Spring Boot], a partir de una spec, con tests y revisando cada cambio que propone la IA antes de integrarlo. Mi proyecto destacado, [Tu proyecto], [qué hace, en una frase] con [N] tests en CI y una demo online. Busco mi primer puesto en un equipo de producto.",
+      "gravedad": "alta",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "linkedin.aptitudes": {
+      "categoria": "linkedin",
+      "titulo": "Aptitudes que incluyen tu stack",
+      "peso": 10,
+      "por_que": "LinkedIn busca candidatos por aptitudes: si una tecnología de tu stack no está en la lista, no apareces cuando te buscan por ella.",
+      "como": "Añade al menos 5 aptitudes e incluye cada tecnología de tu stack con su nombre habitual.",
+      "ejemplo": "Java, Spring Boot, PostgreSQL, Docker, Git",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "linkedin.proyecto": {
+      "categoria": "linkedin",
+      "titulo": "Un proyecto con enlace a su repositorio o su demo",
+      "peso": 10,
+      "por_que": "Un proyecto con enlace se comprueba con un clic. Sin enlace es solo una afirmación más.",
+      "como": "En «Proyectos» añade el tuyo con una descripción de una línea y el enlace al repositorio o a la demo.",
+      "ejemplo": "[Tu proyecto] · [qué es] con tu stack y [N] tests · https://github.com/tu-usuario/tu-proyecto",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "linkedin.enlaces": {
+      "categoria": "linkedin",
+      "titulo": "Tu GitHub o tu portfolio en «Sitios web»",
+      "peso": 10,
+      "por_que": "Quien se interesa por ti quiere ver tu código sin buscarlo. Si tu GitHub no está enlazado, es un paso más y muchos no lo dan.",
+      "como": "En tu perfil, en «Información de contacto», añade tu GitHub (o tu portfolio) como sitio web.",
+      "ejemplo": "https://github.com/tu-usuario",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "linkedin.ubicacion": {
+      "categoria": "linkedin",
+      "titulo": "Ubicación en la ciudad donde buscas",
+      "peso": 5,
+      "por_que": "Los reclutadores filtran por ciudad: sin ubicación, o con otra distinta a la que buscas, no apareces en sus búsquedas.",
+      "como": "Edita tu perfil y pon la ciudad en la que buscas trabajo.",
+      "ejemplo": "Valencia, Comunidad Valenciana, España",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "linkedin.formacion": {
+      "categoria": "linkedin",
+      "titulo": "Formación completa y igual que en el CV",
+      "peso": 10,
+      "por_que": "Si el título o las fechas no coinciden con tu CV, quien revisa duda de cuál es el correcto, y la duda resta.",
+      "como": "Añade tu formación con el título exacto y las fechas, y comprueba que son las mismas que en tu CV.",
+      "ejemplo": "Técnico Superior en Desarrollo de Aplicaciones Web · IES Ejemplo · 2024 – 2026",
+      "gravedad": "media",
+      "esfuerzo": "rapido",
+      "critico": false
+    },
+    "linkedin.experiencia": {
+      "categoria": "linkedin",
+      "titulo": "Cada puesto cuenta qué hiciste",
+      "peso": 5,
+      "por_que": "Un puesto sin descripción no demuestra nada; con una acción concreta, incluso unas prácticas o un trabajo que no es de programación se leen como experiencia.",
+      "como": "Escribe una o dos líneas por puesto con lo que hiciste, empezando por un verbo y con una cifra si puedes.",
+      "ejemplo": "Corregí 6 incidencias en una aplicación interna en Java y añadí tests a los módulos que tocaba.",
+      "gravedad": "baja",
+      "esfuerzo": "medio",
+      "critico": false
+    },
+    "linkedin.coherencia-cv": {
+      "categoria": "linkedin",
+      "titulo": "LinkedIn y CV cuentan lo mismo",
+      "peso": 10,
+      "por_que": "Quien revisa tu CV abre tu LinkedIn, y al revés. Si el stack o los proyectos no coinciden, parece que uno de los dos está inflado.",
+      "como": "Haz que las tecnologías y los proyectos de tu CV aparezcan en LinkedIn y al revés. Las diferencias de este informe son tu lista de tareas.",
+      "ejemplo": "Si tu CV dice «[Tu proyecto] · Spring Boot, PostgreSQL», tu LinkedIn debe tener el proyecto [Tu proyecto] y esas aptitudes.",
+      "gravedad": "media",
+      "esfuerzo": "medio",
+      "critico": false
+    }
+  },
+  "categorias_cv": [
+    {
+      "id": "cv",
+      "nombre": "Tu CV"
+    }
+  ],
+  "categorias_github": [
+    {
+      "id": "perfil",
+      "nombre": "Perfil de GitHub"
+    }
+  ],
+  "categorias_oferta": [
+    {
+      "id": "imprescindible",
+      "nombre": "Requisitos imprescindibles"
+    },
+    {
+      "id": "deseable",
+      "nombre": "Requisitos deseables"
+    }
+  ],
+  "categorias_coherencia": [
+    {
+      "id": "dices",
+      "nombre": "Lo que dices y demuestras"
+    },
+    {
+      "id": "demuestras",
+      "nombre": "Lo que demuestras y no dices"
+    },
+    {
+      "id": "enlaces",
+      "nombre": "Enlaces a tus repos"
+    }
+  ],
+  "categorias_linkedin": [
+    {
+      "id": "linkedin",
+      "nombre": "Tu perfil de LinkedIn"
+    }
+  ]
+}

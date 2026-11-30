@@ -1,0 +1,11 @@
+{
+  "dominios_de_ejemplo": "(^|\\.)example\\.(com|org|net)$",
+  "plantilla": "(^|[/.])(tu|mi)-",
+  "imagen_minima_bytes": 2048,
+  "imagen_maxima_a_decodificar": 524288,
+  "extensiones_de_trama": ["png", "jpg", "jpeg", "gif", "webp", "bmp"],
+  "textos": {
+    "posible": "Posible demo, sin comprobar: {url}. Usa --online para ver si responde.",
+    "capturas_falsas": "Las imágenes del README no enseñan nada (pesan menos de 2 KB o son de un solo color)."
+  }
+}

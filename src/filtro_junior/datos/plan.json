@@ -1,0 +1,60 @@
+{
+  "ejemplo_bio_github": {
+    "plantilla": "Desarrollo junior · {stack} · {ciudad}",
+    "stack_vacio": "[tu stack]",
+    "ciudad_vacia": "[tu ciudad]"
+  },
+  "horas_por_esfuerzo": {
+    "rapido": 0.5,
+    "medio": 3,
+    "largo": 8
+  },
+  "semanas_visibles": 4,
+  "horas_semana_defecto": 10,
+  "horas_semana_max": 60,
+  "max_repos": 3,
+  "max_repos_nombrados": 5,
+  "aviso_repos_fuera": "Solo cuentan tus {max} mejores repositorios (los de mayor nota); {fuera} no suma ni resta (salvo que tenga un secreto expuesto). Si quieres que cuente otro, quita de Mis proyectos los que no quieras enseñar.",
+  "pesos_areas": {
+    "cv": 25,
+    "proyectos": 30,
+    "github": 10,
+    "linkedin": 10,
+    "encaje": 15,
+    "coherencia": 10
+  },
+  "nombres_areas": {
+    "cv": "CV",
+    "proyectos": "Proyectos",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "encaje": "Encaje con ofertas",
+    "coherencia": "Coherencia CV y repos"
+  },
+  "encaje_con_repos": {
+    "con_repos": "con tus repos: {n} %",
+    "explica": "El encaje es el de tu CV, como en `filtro oferta` y `filtro cv --oferta`: quien recluta lee el CV. Tus repos demuestran tecnologías que el CV no nombra; si es verdad, nómbralas y subirá."
+  },
+  "formaciones": {
+    "fp": "FP (DAW, DAM…)",
+    "bootcamp": "Bootcamp",
+    "grado": "Grado universitario",
+    "autodidacta": "Autodidacta",
+    "homologando": "Título extranjero (en homologación)"
+  },
+  "extensiones_cv": [
+    ".pdf",
+    ".docx",
+    ".txt",
+    ".md"
+  ],
+  "novato": {
+    "max_tareas_semana": 2,
+    "max_bien": 4,
+    "meta": {
+      "una": "Esta semana: 1 tarea de {horas}.",
+      "iguales": "Esta semana: {n} tareas de {horas} cada una.",
+      "distintas": "Esta semana: {n} tareas, unas {horas} en total."
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "max_encabezado": 60,
+  "oferta_corta": {
+    "min_palabras": 25,
+    "aviso": "La oferta tiene solo {n} palabras: no hay detalle para saber qué piden de verdad. Pega el anuncio completo antes de fiarte del encaje."
+  },
+  "posible_spam": {
+    "frases": [
+      "gana\\s+(?:hasta\\s+)?\\d[\\d.,]*\\s*(?:€|euros|eur)\\s*(?:al\\s+mes|semanales|a\\s+la\\s+semana|diarios)",
+      "sin\\s+experiencia\\s+(?:ni|y)\\s+sin\\s+(?:t[ií]tulo|estudios)",
+      "ingresos?\\s+(?:extra|garantizados?|pasivos?)",
+      "trabaja\\s+desde\\s+casa\\s+y\\s+gana",
+      "hazte\\s+rico",
+      "inversi[oó]n\\s+inicial",
+      "work\\s+from\\s+home\\s+and\\s+earn",
+      "guaranteed\\s+income",
+      "(?:empleo|trabajo)\\s+garantizado",
+      "(?:pagas|pagar[aá]s)\\s+(?:solo|[uú]nicamente)\\s+(?:la\\s+)?matr[ií]cula",
+      "(?:solo|[uú]nicamente)\\s+pagas\\s+(?:la\\s+)?matr[ií]cula",
+      "100\\s*%\\s+(?:de\\s+)?inserci[oó]n",
+      "pagas\\s+(?:cuando|al)\\s+(?:encuentres|consigas)\\s+(?:trabajo|empleo)"
+    ],
+    "aviso": "Esta oferta tiene pinta de reclamo y no de puesto de desarrollo (frases como «{frase}»). Desconfía y no des datos personales ni dinero."
+  },
+  "tono": {
+    "frases": [
+      "rock\\s*star",
+      "\\bninjas?\\b",
+      "\\bgur[uú]s?\\b",
+      "\\bwizards?\\b",
+      "somos\\s+una\\s+familia"
+    ],
+    "aviso": "El anuncio usa un tono de «cultura» («{frase}»). No dice nada del puesto y a veces esconde horas extra o poca estructura: pregunta por el horario y el equipo."
+  },
+  "menciones": {
+    "max": 6,
+    "ignorar": ["Madrid", "Barcelona", "Valencia", "Sevilla", "Bilbao", "Zaragoza", "Málaga", "España", "Europa", "Experiencia", "Conocimientos", "Valorable", "Valorables", "Nivel", "Alto", "Medio", "Básico", "Avanzado", "Remoto", "Híbrido", "Presencial", "Jornada", "Salario", "Junior", "Senior", "Mid", "Desarrollador", "Desarrolladora", "Programador", "Programadora", "Imprescindible", "Imprescindibles", "Deseable", "Deseables", "Requisitos", "Funciones", "Ofrecemos", "Buscamos", "Stack", "Tecnologías", "Herramientas", "Equipo", "Proyectos", "Clientes", "Inglés", "Español", "Castellano", "API", "APIs", "Software", "Datos", "Desarrollo", "Spain", "Build", "Importante", "Auth", "Firestore", "Flexbox", "Grid", "Portugal", "Francia", "Alemania", "Italia", "México", "Mexico", "Argentina", "Colombia", "Chile", "Perú", "Reino Unido", "Estados Unidos", "Germany", "France", "Italy", "Mexico", "Portugal"],
+    "aviso": "En la oferta aparecen y no reconozco: {lista}. Si son tecnologías, no cuentan en el encaje; mira si te las piden de verdad."
+  },
+  "experiencia_pedida": "La oferta pide {años} de experiencia: «{linea}». No cambia tu encaje; si no la tienes, cuenta tus proyectos propios como experiencia real.",
+  "ejemplo_encaje_con_faltas": "La oferta pide {pide}. Si usaste {usada} de verdad en tu proyecto, ponla en su línea: «[Tu proyecto] · {usada} para [lo que haces con ella]».",
+  "años_de_empresa": "\\b(?:somos|soy|empresa|compa[ñn][ií]a|consultora|firma|grupo|fundad[oa]|fundaci[oó]n|trayectoria|nuestr[oa]s?|llevamos|contamos\\s+con|we\\s+are|our\\s+(?:company|team)|founded|since)\\b",
+  "marcadores": {
+    "deseable": [
+      "no\\s+(?:es\\s+|son\\s+)?(?:imprescindibles?|obligatori[oa]s?|excluyentes?)",
+      "se\\s+valorar[aá]n?",
+      "se\\s+valora(?:n)?",
+      "valorables?",
+      "valorad[oa]s?",
+      "deseables?",
+      "plus",
+      "nice[\\s-]to[\\s-]have",
+      "bonus(?:\\s+points)?",
+      "preferred(?:\\s+qualifications)?",
+      "opcional(?:es)?",
+      "sumar[aá]",
+      "conocimientos\\s+adicionales"
+    ],
+    "imprescindible": [
+      "requisitos?(?:\\s+(?:m[ií]nimos?|imprescindibles?|obligatorios?|necesarios?|indispensables?|del\\s+puesto))?",
+      "imprescindibles?",
+      "m[ií]nimos?",
+      "obligatori[oa]s?",
+      "indispensables?",
+      "excluyentes?",
+      "must[\\s-]have",
+      "required",
+      "requirements?",
+      "minimum(?:\\s+(?:qualifications|requirements))?",
+      "qualifications",
+      "what\\s+you(?:'ll|\\s+will)?\\s+(?:bring|need)",
+      "what\\s+we(?:'re|\\s+are)?\\s+looking\\s+for",
+      "qu[eé]\\s+buscamos",
+      "tu\\s+perfil",
+      "perfil\\s+(?:buscado|requerido|ideal)"
+    ]
+  },
+  "negacion": {
+    "corte": "[,;:()\\[\\]]|\\b(?:sino|pero|but|aunque)\\b",
+    "patron": "(?:^|\\s)(?:no|sin|excepto|salvo|not|except|nada\\s+de)\\s+(?!(?:s[oó]lo|solamente|[uú]nicamente|only|just|necesariamente|necessarily|es\\s+imprescindible|imprescindible|obligatori[oa])\\b)"
+  },
+  "parentesis": {
+    "deseable": "\\((?:[^)]*\\b)?(?:deseable|valorable|plus|nice[\\s-]to[\\s-]have|opcional|bonus|no\\s+(?:es\\s+)?(?:imprescindible|obligatori[oa]))\\b[^)]*\\)",
+    "imprescindible": "\\((?:[^)]*\\b)?(?:imprescindible|obligatori[oa]|indispensable|must[\\s-]have|requerid[oa])\\b[^)]*\\)"
+  },
+  "otros_encabezados": [
+    "qu[eé]\\s+ofrecemos",
+    "te\\s+ofrecemos",
+    "ofrecemos",
+    "qu[eé]\\s+har[aá]s",
+    "tus\\s+funciones",
+    "funciones",
+    "responsabilidades",
+    "tu\\s+d[ií]a\\s+a\\s+d[ií]a",
+    "sobre\\s+(?:nosotros|la\\s+empresa|el\\s+puesto|el\\s+proyecto)",
+    "qui[eé]nes\\s+somos",
+    "la\\s+empresa",
+    "el\\s+puesto",
+    "condiciones",
+    "beneficios",
+    "horario",
+    "salario",
+    "retribuci[oó]n",
+    "ubicaci[oó]n",
+    "descripci[oó]n",
+    "stack(?:\\s+tecnol[oó]gico)?",
+    "entorno\\s+tecnol[oó]gico",
+    "tecnolog[ií]as",
+    "about\\s+(?:us|the\\s+(?:role|job|company|team))",
+    "what\\s+you(?:'ll|\\s+will)\\s+do",
+    "what\\s+we\\s+offer",
+    "benefits",
+    "responsibilities",
+    "the\\s+role",
+    "our\\s+(?:tech\\s+)?stack",
+    "c[oó]mo\\s+trabajamos",
+    "remuneraci[oó]n",
+    "duraci[oó]n",
+    "nuestra\\s+cultura"
+  ],
+  "pesos": {
+    "imprescindible": 2,
+    "deseable": 1,
+    "sin-clasificar": 1
+  },
+  "clases": {
+    "imprescindible": "Imprescindible",
+    "deseable": "Deseable",
+    "sin-clasificar": "Sin clasificar (cuenta como deseable)"
+  },
+  "valores": {
+    "demostrado": 1.0,
+    "nombrado": 0.5,
+    "falta": 0.0
+  },
+  "basta_nombrar": [
+    "Inglés",
+    "Git",
+    "Linux",
+    "IA generativa"
+  ],
+  "esfuerzo_largo": [
+    "Java",
+    "Kotlin",
+    "JavaScript",
+    "TypeScript",
+    "Python",
+    "C#",
+    ".NET",
+    "PHP",
+    "Go",
+    "Rust",
+    "Swift",
+    "Dart",
+    "Spring Boot",
+    "Angular",
+    "React",
+    "React Native",
+    "Vue",
+    "Next.js",
+    "NestJS",
+    "Django",
+    "Laravel",
+    "Symfony",
+    "Flutter",
+    "Android",
+    "iOS",
+    "Jetpack Compose",
+    "Kafka",
+    "Kubernetes",
+    "Microservicios"
+  ],
+  "textos": {
+    "falta": {
+      "titulo": "Demuestra {tecnologia} en tu proyecto",
+      "por_que": "La oferta pide {tecnologia}{clase_txt}. Quien lee tu CV lo busca; si no lo ve usado en un proyecto o en tu experiencia, pasa al siguiente candidato.",
+      "como": "Si de verdad lo has usado, escríbelo en la línea del proyecto donde lo usas. Si no lo has usado, no lo pongas: aprende lo básico y úsalo en un proyecto tuyo, aunque sea pequeño, para poder contar qué hiciste.",
+      "ejemplo": "[Tu proyecto] · [qué hace] con {tecnologia}: [N] tests y una demo que se pueda abrir."
+    },
+    "nombrado": {
+      "titulo": "{tecnologia}: nómbralo en la línea del proyecto",
+      "por_que": "{tecnologia} solo aparece en tu lista de habilidades (o en el perfil). Una lista la escribe cualquiera; una línea de proyecto demuestra que lo usaste y vale el doble.",
+      "como": "Nómbralo en la línea del proyecto o de la experiencia donde lo usas, con lo que hiciste. Si no lo has usado de verdad, quítalo de la lista.",
+      "ejemplo": "Antes (en Habilidades): «{tecnologia}».\nDespués (en el proyecto): «[Tu proyecto] · [qué hace] con {tecnologia}: [N] tests y CI en cada PR»."
+    },
+    "falta_nombrar": {
+      "titulo": "Nombra {tecnologia} en tu CV",
+      "por_que": "La oferta pide {tecnologia}{clase_txt} y tu CV no lo nombra; el filtro automático no lo encuentra.",
+      "como": "Si lo tienes, nómbralo donde corresponda (idiomas, habilidades o proyecto). Si no lo tienes, no lo pongas.",
+      "ejemplo": "{ejemplo_nombrar}"
+    },
+    "ejemplos_nombrar": {
+      "Inglés": "Idiomas: Inglés B2 (certificado Cambridge o nivel del MCER).",
+      "Scrum/Agile": "Metodologías: Scrum (sprints de 2 semanas en el proyecto de clase).",
+      "Jira": "Herramientas: Git, GitHub y Jira (tablero del proyecto).",
+      "Git": "Herramientas: Git y GitHub (todos mis proyectos están en github.com/tu-usuario).",
+      "Linux": "Sistemas: Linux (Ubuntu, uso diario en terminal).",
+      "IA generativa": "Herramientas: GitHub Copilot, con revisión de cada cambio antes de hacer commit."
+    }
+  }
+}

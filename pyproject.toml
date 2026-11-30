@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filtro-junior"
+version = "0.8.0"
+description = "Revisa tu CV, tus repositorios y tu GitHub como lo haría quien te evalúa y te dice qué arreglar primero."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "takedeveasy" }]
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+build = ["pyinstaller>=6.0", "pypdf>=4.0"]
+
+[project.scripts]
+filtro = "filtro_junior.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+filtro_junior = ["marca/*", "marca/fuentes/*", "datos/*.json", "informes/*.css", "panel/*.css", "panel/*.js"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+# Sondas de un solo uso de la ronda 7: se guardan tal cual, como prueba.
+extend-exclude = ["docs/pruebas/sondas"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]

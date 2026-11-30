@@ -1,0 +1,18 @@
+{
+  "columnas": [
+    "fecha",
+    "empresa",
+    "tipo",
+    "puesto",
+    "canal",
+    "contacto",
+    "enlace",
+    "proyecto_destacado",
+    "estado",
+    "actualizado",
+    "proxima_accion",
+    "notas",
+    "idioma",
+    "hecho"
+  ]
+}

@@ -1,0 +1,16 @@
+Desarrollador/a Full Stack Junior — Cobaltia Tech (Sevilla)
+
+Cobaltia Tech es una consultora tecnológica con más de 200 profesionales. Incorporamos talento junior a proyectos en cliente de banca y seguros.
+
+Requisitos imprescindibles:
+- Java 17 y Spring Boot
+- Angular y TypeScript
+- Conocimientos de SQL (Oracle o PostgreSQL)
+
+Requisitos deseables:
+- Maven
+- Jenkins
+- Experiencia con metodologías ágiles (Scrum)
+
+Condiciones
+Incorporación a proyecto tras un periodo de formación inicial en nuestras oficinas. Disponibilidad para viajar a las instalaciones del cliente en ocasiones. Salario competitivo según valía.
