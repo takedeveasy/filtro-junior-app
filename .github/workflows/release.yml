@@ -25,7 +25,7 @@ jobs:
         with:
           name: FiltroJunior-windows
           path: dist/FiltroJunior-*-windows.zip
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/FiltroJunior-*-windows.zip
 
@@ -43,7 +43,7 @@ jobs:
         with:
           name: FiltroJunior-macos
           path: dist/FiltroJunior-*-macos.zip
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/FiltroJunior-*-macos.zip
 
@@ -62,6 +62,6 @@ jobs:
         with:
           name: FiltroJunior-linux
           path: dist/FiltroJunior-*-linux.zip
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: dist/FiltroJunior-*-linux.zip
